@@ -148,5 +148,20 @@ bloqueados por 404.
 
 ## Push
 
-A executar e conferir nesta retomada (um merge por execução): commit de conteúdo na `public`,
-`git push origin public:main`, `git switch main` + `git merge --no-ff public`, `git push private main`.
+Executado e conferido (um merge por execução):
+
+- Commit de conteúdo na `public`: **`8937837`** — `docs(updates): 2026-11-28 20:00` (9 arquivos: os 6 da
+  pasta da hora — `xcl.md`, `VIctory-NVIDIA.md`, `Xbox2Windows.md`, `VIctory.md`, `_triagem.md`,
+  `_falhas.md` — mais `docs/updates/INDEX.md`, `state/watch.json` e `state/last-run.md`).
+- `git push origin public:main`: **sucesso** — `87c4fd8..8937837  public -> main`; conferido por
+  `git ls-remote origin refs/heads/main` = `8937837e497d231078a8c5cde587aa6fd1a9c530`.
+- `git switch main` + `git merge --no-ff public`: **um conflito**, em `state/last-run.md` (a `main`
+  carregava a versão de fechamento de 19:00 por cherry-pick). Resolvido tomando o arquivo da `public`,
+  que é a fonte da rotina. Merge **`3166831`** — `merge updates 2026-11-28 20:00`. Conferido depois:
+  `state/watch.json` com **15** entradas em `repos` e `runs: 32`, e a linha `| 2026-11-28 | 20:00 |`
+  presente no `INDEX.md`.
+- `git push private main`: **sucesso** — `b77bf7f..3166831  main -> main`; conferido por
+  `git ls-remote private refs/heads/main` = `31668316b4f87dfdcd47a03b963da86985e06a12`.
+- Nenhum `git reset --hard`, nenhum merge de `main` na `public`, nenhuma escrita nos 15 monitorados.
+- Este parágrafo é o segundo commit na `public` (o de fechamento). Para não criar um segundo merge na
+  execução, a `main` o recebe por cherry-pick, como nos ciclos anteriores.
