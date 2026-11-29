@@ -106,8 +106,22 @@ justificaram o deep dive das 15:00; o sinal dele nesta hora é só o critério 4
 
 Executado e conferido (um merge por execução):
 
-- Commit de conteúdo na `public`: **a preencher** — ver a linha de fechamento abaixo.
-- `git push origin public:main` e `git push private main`: resultado na seção "Fecho".
+- Commit de conteúdo na `public`: **`572e083`** — `docs(updates): 2026-11-29 16:00` (9 arquivos: os 6 da pasta
+  da hora — `SixNG.md`, `Xbox2Windows.md`, `TuxBox.md`, `xcl.md`, `_triagem.md`, `_falhas.md` — mais
+  `docs/updates/INDEX.md`, `state/watch.json` e `state/last-run.md`), 793 inserções e 195 remoções.
+- `git push origin public:main`: **sucesso** — `943d103..572e083  public -> main`; conferido por
+  `git ls-remote origin refs/heads/main` = `572e083018028cb3c991aac3f52d3b905ac26732`.
+- `git switch main` + `git merge --no-ff public`: **um conflito**, em `state/last-run.md`. O `main` carregava o
+  parágrafo de fechamento da execução das 15:00 (commit `8439af3`) no mesmo ponto onde este arquivo passa a ter a
+  seção "O que não foi possível seguir" da hora atual. Resolvido mantendo **este** texto e descartando o do ciclo
+  anterior, que já está publicado em `572e083`. Merge **`c08d8f4`** — `merge updates 2026-11-29 16:00`.
+- `git push private main`: **sucesso** — `8439af3..c08d8f4  main -> main`; conferido por
+  `git ls-remote private refs/heads/main` = `c08d8f4aa0beb0805563cd31eb923925c185ef5d`.
+- Nenhum `git reset --hard`, nenhum merge de `main` na `public`, nenhuma escrita nos 15 monitorados.
+- O push aconteceu com o estado já avançado, como o procedimento exige: se o push falhasse, os cursores desta
+  hora teriam de ser revertidos para reprocessar o mesmo delta.
+- Este parágrafo é o segundo commit na `public` (o de fechamento). Para não criar um segundo merge na execução, a
+  `main` o recebe por cherry-pick, como nos ciclos anteriores.
 
 ## O que não foi possível seguir
 
