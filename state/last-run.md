@@ -162,3 +162,35 @@ Executado e conferido (um merge por execução):
 - Nenhum `git reset --hard`, nenhum merge de `main` na `public`, nenhuma escrita nos 15 monitorados.
 - Este parágrafo é o segundo commit na `public` (o de fechamento). Para não criar um segundo merge na
   execução, a `main` o recebe por cherry-pick, como nos ciclos anteriores.
+
+## Segunda execução da mesma hora (conferência)
+
+A automação foi disparada duas vezes para a janela de 03:00. A primeira terminou em `03:2xZ` e publicou o
+que está acima (`31f2beb` na `public`, merge `8a91bac`, fechamento `6c7362c`/`c34cad0`). A segunda começou
+em `03:07Z`, encontrou a hora já publicada e **não refez a coleta como se fosse nova**: recolheu os 15
+repositórios por conta própria (branch default, head, `compare`, PRs abertos e mesclados) e conferiu os
+documentos publicados contra os dados da API.
+
+Conferido, sem divergência:
+
+- **114 hashes** das quatro tabelas de commit (`xcl` 25, `NVIDIA` 40, `TuxBox` 40, `SixNG` 9) existem nos
+  seus repositórios, com o assunto e a data que os documentos citam.
+- **81 linhas de PR mesclado** (`xcl` 10, `NVIDIA` 36, `TuxBox` 26, `SixNG` 9): `state=closed`, `merged_at`
+  preenchido e `merge_commit_sha` igual ao hash escrito na linha. As 102 linhas de PR aberto (`xcl` 50,
+  `NVIDIA` 50, `TuxBox` 2) continuam `state=open`.
+- **Todas as contagens `+A/−B`** das tabelas batem com `stats.additions`/`stats.deletions` da API.
+- Contagens de repositório: `xcl` `ahead 836` com 250 devolvidos, `NVIDIA` `ahead 404`, `TuxBox` `ahead 93`,
+  `SixNG` `ahead 9`; 10, 36, 26 e 9 merges; 50, 50, 2 e 0 PRs abertos acima do cursor. `kelvaroq` `ahead 4`
+  com 2 merges de README. `Xbox2Windows` `ahead 7` com 4 merges e 30 abertos. Os dois 404 (`Belobug`,
+  `avatarmanz`) continuam 404. Nenhum `compare` devolveu `diverged`.
+
+**Um erro encontrado e corrigido:** a linha de `8b252ef5` em `SixNG.md` dizia `+591/−394 em 13 arquivos`; a
+API devolve **12** arquivos naquele commit (`gh api repos/holdmysocks/SixNG/commits/8b252ef5 --jq '.files |
+length'` = 12). O número foi corrigido no documento e a correção vai na `public` como commit próprio, com o
+mesmo fluxo de publicação (um merge). Nenhum cursor foi movido por esta segunda execução, `runs` não subiu e
+o estado de `03:16:54Z` continua valendo: a janela já estava coberta e publicada.
+
+O que **não** foi verificado nesta segunda passagem: os textos de descrição além das contagens (o "o que o
+diff faz" foi conferido por amostragem nos quatro documentos, não linha a linha), o efeito em runtime de
+qualquer commit, e o conteúdo dos 26 commits de merge do `TuxBox` e dos 4 PRs do `NVIDIA` que a primeira
+execução já declarou não lidos.
