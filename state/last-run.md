@@ -70,7 +70,26 @@ corpo lidos, **nenhum patch**. As mescladas foram conferidas por `merged_at` e p
 
 ## Publicação (passo 5)
 
-Executado e conferido (um merge por execução): ver a seção de fechamento abaixo.
+Executado e conferido (um merge por execução):
+
+- Commit de conteúdo na `public`: **`fff7791`** — `docs(updates): 2026-11-29 17:00` (9 arquivos: os 6 da
+  pasta da hora — `SixNG.md`, `VIctory-NVIDIA.md`, `Xbox2Windows.md`, `xcl.md`, `_triagem.md`, `_falhas.md` —
+  mais `docs/updates/INDEX.md`, `state/watch.json` e `state/last-run.md`), 553 inserções e 134 remoções.
+- `git push origin public:main`: **sucesso** — `202816e..fff7791  public -> main`; conferido por
+  `git ls-remote origin refs/heads/main` = `fff779194bcf8fc088098f9817f62b54fc4db5c3`.
+- `git switch main` + `git merge --no-ff public`: **um conflito**, em `state/last-run.md` (o `public` tinha
+  o parágrafo de fechamento da execução das 16:00 de um lado e o `main` o mesmo parágrafo já cherry-pickado
+  do outro). Resolvido com a versão desta execução; merge **`8bd2b82`** — `merge updates 2026-11-29 17:00`,
+  dois pais (`329251b` e `fff7791`).
+- `git push private main`: **sucesso** — `329251b..8bd2b82  main -> main`; conferido por
+  `git ls-remote private refs/heads/main` = `8bd2b828962fe3820a3584eedc310980db88974a`.
+- `git diff --stat public main` = **um arquivo**, `docs/plano/PROMPT_WINDOWS_PHASE.md` (48.206 bytes) — o
+  prompt continua só na `main`, nada dele vazou para a `public`.
+- Nenhum `git reset --hard`, nenhum merge de `main` na `public`, nenhuma escrita nos 15 monitorados.
+- O push aconteceu com o estado já avançado, como o procedimento exige: se o push falhasse, os cursores desta
+  hora teriam de ser revertidos para reprocessar o mesmo delta.
+- Este parágrafo é o segundo commit na `public` (o de fechamento). Para não criar um segundo merge na
+  execução, a `main` o recebe por cherry-pick, como nos ciclos anteriores.
 
 ## O que não foi possível seguir
 
