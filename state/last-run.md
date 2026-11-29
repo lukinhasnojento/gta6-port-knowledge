@@ -101,4 +101,16 @@ Detalhe completo em `docs/updates/2026-11-29/23/_falhas.md`.
 
 ## Publicação (passo 5)
 
-<!-- FECHAMENTO -->
+Um commit de conteúdo e um de fechamento, um merge por execução, na ordem do procedimento:
+
+- Commit de conteúdo na `public`: **`97c5334`** — `docs(updates): 2026-11-29 23:00`, 9 arquivos
+  (`xcl.md`, `TuxBox.md`, `SixNG.md`, `VIctory-NVIDIA.md`, `_triagem.md`, `_falhas.md`,
+  `docs/updates/INDEX.md`, `state/watch.json`, `state/last-run.md`), **697 inserções e 212 remoções**.
+- `git push origin public:main`: **sucesso** — `11b60da..97c5334  public -> main`, conferido por
+  `git ls-remote origin refs/heads/main` = `97c5334ea522c6e5b5d3184f1ba4963f8a608465`, igual ao
+  `git rev-parse HEAD` da `public` no momento do push.
+- Este parágrafo é o commit de fechamento na `public`, que a `main` recebe no mesmo merge
+  (`git switch main && git merge --no-ff public`, depois `git push private main`).
+- Nenhum `git reset --hard`, nenhum merge de `main` na `public`, nenhuma escrita nos 15 monitorados.
+- O `state/watch.json` foi empurrado **junto** com os documentos: se o push falhasse, os cursores desta
+  hora teriam de ser revertidos para reprocessar o mesmo delta. O push passou, então os cursores valem.
