@@ -89,3 +89,17 @@ pelo diff.
 4. **Doze repositórios não entraram no deep dive** (onze por não terem commit novo nem sinal por diff,
    dois deles em 404). O quarto lugar do teto não foi preenchido: `xcl`, `SixNG`, `VItoriaBr` e
    `Marvisak` só tinham sinal por mensagem de PR, e o procedimento manda decidir pelo diff.
+
+## Publicação (passo 5)
+
+Executado com um merge por execução:
+
+- Commit de conteúdo na `public`: **`81971e8`** — `docs(updates): 2026-11-29 20:00`, 8 arquivos
+  (`TuxBox.md`, `VIctory-NVIDIA.md`, `Xbox2Windows.md`, `_triagem.md`, `_falhas.md`,
+  `docs/updates/INDEX.md`, `state/watch.json`, `state/last-run.md`), 477 inserções e 115 remoções.
+- `git push origin public:main`: **sucesso** — `1344563..81971e8  public -> main`; conferido por
+  `git ls-remote origin refs/heads/main` = `81971e8282a810f2740f093f8a52a5b5d7d025de`.
+- Nenhum `git reset --hard`, nenhum merge de `main` na `public`, nenhuma escrita nos 15 monitorados.
+- O push aconteceu com o estado já avançado, como o procedimento exige: se falhasse, os cursores desta
+  hora teriam de ser revertidos para reprocessar o mesmo delta.
+- Este parágrafo é o segundo commit na `public` (o de fechamento); a `main` o recebe no mesmo merge.
