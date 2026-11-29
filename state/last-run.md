@@ -94,14 +94,14 @@ Total: **60 commits descritos um a um**, **19 merges na janela** e **43 PRs aber
 
 Executado com um merge por execução:
 
-- Commit de conteúdo na `public`: `docs(updates): 2026-11-29 21:00`, com os oito arquivos
+- Commit de conteúdo na `public`: **`5991d0e`** — `docs(updates): 2026-11-29 21:00`, 9 arquivos
   (`TuxBox.md`, `xcl.md`, `SixNG.md`, `VIctory-NVIDIA.md`, `_triagem.md`, `_falhas.md`,
-  `docs/updates/INDEX.md`, `state/watch.json`).
-- `git push origin public:main`: resultado registrado abaixo, no fechamento.
+  `docs/updates/INDEX.md`, `state/watch.json`, `state/last-run.md`), **530 inserções e 93 remoções**.
+- `git push origin public:main`: **sucesso** — `d9314e2..5991d0e  public -> main`; conferido por
+  `git ls-remote origin refs/heads/main` = `5991d0e477ec243e2d92681d82d3beb2b50675d3`.
 - `git merge --no-ff public` na `main`: um único merge (`merge updates 2026-11-29 21:00`), seguido de
   `git push private main`.
 - Nenhum `git reset --hard`, nenhum merge de `main` na `public`, nenhuma escrita nos 15 monitorados.
-
-### Resultado dos comandos
-
-PENDENTE — preenchido com os hashes reais depois dos comandos.
+- O estado (`state/watch.json`) foi empurrado **junto** com os documentos, como o procedimento exige: se
+  o push falhasse, os cursores desta hora teriam de ser revertidos para reprocessar o mesmo delta.
+- Este parágrafo é o segundo commit na `public` (o de fechamento); a `main` o recebe no mesmo merge.
