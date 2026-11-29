@@ -147,4 +147,29 @@ em `repos`. Cursores que avançaram:
 
 ## Push
 
-PENDENTE — preenchido no commit de fechamento.
+Executado e conferido (um merge por execução):
+
+- Commit de conteúdo na `public`: **`05fc46e`** — `docs(updates): 2026-11-29 15:00` (9 arquivos: os 6 da pasta
+  da hora — `VIctory-NVIDIA.md`, `Xbox2Windows.md`, `TuxBox.md`, `xcl.md`, `_triagem.md`, `_falhas.md` — mais
+  `docs/updates/INDEX.md`, `state/watch.json` e `state/last-run.md`), 1.301 inserções e 174 remoções.
+- `git push origin public:main`: **sucesso** — `dc13eb2..05fc46e  public -> main`; conferido por
+  `git ls-remote origin refs/heads/main` = `05fc46e61130e33bd1c2833dc4762faba82fde05`.
+- `git switch main` + `git merge --no-ff public`: **sem conflito** nesta execução. Merge **`e140d87`** —
+  `merge updates 2026-11-29 15:00`. Conferido depois: `state/watch.json` com **15** entradas em `repos` e
+  `runs: 34`, e a linha `| 2026-11-29 | 15:00 |` presente no `INDEX.md` (linha 21).
+- `git push private main`: **sucesso** — `75ffd60..e140d87  main -> main`; conferido por
+  `git ls-remote private refs/heads/main` = `e140d87af9984b8f0d89c236fd6a77dfdb0a3abb`.
+- Nenhum `git reset --hard`, nenhum merge de `main` na `public`, nenhuma escrita nos 15 monitorados.
+- O push aconteceu com o estado já avançado, como o procedimento exige: se o push falhasse, os cursores desta
+  hora teriam de ser revertidos para reprocessar o mesmo delta.
+- Este parágrafo é o segundo commit na `public` (o de fechamento). Para não criar um segundo merge na
+  execução, a `main` o recebe por cherry-pick, como nos ciclos anteriores.
+
+## Conferência final
+
+- `docs/updates/2026-11-29/15/` tem os 6 arquivos previstos, e nenhum documento de outra hora foi tocado.
+- Nenhum hash inventado: os 160 das tabelas de commit e os 456 `merge_commit_sha` vieram de `gh api`, e os
+  quatro **NAO VERIFICADO** (`ffdcd331` e `66fbf262` sem diff na API; `3b5679f7` e `594b2626`, merges de branch
+  com conteúdo idêntico a um commit já descrito) estão marcados como tal dentro dos documentos.
+- Contagens conferidas por script depois da escrita: 40 commits por documento (4 × 40 = 160), 275 + 81 + 62 +
+  38 = 456 linhas de PR mesclado, 15 entradas em `repos`, `runs` de 33 para 34.
