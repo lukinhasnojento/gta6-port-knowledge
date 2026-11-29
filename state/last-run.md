@@ -77,9 +77,26 @@ janela foram conferidas por `merged_at` e pelo commit de merge.
 
 ## Publicação (passo 5)
 
-Em execução no momento deste commit; o resultado é registrado no commit de fechamento, como nas horas
-anteriores. Sequência pretendida: commit na `public`, `push origin public:main`, `switch main`,
-`merge --no-ff public`, `push private main` — um único merge por execução, e nunca `main` na `public`.
+Executado e conferido (um merge por execução):
+
+- Commit de conteúdo na `public`: **`40af59d`** — `docs(updates): 2026-11-29 18:00` (9 arquivos: os 6 da
+  pasta da hora — `TuxBox.md`, `Xbox2Windows.md`, `SixNG.md`, `VIctory.md`, `_triagem.md`, `_falhas.md` —
+  mais `docs/updates/INDEX.md`, `state/watch.json` e `state/last-run.md`), 577 inserções e 97 remoções.
+- `git push origin public:main`: **sucesso** — `970d778..40af59d  public -> main`; conferido por
+  `git ls-remote origin refs/heads/main` = `40af59d259e68a7ad8d30d9e4e52c20b6ecf697d`.
+- `git switch main` + `git merge --no-ff public`: **um conflito**, em `state/last-run.md` (o `main` tinha o
+  parágrafo de fechamento da execução das 17:00 já cherry-pickado de um lado e o `public` o texto desta
+  execução do outro). Resolvido com a versão desta execução; merge **`736c32c`** — `merge updates 2026-11-29
+  18:00`, dois pais (`1b4b51b` e `40af59d`).
+- `git push private main`: **sucesso** — `1b4b51b..736c32c  main -> main`; conferido por
+  `git ls-remote private refs/heads/main` = `736c32c8f6ff394a2c26fe6505efa239aca6943c`.
+- `git diff --stat public main` = **um arquivo**, `docs/plano/PROMPT_WINDOWS_PHASE.md` (48.206 bytes) — o
+  prompt continua só na `main`, nada dele vazou para a `public`.
+- Nenhum `git reset --hard`, nenhum merge de `main` na `public`, nenhuma escrita nos 15 monitorados.
+- O push aconteceu com o estado já avançado, como o procedimento exige: se o push falhasse, os cursores desta
+  hora teriam de ser revertidos para reprocessar o mesmo delta.
+- Este parágrafo é o segundo commit na `public` (o de fechamento). Para não criar um segundo merge na
+  execução, a `main` o recebe por cherry-pick, como nos ciclos anteriores.
 
 ## O que não foi possível seguir
 
