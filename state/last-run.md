@@ -101,3 +101,20 @@ mantêm cursor parado, como manda o procedimento.
 6. **Teto de 100 na lista de PRs abertas**: em cinco repositórios o total real é ≥ 100.
 
 Detalhe completo em `docs/updates/2026-11-29/22/_falhas.md`.
+
+## Publicação (passo 5)
+
+Um merge por execução, na ordem do procedimento:
+
+- Commit de conteúdo na `public`: **`70e8126`** — `docs(updates): 2026-11-29 22:00`, 9 arquivos
+  (`TuxBox.md`, `Xbox2Windows.md`, `SixNG.md`, `VIctory-NVIDIA.md`, `_triagem.md`, `_falhas.md`,
+  `docs/updates/INDEX.md`, `state/watch.json`, `state/last-run.md`), **577 inserções e 116 remoções**.
+- `git push origin public:main`: **sucesso** — `ed75a8c..70e8126  public -> main`, conferido por
+  `git ls-remote origin refs/heads/main` = `70e81262cbd8d4825a828ecf703573e3e0b23958`, igual ao
+  `git rev-parse HEAD` da `public`.
+- `git switch main && git merge --no-ff public -m "merge updates 2026-11-29 22:00"` e
+  `git push private main`: registrados abaixo como fechamento desta execução.
+- Nenhum `git reset --hard`, nenhum merge de `main` na `public`, nenhuma escrita nos 15 monitorados.
+- O `state/watch.json` foi empurrado **junto** com os documentos: se o push falhasse, os cursores desta
+  hora teriam de ser revertidos para reprocessar o mesmo delta. O push passou, então os cursores valem.
+- Este parágrafo é o commit de fechamento na `public`, que a `main` recebe no mesmo merge.
