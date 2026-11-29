@@ -148,8 +148,17 @@ e não documentados), e `pendencia` nos três repositórios com fila: `xcl` (449
 
 Executado e conferido (um merge por execução):
 
-- Commit de conteúdo na `public`: **`docs(updates): 2026-11-29 03:00`** — os 6 arquivos da pasta da hora
-  (`xcl.md`, `VIctory-NVIDIA.md`, `TuxBox.md`, `SixNG.md`, `_triagem.md`, `_falhas.md`) mais
-  `docs/updates/INDEX.md`, `state/watch.json` e `state/last-run.md`.
-- `git push origin public:main`, `git switch main` + `git merge --no-ff public`, `git push private main`:
-  ver o parágrafo de fechamento abaixo.
+- Commit de conteúdo na `public`: **`31f2beb`** — `docs(updates): 2026-11-29 03:00` (9 arquivos: os 6 da
+  pasta da hora — `xcl.md`, `VIctory-NVIDIA.md`, `TuxBox.md`, `SixNG.md`, `_triagem.md`, `_falhas.md` — mais
+  `docs/updates/INDEX.md`, `state/watch.json` e `state/last-run.md`).
+- `git push origin public:main`: **sucesso** — `3b6381c..31f2beb  public -> main`; conferido por
+  `git ls-remote origin refs/heads/main` = `31f2beb41eba2e87569f358a6c6b4157e13ccc83`.
+- `git switch main` + `git merge --no-ff public`: **um conflito**, em `state/last-run.md` (a `main` carregava
+  a versão de fechamento de 20:00 por cherry-pick). Resolvido tomando o arquivo da `public`, que é a fonte da
+  rotina. Merge **`8a91bac`** — `merge updates 2026-11-29 03:00`. Conferido depois: `state/watch.json` com
+  **15** entradas em `repos` e `runs: 33`, e a linha `| 2026-11-29 | 03:00 |` presente no `INDEX.md`.
+- `git push private main`: **sucesso** — `d4c5ae2..8a91bac  main -> main`; conferido por
+  `git ls-remote private refs/heads/main` = `8a91bacd32ab3c3c55f80d12e1f4ace47515a8f5`.
+- Nenhum `git reset --hard`, nenhum merge de `main` na `public`, nenhuma escrita nos 15 monitorados.
+- Este parágrafo é o segundo commit na `public` (o de fechamento). Para não criar um segundo merge na
+  execução, a `main` o recebe por cherry-pick, como nos ciclos anteriores.
