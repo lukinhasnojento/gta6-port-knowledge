@@ -87,4 +87,14 @@ Detalhe completo em `docs/updates/2026-11-30/00/_falhas.md`.
 
 ## Publicação (passo 5)
 
-Preenchido depois do push, no commit de fechamento.
+- Commit de conteúdo na `public`: **`11c1452`** — `docs(updates): 2026-11-30 00:00`, 6 arquivos
+  (`_triagem.md`, `VIctory-NVIDIA.md`, `_falhas.md`, `docs/updates/INDEX.md`, `state/watch.json`,
+  `state/last-run.md`), **327 inserções e 89 remoções**.
+- `git push origin public:main`: **sucesso** — `70950dd..11c1452  public -> main`; `git ls-remote origin
+  refs/heads/main` devolveu `11c1452f79862972d4e6cb5e92708c674b9e5c4b`, igual ao `git rev-parse HEAD` da
+  `public` no momento do push.
+- Este parágrafo é o commit de fechamento na `public`, empurrado na mesma branch e recebido pela `main` no
+  merge único da execução (`git switch main && git merge --no-ff public`, depois `git push private main`).
+- Nenhum `git reset --hard`, nenhum merge de `main` na `public`, nenhuma escrita nos 15 monitorados. O
+  `state/watch.json` foi empurrado junto com os documentos: se o push falhasse, os cursores desta hora
+  teriam de ser revertidos para reprocessar o mesmo delta — passou, então os cursores valem.
