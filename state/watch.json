@@ -1,5 +1,5 @@
 {
-    "updated":  "2026-11-29T23:18:00Z",
+    "updated":  "2026-11-30T00:16:00Z",
     "baselined":  true,
     "note":  "Estado da rotina horaria. baselined=true significa que a primeira execucao ja gravou os cursores sem documentar nada. last_commit (SHA completo) e o cursor de commits da branch default: so avanca ate o ultimo commit documentado. commit_cursor e head_at_run so aparecem quando o teto de 40 commits corta a faixa ou quando o cursor fica parado de proposito; o proximo ciclo comeca em commit_cursor. last_pr_number e o cursor de PRs ABERTOS apenas. last_run e o cursor de PRs MESCLADOS (comparado com mergedAt) e so avanca nos repositorios que entraram no deep dive; nos demais fica parado junto com o cursor de commits, como o procedimento manda. DOIS RELOGIOS: o campo updated usa UTC real; conferir o relogio a cada hora (o relogio local esta em UTC-3; Get-Date com 'Z' literal mente). COLETA DE MESCLADOS: nao usar gh pr list --state merged --search. Usar a API REST repos/{o}/{r}/pulls?state=closed&sort=updated&direction=desc&per_page=50, paginando ate o updated_at mais antigo da pagina cair abaixo do last_run, e filtrar merged_at > last_run. COLETA DE COMMITS: usar repos/{o}/{r}/compare/{cursor}...{head} e o campo ahead_by. ATENCAO AO CURSOR: compare a partir de um cursor que nao e ancestral de tudo o que ja foi documentado devolve commits ja documentados. Pular SEMPRE por hash. Janela de PRs abertos: a lista de 100 mais novas pode esconder PRs acima do cursor; quando o total devolvido e 100, o real e >= 100. HISTORICO REESCRITO: quando o compare devolve diverged, o head NOVO vira cursor e os commits da cadeia nova sao documentados; os hashes antigos ficam mortos e os documentos anteriores nao podem ser 'corrigidos' por deducao. EXECUCAO 23:00: triados os 15 (13 com medicao completa), documentados 4 (xcl, TuxBox, SixNG, VIctory-NVIDIA). 76 commits descritos um a um de 80 na janela (80 - 4 READMEs do kelvaroq sem sinal e ja lidos) e 31 merges (xcl 19, NVIDIA 10, TuxBox 1, SixNG 1); 63 PRs abertas catalogadas (40 com corpo: NVIDIA 31, xcl 6, TuxBox 3; 23 so na triagem: DexNom 8, Marvisak 7, Xbox2Windows 5, VItoriaBr 3). Criterio 1 (catalogo) NAO acionou: 76 hashes e 31 merge shas contra os 262 tokens, zero interseccao inclusive por prefixo. ACHADO 1: xcl drenou a fila - 19 PRs mescladas entre 22:10:02Z e 22:58:29Z, quase todas de conserto do tradutor (gather4h recusado, phi trivial, clamp de u16, barreira segura multi-onda) e quatro recursos de runtime (XCL_GPU_AWAKE, XCL_RAM_MB, barreiras enhanced #146, depth UAV twins por padrao). ACHADO 2: TuxBox teve 4 PRs fechadas com merged:false (22:13:28Z-22:13:42Z) cujo conteudo ja estava na main como squash direto as 22:03Z; os merge_commit_sha da API nao estao no head. ACHADO 3: NVIDIA mesclou 10 PRs em 22:54:42Z-22:54:43Z e segue com o cursor de commits parado (1.286 a frente, 250 posicoes no JSON).",
     "repos":  {
@@ -8,21 +8,21 @@
                                            "last_commit":  "63bcca43c6a00a758510398fa43096ce7e4f7df0",
                                            "last_pr_number":  3856,
                                            "last_run":  "2026-11-29T18:28:00Z",
-                                           "pendencia":  "0 commits (identical) e zero merges. 7 PRs abertas NOVAS acima do cursor #3856 (#3858, #3860, #3861, #3862, #3863, #3864, #3865), so na triagem; cursor parado por falta de sinal pelo diff."
+                                           "pendencia":  "0 commits (identical) e zero merges. As mesmas 7 PRs abertas acima do cursor #3856 (#3858, #3860, #3861, #3862, #3863, #3864, #3865), nenhuma nova na hora 00:00; so na triagem, cursor parado por falta de sinal pelo diff e por criterio 3 nao avaliavel."
                                        },
                   "ivall/xcl":  {
                                     "default_branch":  "main",
                                     "last_commit":  "53e85fb124eae624641e9884517e4f3c4a7d8794",
                                     "last_pr_number":  3471,
                                     "last_run":  "2026-11-29T23:18:00Z",
-                                    "pendencia":  "Fila da hora zerada: 40 commits (19 PRs mescladas, 22 commits de ramo, 2 README diretos) descritos um a um em docs/updates/2026-11-29/23/xcl.md; head 53e85fb1 virou cursor. 6 PRs abertas acima de #3462 catalogadas (#3464, #3466, #3467, #3468, #3470, #3471). A divida antiga de 449 commits (23/11 a 28/11) continua fora do alcance do compare. 18 merge commits + 1 PR mesclada por rebase (#3261, merge_commit_sha igual ao commit de ramo)."
+                                    "pendencia":  "0 commits (identical) e zero merges na hora 00:00. 10 PRs abertas NOVAS acima de #3471 (#3472-#3481, criadas 23:15Z-00:01Z: recompilador e D3D12.X), so na triagem; cursor parado. A divida antiga de 449 commits (23/11 a 28/11) continua fora do alcance do compare."
                                 },
                   "R0Y00/Xbox2Windows":  {
                                              "default_branch":  "main",
                                              "last_commit":  "2ff74a6ac3e8f6d9c69e85996c698694d76bac18",
                                              "last_pr_number":  3521,
                                              "last_run":  "2026-11-29T22:16:00Z",
-                                             "pendencia":  "0 commits (identical). 5 PRs abertas NOVAS acima do cursor #3521 (#3522, #3523, #3524, #3526, #3527), so na triagem; cursor parado."
+                                             "pendencia":  "0 commits (identical) e zero merges. 8 PRs abertas acima do cursor #3521: as 5 de antes (#3522, #3523, #3524, #3526, #3527) mais 3 novas na hora 00:00 (#3528 startup fora do draw_lock, #3529 v_ldexp_f64, #3530 v_min_f64/v_max_f64 no compute direto), so na triagem; cursor parado."
                                          },
                   "californiaAlmonds/OpenScarlett":  {
                                                          "default_branch":  "main",
@@ -78,7 +78,7 @@
                                        "last_commit":  "f482572aab0b508d5a3c3a9138e2a149fd107671",
                                        "last_pr_number":  555,
                                        "last_run":  "2026-11-29T23:18:00Z",
-                                       "pendencia":  "Fila zerada: 12 commits descritos em docs/updates/2026-11-29/23/TuxBox.md; head f482572a virou cursor. 1 merge real (#513, f360038d, 22:20:08Z). NOVO: #501/#550/#539/#540 estao closed com merged:false, fechadas 22:13:28Z-22:13:42Z, e o conteudo ja estava na main como squash direto as 22:03:22Z-22:03:38Z (22e529cb, 038c478d, beed153e, 6bab5478); os merge_commit_sha que a API devolve (d5110b59, b065d730, 4488b45a, 43626677) NAO estao no head. 3 PRs abertas acima de #551 (#552, #553, #555) catalogadas."
+                                       "pendencia":  "0 commits (identical) e zero merges na hora 00:00. 6 PRs abertas NOVAS acima de #555 (#557-#562: SHAPE em heap nao-cacheado, scc_from_mask, ds_permute_b32 em toda lane, Fix python tests, constant buffers a 16 bytes, padding do xgameruntime), so na triagem; cursor parado. As 4 PRs fechadas sem merge de 29/11 (#501, #550, #539, #540) seguem documentadas em docs/updates/2026-11-29/23/TuxBox.md."
                                    },
                   "holdmysocks/SixNG":  {
                                             "default_branch":  "master",
@@ -103,12 +103,11 @@
                                                },
                   "trustno1-coder/VIctory-NVIDIA":  {
                                                         "default_branch":  "main",
-                                                        "last_commit":  "c7ad22ab0a1d6bd39629abfce572685bf78aad2d",
-                                                        "last_pr_number":  3417,
-                                                        "last_run":  "2026-11-29T23:18:00Z",
-                                                        "commit_cursor":  "c7ad22ab0a1d6bd39629abfce572685bf78aad2d",
+                                                        "last_commit":  "ae92a8ccf4da6b0a0bbc0abd0c63490c493db806",
+                                                        "last_pr_number":  3500,
+                                                        "last_run":  "2026-11-30T00:16:00Z",
                                                         "head_at_run":  "41adb55167fa778fcaa5dc36fa18a1fa8dacd657",
-                                                        "pendencia":  "23 commits na janela (10 PRs mescladas em 22:54:42Z-22:54:43Z + 3 diretos: 32b38669 warm-up, 0ba02ea2 tamanho nativo, 41adb551 build de diagnostico) descritos um a um; 31 PRs abertas acima de #3336 catalogadas (#3347-#3417). Cursor de commits PARADO em c7ad22ab: compare devolve 1.286 a frente e 250 posicoes; 166 commits sem documento (163 herdados + 3 desta hora) e ~998 fora do alcance."
+                                                        "pendencia":  "Hora 00:00 sem commit novo (head 41adb551) e zero merges na janela. Documentados 40 commits de DIVIDA ANTIGA (34cc4fc8-ae92a8cc, autores 29/11 02:22Z-02:28Z) em docs/updates/2026-11-30/00/VIctory-NVIDIA.md; cursor de commits avancou de c7ad22ab para ae92a8cc. A linha principal tem 538 commits entre o cursor antigo e o head e 258 estavam sem documento; restam 218. 24 PRs abertas novas acima de #3417 (#3426-#3500) catalogadas com corpo lido; last_pr_number vai a 3500. Das 38 PRs citadas nos assuntos de wave, 32 fecharam em 08:16:53Z-08:16:55Z (fora da janela) e 6 seguem abertas com conteudo ja integrado localmente (#385, #815, #1114, #1633, #1776, #1780); contar merge por merged_at nao reproduz a faixa."
                                                     }
               },
     "backlog":  [
@@ -120,7 +119,7 @@
                     "Belobug/VIctory-Belobug-AMD",
                     "avatarmanz/VIctory-7900XTX"
                 ],
-    "backlog_note":  "A execucao de 2026-11-29 23:00 triou os 15 e documentou 4: xcl (40 commits, 19 merges, fila da hora zerada), TuxBox (12 commits, 1 merge, 4 PRs fechadas sem merge com squash direto), SixNG (1 commit, 1 merge) e VIctory-NVIDIA (23 commits, 10 merges, 31 PRs abertas; cursor de commits parado pela fila inalcancavel). Saem da fila xcl e SixNG. Primeiro da fila agora e o NVIDIA (1.286 a frente, 166 sem documento), seguido por Marvisak/DexNom/VItoriaBr/Xbox2Windows (PRs abertas novas sem criterio 3 avaliavel). BLOQUEADOS: Belobug e avatarmanz em 404 pela vigesima quarta hora. COLETA: commits pelo compare, merges pela API REST de pulls fechados; JSON bruto em arquivo lido por PowerShell 5.1 (ConvertFrom-Json); --jq com aspas nao foi usado. RELOGIO: o horario local esta em UTC-3; o label da hora sai do UTC real (coleta 23:07Z-23:18Z).",
-    "runs":  42,
-    "last_error":  "2 repositorios inacessiveis (HTTP 404 em repos/): Belobug/VIctory-Belobug-AMD e avatarmanz/VIctory-7900XTX (vigesima quarta hora). Sem 403 de rate limit (4.825/5.000 no inicio). NOVO: brcly/TuxBox teve 4 PRs (#501, #550, #539, #540) fechadas com merged:false as 22:13:28Z-22:13:42Z e o conteudo entrou como squash direto as 22:03Z; os merge_commit_sha da API nao existem no head, entao a contagem por mergedAt ve 1 merge e nao 5. VIctory-NVIDIA: compare de c7ad22ab devolve 250 de 1.286; 166 sem documento e ~998 fora do alcance, cursor parado. xcl: divida de 449 commits antigos inalcancavel pelo compare. A tabela de pistas do criterio 3 continua inexistente em docs/automacao/ANALISE_HORARIA.md (sexta execucao)."
+    "backlog_note":  "A execucao de 2026-11-30 00:00 triou os 15 e documentou 1: VIctory-NVIDIA (40 commits de divida antiga, cursor c7ad22ab -> ae92a8cc, fila 258 -> 218; 24 PRs abertas novas). Hora vazia de codigo: 12 dos 13 acessiveis em identical, zero merges na janela em todos, kelvaroq repetindo 4 READMEs ja lidos. Saem da fila de merges xcl e SixNG (nada novo); entram como candidatos so-de-PR xcl (10 novas), TuxBox (6) e Xbox2Windows (3), sem criterio 4 porque o atraso de commits e zero. Primeiro da fila segue o NVIDIA (218 sem documento, 1.286 no compare). BLOQUEADOS: Belobug e avatarmanz em 404 pela vigesima quinta hora. COLETA: commits pelo compare e pela lista paginada de commits; merges pela API REST de pulls fechados; totais de abertas por search/issues (xcl pelo nome novo xcl-dev/xcl, porque ivall/xcl devolve 422 na busca).",
+    "runs":  43,
+    "last_error":  "2 repositorios inacessiveis (HTTP 404 em repos/): Belobug/VIctory-Belobug-AMD e avatarmanz/VIctory-7900XTX (vigesima quinta hora). Sem 403 de rate limit (4.546/5.000 no inicio). VIctory-NVIDIA: cursor avancou para ae92a8cc documentando os 40 commits mais antigos sem documento; restam 218 na linha principal e o compare devolve 1.286 (inclui ramos laterais). Das 38 PRs citadas nos assuntos, 32 fecharam em 08:16:53Z-08:16:55Z e 6 seguem abertas com conteudo integrado. Tabela de pistas do criterio 3 continua inexistente (setima execucao). xcl: divida de 449 commits antigos inalcancavel pelo compare. ivall/xcl devolve 422 em search/issues (usar xcl-dev/xcl para totais)."
 }
