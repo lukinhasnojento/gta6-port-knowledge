@@ -1,19 +1,19 @@
-# Execução de 2026-11-30 00:00
+# Execução de 2026-11-30 01:00
 
 ## Data e hora
 
-Coleta de `2026-11-30T00:07Z` a `00:16Z` (UTC real; 29/11 21:07–21:16 local, UTC-3). Diretório de
-documentos: `docs/updates/2026-11-30/00/`. Estado lido: `baselined: true`, `runs: 42` (gravado como 43),
+Coleta de `2026-11-30T01:07Z` a `01:18Z` (UTC real; 29/11 22:07–22:18 local, UTC-3). Diretório de
+documentos: `docs/updates/2026-11-30/01/`. Estado lido: `baselined: true`, `runs: 43` (gravado como 44),
 **15 entradas** em `repos` no início e no fim, nenhuma removida nem acrescentada.
 
 ## Sanidade do estado (passo 1)
 
 `gh api repos/<o>/<r> --jq .default_branch` foi pedido nos 15. **Treze responderam com a branch já
-gravada**, inclusive `master` (`holdmysocks/SixNG`); nenhuma divergiu, então nada precisou ser corrigido
-antes de calcular o delta. **Dois continuam sem resposta**: `Belobug/VIctory-Belobug-AMD` e
-`avatarmanz/VIctory-7900XTX` devolvem HTTP 404 em `repos/` pela **vigésima quinta hora** — cursores
-parados, triagem NÃO VERIFICADO. Nenhum `last_commit` nulo: **não houve baseline**. **Nenhum `compare`
-devolveu `diverged`.** Nenhum 403 de rate limit (core 4.546/5.000 no início).
+gravada** — `main` em doze e `master` no `holdmysocks/SixNG` — nenhuma divergiu, então nada precisou ser
+corrigido antes de calcular o delta. **Dois continuam sem resposta**: `Belobug/VIctory-Belobug-AMD` e
+`avatarmanz/VIctory-7900XTX` devolvem HTTP 404 em `repos/` pela **vigésima sexta hora**. Nenhum
+`last_commit` nulo: **não houve baseline**. **Nenhum `compare` devolveu `diverged`.** Nenhum 403 de rate
+limit (core 4.862/5.000 no início).
 
 ## Triagem (passo 2)
 
@@ -21,13 +21,13 @@ Os 15 foram triados (13 com medição completa). Arquivo: `_triagem.md`. Resumo:
 
 | Repositório | Commits atrás | Abertos acima do cursor | Mesclados na janela | Sinal | Deep dive |
 |---|---|---|---|---|---|
-| `trustno1-coder/VIctory-NVIDIA` | **1.286** (538 na linha principal; 258 sem documento) | **24** (`#3426`–`#3500`) | 0 | SIM (crit. 4) | sim |
-| `ivall/xcl` | 0 | **10** (`#3472`–`#3481`) | 0 | SIM fraco (só título) | fila |
-| `brcly/TuxBox` | 0 | **6** (`#557`–`#562`) | 0 | SIM fraco (só título) | fila |
-| `R0Y00/Xbox2Windows` | 0 | **8** acima, **3 novas** (`#3528`–`#3530`) | 0 | SIM fraco | fila |
-| `Marvisak/VIctory` | 0 | 7 acima, 0 novas | 0 | SIM fraco | fila |
-| `DexNom/VIctory` | 0 | 8 acima, 0 novas | 0 | SIM fraco | fila |
-| `uiliannn/VItoriaBr` | 0 | 3 acima, 0 novas | 0 | SIM fraco | fila |
+| `R0Y00/Xbox2Windows` | **1** (`2ff74a6a`→`47c30feb`) | 8, 0 novas | **1** (`#3376`) | **SIM** (crit. 2) | sim |
+| `DexNom/VIctory` | 0 | 9 (`#230`–`#238`), **1 nova** | 0 | **SIM** (crit. 1: `#183`↔D-12) | sim |
+| `Marvisak/VIctory` | 0 | 7 (`#3858`, `#3860`–`#3865`), 0 novas | 0 | **SIM** (crit. 1: `#3858`↔D-02) | sim |
+| `trustno1-coder/VIctory-NVIDIA` | **1.281** no `compare`, **57** na linha principal | **20**, **15 novas** | 0 | **SIM** (crit. 4) | sim |
+| `ivall/xcl` | 0 | **13**, **3 novas** | 0 | SIM (crit. 2) | fila (5º) |
+| `brcly/TuxBox` | 0 | 7, **1 nova** | 0 | SIM (crit. 2) | fila (6º) |
+| `uiliannn/VItoriaBr` | 0 | 3, 0 novas | 0 | SIM fraco (só título) | fila |
 | `stellarr-studio/kelvaroq` | 4 (já lidos) | 0 | 2 (já lidos) | NÃO | — |
 | `californiaAlmonds/OpenScarlett` | 0 | 0 | 0 | NÃO | — |
 | `fxceless/victory-fork` | 0 | 0 | 0 | NÃO | — |
@@ -37,64 +37,71 @@ Os 15 foram triados (13 com medição completa). Arquivo: `_triagem.md`. Resumo:
 | `Belobug/VIctory-Belobug-AMD` | — | — | — | NÃO VERIFICADO | bloqueado |
 | `avatarmanz/VIctory-7900XTX` | — | — | — | NÃO VERIFICADO | bloqueado |
 
-Commits na janela: **4** (`kelvaroq`, os mesmos READMEs já lidos). Merges na janela: **0** nos treze
-acessíveis. PRs abertas novas acima dos cursores: **43** (`NVIDIA` 24, `xcl` 10, `TuxBox` 6,
-`Xbox2Windows` 3).
+Commits na janela: **1** de código (`Xbox2Windows` `47c30feb`) mais os 4 READMEs do `kelvaroq` já lidos.
+Merges na janela: **1** (`Xbox2Windows` `#3376`, `00:41:42Z`). PRs abertas acima dos cursores: **20**
+(`NVIDIA` 20 — 15 criadas na hora —, `xcl` 3, `DexNom` 1, `TuxBox` 1).
 
-**Critério 1 não acionou:** os 40 hashes documentados foram conferidos contra os 262 tokens de
-`introduzido`/`corrigido` de `catalogo/defeitos.csv`, zero interseção; o catálogo não tem entrada para
-`trustno1-coder/VIctory-NVIDIA`. **Critério 2** só por título de PR (nenhum commit novo). **Critério 3
-continua não avaliável**: a "tabela de pistas" não existe em `docs/automacao/ANALISE_HORARIA.md` (sétima
-execução). **Critério 4** acionou no `NVIDIA` (1.286 no `compare`, 538 na linha principal).
+**Critério 1 acionou duas vezes, e por PR:** `DexNom #183` restaura `274f698`, hash que o catálogo
+registra como correção de **D-12**; `Marvisak #3858` nomeia no corpo o teto de 1.000.000 de descritores do
+view heap da NVIDIA, que é o mecanismo de **D-02**. **Critério 2** no `Xbox2Windows` (único commit da
+hora) e no `xcl`/`TuxBox` (PRs de conserto). **Critério 3 continua não avaliável**: a "tabela de pistas"
+não existe em `docs/automacao/ANALISE_HORARIA.md` (oitava execução). **Critério 4** no `NVIDIA` (1.281 no
+`compare`).
 
 ## Deep dive (passo 3)
 
-Um documento, no formato do procedimento, com hash em cada afirmação:
+Quatro documentos, no formato do procedimento, com hash em cada afirmação:
 
-- `VIctory-NVIDIA.md` — **40 commits de dívida antiga** (`34cc4fc8`–`ae92a8cc`, autores de 29/11
-  `02:22:02Z`–`02:28:50Z`), 24 PRs abertas novas, **0 merges na janela**. O lote é a madrugada de waves:
-  `34cc4fc8` põe os lugares dos static samplers no nome do pipeline, `ab161346` troca
-  `ds_sub_u32`/`ds_sub_rtn_u32` por compare-exchange em LDS (DXIL não tem subtração atômica),
-  `3c3aed3a` cria `fetchmem.rs`, `60a1ab7f` acrescenta `cardmeter.rs` (413 linhas) e `procmem.rs` (346,
-  `VirtualQuery`) em build comum, `e3d6f60f` impede aposentar recurso de slot dinâmico com gravação host
-  ainda possível, `d99c17f1` escala caches L0 em host de menos de 24 GiB, `22129d33` solta o mutex do
-  present de dois planos antes do fallback. **Cursor avança** de `c7ad22ab` para `ae92a8cc`: a fila cai de
-  258 para **218** commits sem documento.
+- `Xbox2Windows.md` — **1 commit e 1 merge**. `47c30feb` é o squash de `#3376`: `present_planes.h` ganha
+  `PlaneSelection`/`select_presented_planes`, `window_plane_capacity.h` fixa
+  `window_present_max_planes = 4`, `queue_present` deixa de passar `composite ? window_planes : 1` e
+  `create_window_presenter` recua para 1 plano se o compositor falhar com capacidade > 1. O padrão
+  continua plano 0 sozinho — a revisão da PR derrubou a virada de padrão porque o título está em
+  superfície preta (`draws 0`). 8 PRs abertas acima do cursor, nenhuma nova.
+- `VIctory-DexNom.md` — **0 commits, 0 merges, 9 PRs**. A da hora (`#238`) restaura parte de `77053a0`:
+  o pixel descartado tem de continuar como helper do quad (`discard_at`, `kill_exit`, `whole_quads`,
+  +470 linhas de teste). `#232` (DPP/`ds_swizzle_b32` fora do EXEC), `#233` (máscara de linha DPP16 em
+  wave de host de 32), `#234`–`#237` (pilha Linux/Proton) e `#230` (view tipada fora do alinhamento da
+  cópia host) completam a tabela.
+- `VIctory.md` (`Marvisak`) — **0 commits, 0 merges, 7 PRs**. `#3858` só agrupa o aviso de overflow do
+  heap de views limitado a 1.000.000; `#3860`/`#3863`/`#3864` são uma pilha em `descriptor/host.rs` que
+  constrói o heap "portable" (orçamento dinâmico configurável, três slots finais de null reservados,
+  `HEAP_VIEWS = 1_000_000` sob a feature `portable-heap`, e `Wave32Only` em `lower_for_target`).
+- `VIctory-NVIDIA.md` — **40 commits de dívida antiga** da linha principal (`69c7746d` a `cec481f4`),
+  **0 merges**, **20 PRs** abertas (15 na hora). O cursor avança de `ae92a8cc` para `cec481f4`; restam
+  **17** commits de linha principal.
 
 ## Registro (passo 4)
 
-`docs/updates/INDEX.md` ganhou a linha de 00:00. `state/watch.json`: `last_commit` do `NVIDIA` foi de
-`c7ad22ab` para `ae92a8cc`, `last_pr_number` de 3417 para **3500**, `last_run` para `00:16Z`, e o
-`commit_cursor` antigo foi removido (o cursor agora é o próprio `last_commit`); `head_at_run` continua
-`41adb551`. `runs` 42 → 43; `updated` `00:16:00Z`; `backlog` mantido com o `NVIDIA` à frente. Os outros
-quatorze repositórios mantêm cursor parado, como manda o procedimento — inclusive `xcl`, `TuxBox` e
-`Xbox2Windows`, que têm PRs novas mas zero atraso de commits.
+`docs/updates/INDEX.md` ganhou a linha de 01:00. `state/watch.json`: `last_commit` do `Xbox2Windows`
+`2ff74a6a`→`47c30feb`; `last_commit` do `NVIDIA` `ae92a8cc`→`cec481f4` com `commit_cursor` igual e
+`head_at_run` em `41adb551` (o teto de 40 cortou a faixa); `last_pr_number` do `NVIDIA` 3500→**3565**, do
+`DexNom` 229→**238**, do `Marvisak` 3856→**3865**; `last_run` para `01:18Z` nos quatro documentados e
+parado nos outros onze; `runs` 43→44; `backlog` refeito (saem NVIDIA, Marvisak, DexNom e Xbox2Windows;
+entram `xcl`, `TuxBox` e `VItoriaBr`, com os dois bloqueados no fim). `last_error` atualizado.
+
+## Medição corrigida do `VIctory-NVIDIA`
+
+A execução anterior gravou "538 commits na linha principal" e "218 sem documento". Medido com clone local
+de `41adb551`:
+
+```
+git rev-list --first-parent ae92a8cc..41adb551   -> 57
+git rev-list --count ae92a8cc..41adb551          -> 1281
+```
+
+O `compare` da API concorda com o total (1.281, `status: ahead`). Não há caminho que devolva 538. O erro
+ficou registrado em `_falhas.md` e no estado; a fila real é de 17 commits, não 218.
 
 ## Falhas e limites (resumo)
 
-1. **`Belobug` e `avatarmanz` em 404 pela vigésima quinta hora** — sem leitura, sem delta.
-2. **`VIctory-NVIDIA` não fecha a fila**: 218 sem documento; o `compare` devolve 250 de 1.286.
-3. **A dívida do `xcl`** (449 commits de 23/11 a 28/11) continua inalcançável pelo `compare`.
-4. **A tabela de pistas do critério 3 não existe** — sétima execução seguida.
-5. **Coleta de mesclados pela API REST**, não pelo `gh pr list --search` que o texto do procedimento
-   ainda manda; desvio já registrado no estado desde 29/11.
-6. **`ivall/xcl` devolve 422 em `search/issues`** (índice usa `xcl-dev/xcl`); totais de abertas vieram de
-   `xcl-dev/xcl`.
-7. **`NVIDIA`: 6 PRs abertas com conteúdo já integrado** (`#385`, `#815`, `#1114`, `#1633`, `#1776`,
-   `#1780`); 32 fecharam em `08:16:53Z`–`08:16:55Z`, fora da janela.
+1. **`Belobug` e `avatarmanz` em 404 pela vigésima sexta hora** — sem leitura, sem delta.
+2. **Tabela de pistas do critério 3 inexistente** — oitava execução.
+3. **`NVIDIA`: 1.224 commits de ramos laterais** entraram por 6 merges de wave e não foram documentados um
+   a um; o que se afirma sobre eles é o que o merge trouxe.
+4. **`xcl`: dívida de 449 commits antigos** continua inalcançável pelo `compare`.
+5. **`DexNom`: divergência de hash** entre o catálogo (`17de445`) e o corpo do `#183` (`570a941`).
+6. **Coleta de mesclados pela API REST**, não pelo `gh pr list --search` do texto do procedimento.
+7. **Primeira coleta de PRs por script PowerShell estourou a saída**; foi refeita pela API.
 
-Detalhe completo em `docs/updates/2026-11-30/00/_falhas.md`.
-
-## Publicação (passo 5)
-
-- Commit de conteúdo na `public`: **`11c1452`** — `docs(updates): 2026-11-30 00:00`, 6 arquivos
-  (`_triagem.md`, `VIctory-NVIDIA.md`, `_falhas.md`, `docs/updates/INDEX.md`, `state/watch.json`,
-  `state/last-run.md`), **327 inserções e 89 remoções**.
-- `git push origin public:main`: **sucesso** — `70950dd..11c1452  public -> main`; `git ls-remote origin
-  refs/heads/main` devolveu `11c1452f79862972d4e6cb5e92708c674b9e5c4b`, igual ao `git rev-parse HEAD` da
-  `public` no momento do push.
-- Este parágrafo é o commit de fechamento na `public`, empurrado na mesma branch e recebido pela `main` no
-  merge único da execução (`git switch main && git merge --no-ff public`, depois `git push private main`).
-- Nenhum `git reset --hard`, nenhum merge de `main` na `public`, nenhuma escrita nos 15 monitorados. O
-  `state/watch.json` foi empurrado junto com os documentos: se o push falhasse, os cursores desta hora
-  teriam de ser revertidos para reprocessar o mesmo delta — passou, então os cursores valem.
+Detalhe completo em `docs/updates/2026-11-30/01/_falhas.md`.
