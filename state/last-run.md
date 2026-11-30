@@ -105,3 +105,17 @@ ficou registrado em `_falhas.md` e no estado; a fila real é de 17 commits, não
 7. **Primeira coleta de PRs por script PowerShell estourou a saída**; foi refeita pela API.
 
 Detalhe completo em `docs/updates/2026-11-30/01/_falhas.md`.
+
+## Publicação (passo 5)
+
+- Commit de conteúdo na `public`: **`4d597c6`** — `docs(updates): 2026-11-30 01:00`, 9 arquivos
+  (os seis documentos de `01/`, `docs/updates/INDEX.md`, `state/watch.json`, `state/last-run.md`),
+  **548 inserções e 89 remoções**.
+- `git push origin public:main`: **sucesso** — `c2f5ec3..4d597c6  public -> main`; `git ls-remote origin
+  refs/heads/main` devolveu `4d597c6cf9a7f0a53ff7b8efe4fcd1f5f525d345`, igual ao `git rev-parse HEAD` da
+  `public` no momento do push.
+- Este parágrafo é o commit de fechamento na `public`, empurrado na mesma branch e recebido pela `main` no
+  merge único da execução (`git switch main && git merge --no-ff public`, depois `git push private main`).
+- Nenhum `git reset --hard`, nenhum merge de `main` na `public`, nenhuma escrita nos 15 monitorados. O
+  `state/watch.json` foi empurrado junto com os documentos: se o push falhasse, os cursores desta hora
+  teriam de ser revertidos para reprocessar o mesmo delta — passou, então os cursores valem.
