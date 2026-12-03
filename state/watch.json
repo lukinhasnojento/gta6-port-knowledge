@@ -1,112 +1,122 @@
 {
-    "updated":  "2026-12-03T17:08:51Z",
-    "baselined":  true,
-    "note":  "Estado da rotina horaria. baselined=true significa que a primeira execucao ja gravou os cursores sem documentar nada. last_commit (SHA completo) e o cursor de commits da branch default: so avanca ate o ultimo commit documentado. commit_cursor e head_at_run so aparecem quando o teto de 40 commits corta a faixa ou quando o cursor fica parado de proposito; o proximo ciclo comeca em commit_cursor. last_pr_number e o cursor de PRs ABERTOS apenas. last_run e o cursor de PRs MESCLADOS (comparado com mergedAt) e so avanca nos repositorios que entraram no deep dive; nos demais fica parado junto com o cursor de commits, como o procedimento manda. DOIS RELOGIOS: o campo updated usa UTC real; conferir o relogio a cada hora (o relogio local esta em UTC-3; Get-Date com \u0027Z\u0027 literal mente). COLETA DE MESCLADOS: nao usar gh pr list --state merged --search. Usar a API REST repos/{o}/{r}/pulls?state=closed\u0026sort=updated\u0026direction=desc\u0026per_page=50, paginando ate o updated_at mais antigo da pagina cair abaixo do last_run, e filtrar merged_at \u003e last_run. COLETA DE COMMITS: usar repos/{o}/{r}/compare/{cursor}...{head} e o campo ahead_by. ATENCAO AO CURSOR: compare a partir de um cursor que nao e ancestral de tudo o que ja foi documentado devolve commits ja documentados. Pular SEMPRE por hash. Janela de PRs abertos: a lista de 100 mais novas pode esconder PRs acima do cursor; quando o total devolvido e 100, o real e \u003e= 100. HISTORICO REESCRITO: quando o compare devolve diverged, o head NOVO vira cursor e os commits da cadeia nova sao documentados; os hashes antigos ficam mortos e os documentos anteriores nao podem ser \u0027corrigidos\u0027 por deducao. EXECUCAO 02:00: triados os 15 (13 com medicao completa), documentados 4 (xcl, VIctory-NVIDIA, TuxBox, victory-fork). 42 commits na janela (33 descritos um a um: xcl 11 de 11, NVIDIA 17 de 17 de linha principal; os 4 READMEs do kelvaroq e os 8 restantes sao merges/count duplicado) e 17 merges (xcl 5, NVIDIA 10, kelvaroq 2 ja lidos); 72 PRs abertas catalogadas acima dos cursores, 76 criadas na janela. Criterio 1 NAO acionou por hash (42 hashes contra 306 linhas, zero interseccao); acionou POR MECANISMO na victory-fork #1522 (chave do cache de shader, classe de D-02). Achado: a fila de commits do NVIDIA ZERA - 27 no compare, 17 de linha principal e 10 merges de 1 commit de ramo cada; commit_cursor e head_at_run foram removidos. Achado: xcl drenou 5 merges de ramos antigos (24/11 a 28/11) as 01:35-01:38Z. Limite: as 13 PRs novas da victory-fork nao tem numero acima de #1532, entao o cursor de abertos nao avanca.",
-    "repos":  {
-                  "ivall/xcl":  {
-                                    "default_branch":  "main",
-                                    "last_commit":  "9335bc0d86dbdc17c0e322bca617f35375b3e289",
-                                    "last_pr_number":  3487,
-                                    "last_run":  "2026-11-30T02:07:00Z",
-                                    "pendencia":  "Hora 02:00 fechada: 11 commits (5 merges de 01:35:50Z-01:38:17Z, de #1192, #3154, #2694, #1082 e #1322) e 16 PRs acima do cursor documentados em docs/updates/2026-11-30/02/xcl.md; cursor de commits 53e85fb1 -\u003e 9335bc0d e last_pr_number 3471 -\u003e 3487. As 6 correcoes sao: scanner de container sem decodificar instrucao (rdna2_scan.rs), BVH vazia/raio NaN, XGameSave GetContainerInfo sem dados devolve S_OK, MAXIMUM_ALLOWED pelo overlay, handle de sampler estatico antes do terminador e slot compacto no bloco do primeiro valor para ver a mascara EXEC do DispatchX. A divida antiga de 449 commits (23/11 a 28/11) continua fora do alcance do compare."
-                                },
-                  "R0Y00/Xbox2Windows":  {
-                                             "default_branch":  "main",
-                                             "last_commit":  "47c30feb98b8759486667079fccc574c872f432c",
-                                             "last_pr_number":  3521,
-                                             "last_run":  "2026-11-30T01:18:00Z",
-                                             "pendencia":  "0 commits (identical) e zero merges na hora 02:00. 10 PRs abertas acima do cursor #3521 (#3522-#3532), 2 criadas na janela (#3531/#3532, slot 57 derivado de PSI1/pares publicados); sinal fraco por criterio 2 so pelo titulo. Ficou na fila (6o) pelo teto de 4. Cursor parado."
-                                         },
-                  "californiaAlmonds/OpenScarlett":  {
-                                                         "default_branch":  "main",
-                                                         "last_commit":  "48a98fcd31a9f5d6c8ba344592215c1539d6e7dc",
-                                                         "last_pr_number":  66,
-                                                         "last_run":  "2026-11-27T13:05:00Z",
-                                                         "pendencia":  "0 commits (identical) e nenhuma PR acima do cursor #66 (2 abertas, ambas \u003c= #66). Sem sinal."
-                                                     },
-                  "omonkeyz/xbox-emulator":  {
-                                                 "default_branch":  "main",
-                                                 "last_commit":  "a618736df799d21d9a565d08893355fc3c96fdf5",
-                                                 "last_pr_number":  395,
-                                                 "last_run":  "2026-11-26T04:15:00Z",
-                                                 "pendencia":  "0 commits (identical) e nenhuma PR acima do cursor #395 (25 abertas, todas antigas). Sem sinal."
-                                             },
-                  "brcly/TuxBox":  {
-                                       "default_branch":  "main",
-                                       "last_commit":  "f482572aab0b508d5a3c3a9138e2a149fd107671",
-                                       "last_pr_number":  563,
-                                       "last_run":  "2026-11-30T02:07:00Z",
-                                       "pendencia":  "0 commits (identical) e zero merges na hora 02:00. Deep dive por criterio 2: 7 PRs acima do cursor #555 (#557-#563, 5 criadas na janela) documentadas em docs/updates/2026-11-30/02/TuxBox.md; last_pr_number 555 -\u003e 563. #563 publica textura escrita por descritor de tabela ao lado do bitmap de #462 (autor mediu 24/26 Lanes antes e 26/26 depois em AMD iGPU e RTX 5090) e #562 nomeia o padding que vazava 6 bytes de pilha no registro de 32 bytes. As 4 PRs fechadas sem merge de 29/11 seguem documentadas em 2026-11-29/23."
-                                   },
-                  "holdmysocks/SixNG":  {
-                                            "default_branch":  "master",
-                                            "last_commit":  "372403f62cb1e7172f96fb97c520a47a04f33ba8",
-                                            "last_pr_number":  647,
-                                            "last_run":  "2026-11-29T23:18:00Z",
-                                            "pendencia":  "Fila zerada: 1 commit (372403f6, squash de #649, merged_at 22:23:29Z) descrito; 0 PRs abertas."
-                                        },
-                  "stellarr-studio/kelvaroq":  {
-                                                   "default_branch":  "main",
-                                                   "last_commit":  "92606ea7f5da5bab74e4eee7f3045b060c7020a8",
-                                                   "last_pr_number":  null,
-                                                   "last_run":  "2026-11-27T16:52:39Z",
-                                                   "pendencia":  "Os mesmos 4 commits de README de 03:00 (head 6fdf85a5 = cursor + 4) e os mesmos 2 merges (#39, #40) ja lidos; reaparecem porque o last_run do repositorio esta em 27/11. Nada novo, cursor parado de proposito."
-                                               }
-              },
-    "gone":  [
-                 {
-                     "repo":  "avatarmanz/VIctory-7900XTX",
-                     "status_http":  404,
-                     "reason":  "removido 2026-11-27 por violacao de ToS",
-                     "checked_at":  "2026-12-03T17:08:51Z"
-                 },
-                 {
-                     "repo":  "Belobug/VIctory-Belobug-AMD",
-                     "status_http":  404,
-                     "reason":  "removido 2026-11-27 por violacao de ToS",
-                     "checked_at":  "2026-12-03T17:08:51Z"
-                 },
-                 {
-                     "repo":  "DexNom/VIctory",
-                     "status_http":  451,
-                     "reason":  "DMCA 2026-12-01, caiu com a rede do VIctory",
-                     "checked_at":  "2026-12-03T17:08:51Z"
-                 },
-                 {
-                     "repo":  "fxceless/victory-fork",
-                     "status_http":  451,
-                     "reason":  "DMCA 2026-12-01, nomeado",
-                     "checked_at":  "2026-12-03T17:08:51Z"
-                 },
-                 {
-                     "repo":  "Marvisak/VIctory",
-                     "status_http":  451,
-                     "reason":  "DMCA 2026-12-01, nomeado",
-                     "checked_at":  "2026-12-03T17:08:51Z"
-                 },
-                 {
-                     "repo":  "trustno1-coder/VIctory-NVIDIA",
-                     "status_http":  451,
-                     "reason":  "DMCA 2026-12-01, nomeado",
-                     "checked_at":  "2026-12-03T17:08:51Z"
-                 },
-                 {
-                     "repo":  "uiliannn/VItoriaBr",
-                     "status_http":  404,
-                     "reason":  "removido sem aviso publico",
-                     "checked_at":  "2026-12-03T17:08:51Z"
-                 },
-                 {
-                     "repo":  "walkthestars/GTA6-Asset-Info",
-                     "status_http":  404,
-                     "reason":  "removido sem aviso publico",
-                     "checked_at":  "2026-12-03T17:08:51Z"
-                 }
-             ],
-    "gone_note":  "Repositorios declarados em gone estao ausentes de proposito. A reducao de repos e valida quando o nome aparece aqui; sem isso, reducao significa perda acidental e a escrita deve ser abortada.",
-    "backlog":  [
-
-                ],
-    "runs":  45,
-    "last_error":  null
+  "updated": "2026-12-03T18:06:12Z",
+  "baselined": true,
+  "note": "Estado da rotina horaria. baselined=true significa que a primeira execucao ja gravou os cursores sem documentar nada. last_commit (SHA completo) e o cursor de commits da branch default: so avanca ate o ultimo commit documentado. commit_cursor e head_at_run so aparecem quando o teto de 40 commits corta a faixa ou quando o cursor fica parado de proposito; o proximo ciclo comeca em commit_cursor. last_pr_number e o cursor de PRs ABERTOS apenas. last_run e o cursor de PRs MESCLADOS (comparado com mergedAt) e so avanca nos repositorios que entraram no deep dive; nos demais fica parado junto com o cursor de commits, como o procedimento manda. DOIS RELOGIOS: o campo updated usa UTC real; conferir o relogio a cada hora (o relogio local esta em UTC-3; Get-Date com 'Z' literal mente). COLETA DE MESCLADOS: nao usar gh pr list --state merged --search. Usar a API REST repos/{o}/{r}/pulls?state=closed&sort=updated&direction=desc&per_page=50, paginando ate o updated_at mais antigo da pagina cair abaixo do last_run, e filtrar merged_at > last_run. COLETA DE COMMITS: usar repos/{o}/{r}/compare/{cursor}...{head} e o campo ahead_by; o endpoint NAO pagina (page/per_page devolvem 404) e entrega 250 commits no maximo por chamada, entao ahead_by maior que 250 significa faixa parcialmente lida. ATENCAO AO CURSOR: compare a partir de um cursor que nao e ancestral de tudo o que ja foi documentado devolve commits ja documentados. Pular SEMPRE por hash. Janela de PRs abertos: a lista de 100 mais novas pode esconder PRs acima do cursor; quando o total devolvido e 100, o real e >= 100. HISTORICO REESCRITO: quando o compare devolve diverged, o head NOVO vira cursor e os commits da cadeia nova sao documentados; os hashes antigos ficam mortos e os documentos anteriores nao podem ser 'corrigidos' por deducao. EXECUCAO 17:00 de 2026-12-03: 7 repositorios ativos (8 em gone), 160 commits descritos um a um (40 x Xbox2Windows, xcl, OpenScarlett, TuxBox), 0 merges de PR dentro das faixas documentadas, cursores de commit avancados em 4 e PRs abertas catalogadas em 3. Divergencias declaradas em state/last-run.md e docs/updates/2026-12-03/17/_falhas.md: compare de 655/292/277 commits contra 250 devolvidos, e 176 PRs do xcl acima do cursor nao catalogadas.",
+  "repos": {
+    "ivall/xcl": {
+      "default_branch": "main",
+      "last_commit": "86e96d09fa03b5e4af76d2f4d159c7f9ad2a7d90",
+      "commit_cursor": "86e96d09fa03b5e4af76d2f4d159c7f9ad2a7d90",
+      "head_at_run": "a815de932c4dc8da3b383ca44f4b094aa406fec9",
+      "last_pr_number": 3487,
+      "last_run": "2026-12-03T17:52:00Z",
+      "pendencia": "Hora 17:00: 40 dos 292 commits documentados (99e95f27 -> 86e96d09, de 2026-11-25T02:17Z a 2026-11-29T20:30Z); 252 restantes ficam para os proximos ciclos. 0 merges dentro da faixa (as 125 PRs mescladas na janela entraram depois de 86e96d09). last_pr_number PARADO em 3487: 221 PRs acima do cursor, so as 45 de #3734-#3791 catalogadas. Nenhum hash de catalogo; D-06/D-07 acionaram por mecanismo em c3015b19 (remocao da recusa de V_CVT_F16_F32/V_MUL_F16/V_PK_MUL_F16 no per-lane)."
+    },
+    "R0Y00/Xbox2Windows": {
+      "default_branch": "main",
+      "last_commit": "4257a9093fa546081be37728c7a2bd76d5d10d3b",
+      "commit_cursor": "4257a9093fa546081be37728c7a2bd76d5d10d3b",
+      "head_at_run": "adfc0d9455a3da318e6a561d0d5c93254314b7fb",
+      "last_pr_number": 3940,
+      "last_run": "2026-12-03T17:52:00Z",
+      "pendencia": "Hora 17:00: 40 dos 655 commits documentados (e30e0b37 -> 4257a909, de 2026-12-01T17:05Z a 22:41Z); 615 restantes ficam para os proximos ciclos. 9 merges de PR dentro da faixa (#3756, #3735, #3737, #3739, #3740, #3741, #3742, #3744, #3762), conferidos por merge_commit_sha. As 54 PRs abertas acima de #3521 foram todas catalogadas: last_pr_number 3521 -> 3940. Nenhum hash de catalogo; D-21 e D-18 acionaram por mecanismo em PR aberto (#3931, #3873)."
+    },
+    "californiaAlmonds/OpenScarlett": {
+      "default_branch": "main",
+      "last_commit": "abe37fe81e8147522ba43974ba724343ea2559ff",
+      "commit_cursor": "abe37fe81e8147522ba43974ba724343ea2559ff",
+      "head_at_run": "4029856eb4e0321d9b6bd82bf81eeb7afde43c8f",
+      "last_pr_number": 66,
+      "last_run": "2026-12-03T17:52:00Z",
+      "pendencia": "Hora 17:00: 40 dos 277 commits documentados (6fe5276c -> abe37fe8, de 2026-11-27T16:33Z a 2026-11-29T04:53Z); 237 restantes ficam para os proximos ciclos. 0 PRs mescladas na janela: o repositorio integra por merge local (42 merge commits de ramo na faixa). last_pr_number parado em 66: a PR #66 foi criada depois do last_run anterior mas tem numero igual ao cursor e nunca entra como 'acima'. Nenhum hash de catalogo; D-01, D-03 e D-14 acionaram por mecanismo em 44e28a83/6f848fa0/a002e6ac/7e5682dc, e87f4fb8 e f1a60991/88dec390."
+    },
+    "omonkeyz/xbox-emulator": {
+      "default_branch": "main",
+      "last_commit": "a618736df799d21d9a565d08893355fc3c96fdf5",
+      "last_pr_number": 395,
+      "last_run": "2026-11-26T04:15:00Z",
+      "pendencia": "0 commits (identical) e zero merges na hora 17:00. 2 PRs abertas acima do cursor #395 (#397 e #398, ambas de 2026-12-03T00:55Z, mapeando IIDs do GDK 2504). Sinal fraco pelo criterio 2; ficou na fila (6o) pelo teto de 4. Cursor parado."
+    },
+    "brcly/TuxBox": {
+      "default_branch": "main",
+      "last_commit": "d773bc1d6bd53e0d29e336e0099f8cc4373c5811",
+      "commit_cursor": "d773bc1d6bd53e0d29e336e0099f8cc4373c5811",
+      "head_at_run": "106120caabca7a1c89df3b16f7b770acd3a15234",
+      "last_pr_number": 675,
+      "last_run": "2026-12-03T17:52:00Z",
+      "pendencia": "Hora 17:00: 40 dos 209 commits documentados (76e0c426 -> d773bc1d, de 2026-11-29T23:07Z a 2026-11-30T03:48Z); 169 restantes ficam para os proximos ciclos. 1 PR mesclada dentro da faixa (#557, squash em 70d7e137); as outras 80 da janela sao squash commits posteriores. As 15 PRs abertas acima de #563 foram catalogadas: last_pr_number 563 -> 675. Nenhum hash de catalogo; D-17 e D-18 acionaram por mecanismo em PR aberto (#567, #621). Janela majoritariamente de higiene (clippy, unsafe documentado, TryFrom, Miri)."
+    },
+    "holdmysocks/SixNG": {
+      "default_branch": "master",
+      "last_commit": "372403f62cb1e7172f96fb97c520a47a04f33ba8",
+      "last_pr_number": 647,
+      "last_run": "2026-11-29T23:18:00Z",
+      "pendencia": "Hora 17:00: 123 commits (372403f6 -> 02277793) e 123 PRs mescladas na janela, 0 abertas. Sinal pelo criterio 2 (#675, #676, #694, #706, #763, #776, #788, #795). Ficou na fila (5o) pelo teto de 4: atraso menor que os quatro documentados. Cursor parado de proposito."
+    },
+    "stellarr-studio/kelvaroq": {
+      "default_branch": "main",
+      "last_commit": "92606ea7f5da5bab74e4eee7f3045b060c7020a8",
+      "last_pr_number": null,
+      "last_run": "2026-11-27T16:52:39Z",
+      "pendencia": "Os mesmos 6 commits de README (d5b8eac8, 71aac6f7, 8a4a9d77, 6fdf85a5, 3455729e, dfc39e1a) e os mesmos 3 merges (#39, #40, #41) ja lidos; reaparecem porque o last_run do repositorio esta em 27/11 e o cursor nunca avanca. Nada de codigo, sem sinal. Cursor parado de proposito."
+    }
+  },
+  "gone": [
+    {
+      "repo": "avatarmanz/VIctory-7900XTX",
+      "status_http": 404,
+      "reason": "removido 2026-11-27 por violacao de ToS",
+      "checked_at": "2026-12-03T17:08:51Z"
+    },
+    {
+      "repo": "Belobug/VIctory-Belobug-AMD",
+      "status_http": 404,
+      "reason": "removido 2026-11-27 por violacao de ToS",
+      "checked_at": "2026-12-03T17:08:51Z"
+    },
+    {
+      "repo": "DexNom/VIctory",
+      "status_http": 451,
+      "reason": "DMCA 2026-12-01, caiu com a rede do VIctory",
+      "checked_at": "2026-12-03T17:08:51Z"
+    },
+    {
+      "repo": "fxceless/victory-fork",
+      "status_http": 451,
+      "reason": "DMCA 2026-12-01, nomeado",
+      "checked_at": "2026-12-03T17:08:51Z"
+    },
+    {
+      "repo": "Marvisak/VIctory",
+      "status_http": 451,
+      "reason": "DMCA 2026-12-01, nomeado",
+      "checked_at": "2026-12-03T17:08:51Z"
+    },
+    {
+      "repo": "trustno1-coder/VIctory-NVIDIA",
+      "status_http": 451,
+      "reason": "DMCA 2026-12-01, nomeado",
+      "checked_at": "2026-12-03T17:08:51Z"
+    },
+    {
+      "repo": "uiliannn/VItoriaBr",
+      "status_http": 404,
+      "reason": "removido sem aviso publico",
+      "checked_at": "2026-12-03T17:08:51Z"
+    },
+    {
+      "repo": "walkthestars/GTA6-Asset-Info",
+      "status_http": 404,
+      "reason": "removido sem aviso publico",
+      "checked_at": "2026-12-03T17:08:51Z"
+    }
+  ],
+  "gone_note": "Repositorios declarados em gone estao ausentes de proposito. A reducao de repos e valida quando o nome aparece aqui; sem isso, reducao significa perda acidental e a escrita deve ser abortada.",
+  "backlog": [
+    "holdmysocks/SixNG",
+    "omonkeyz/xbox-emulator",
+    "stellarr-studio/kelvaroq"
+  ],
+  "runs": 46,
+  "last_error": null
 }
