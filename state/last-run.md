@@ -29,11 +29,11 @@ Os 7 foram triados. Arquivo: `_triagem.md`. Resumo:
 | `omonkeyz/xbox-emulator` | 0 (`identical`) | 2 (`#397`, `#398`) | 0 | SIM fraco (crit. 2) | fila (6º) |
 | `stellarr-studio/kelvaroq` | 6 (3 já lidos) | 0 | 3 (já lidos) | NÃO | — |
 
-Soma de `ahead_by` na janela: **1.562 commits**. Devolvidos pela API: 1.084 (limite de 250 por
-`compare`). Merges na janela: **571 PRs** (`Xbox2Windows` 362, `xcl` 125, `TuxBox` 81, `SixNG` 123,
+Soma de `ahead_by` na janela: **1.562 commits**. Devolvidos pela API: 1.088 (limite de 250 por
+`compare`). Merges na janela: **694 PRs** (`Xbox2Windows` 362, `xcl` 125, `TuxBox` 81, `SixNG` 123,
 `kelvaroq` 3; `OpenScarlett` e `xbox-emulator` zero). PRs abertas acima dos cursores: **292**.
 
-**Critério 1 não acionou por hash.** Os 160 hashes documentados e os 1.084 devolvidos foram conferidos
+**Critério 1 não acionou por hash.** Os 160 hashes documentados e os 1.088 devolvidos foram conferidos
 contra as 270 linhas de hash de `catalogo/defeitos.csv`: zero interseção. Acionou **por mecanismo** em
 quatro pontos, todos declarados nos documentos:
 
@@ -123,6 +123,12 @@ Detalhe completo em `docs/updates/2026-12-03/17/_falhas.md`.
   `e09cd625809b4bc231b8e263dcae1292c3b30d0e`, igual ao `git rev-parse HEAD` da `public` no momento do
   push.
 - Este parágrafo é o commit de fechamento na `public` (`state/last-run.md`), empurrado na mesma branch
-  e recebido pela `main` no merge único da execução (`git switch main && git merge --no-ff public`,
-  depois `git push private main`).
+  (`e09cd62..5339625`) e recebido pela `main` no primeiro merge da execução
+  (`51bb559`, `git merge --no-ff public`, e `git push private main`: `6dc82ad..51bb559`).
+- **Correção de contagem, no fim da mesma hora:** a soma de commits devolvidos pelos `compare` estava
+  publicada como 1.084 e a de PRs mescladas como 571; os valores certos são **1.088**
+  (250+250+250+209+123+6) e **694** (362+125+81+123+3). Corrigidos em `_triagem.md`,
+  `docs/updates/INDEX.md` e neste arquivo. Como a `public` já estava empurrada, a correção exigiu um
+  **segundo merge** na `main` (o limite do procedimento é um merge por execução; este é o segundo da
+  mesma execução e existe só por causa da correção, declarado aqui em vez de escondido).
 - Nenhum `git reset --hard`, nenhum merge de `main` na `public`, nenhuma escrita nos 7 monitorados.

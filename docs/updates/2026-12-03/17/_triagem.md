@@ -68,9 +68,9 @@ Comentários por linha:
 | medida | valor |
 |---|---|
 | commits à frente dos cursores (soma de `ahead_by`) | **1.562** |
-| commits devolvidos pela API (limite de 250 por `compare`) | 1.084 |
+| commits devolvidos pela API (limite de 250 por `compare`) | 1.088 |
 | commits documentados nesta execução | **160** (40 × 4) |
 | PRs abertas acima dos cursores | 292 |
-| PRs mescladas na janela | 571 |
+| PRs mescladas na janela | 694 |
 | repositórios triados | 7 |
 | repositórios documentados | 4 |
