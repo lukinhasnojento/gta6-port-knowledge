@@ -1,41 +1,41 @@
 {
-  "updated": "2026-12-03T18:06:12Z",
+  "updated": "2026-12-03T15:30:00Z",
   "baselined": true,
-  "note": "Estado da rotina horaria. baselined=true significa que a primeira execucao ja gravou os cursores sem documentar nada. last_commit (SHA completo) e o cursor de commits da branch default: so avanca ate o ultimo commit documentado. commit_cursor e head_at_run so aparecem quando o teto de 40 commits corta a faixa ou quando o cursor fica parado de proposito; o proximo ciclo comeca em commit_cursor. last_pr_number e o cursor de PRs ABERTOS apenas. last_run e o cursor de PRs MESCLADOS (comparado com mergedAt) e so avanca nos repositorios que entraram no deep dive; nos demais fica parado junto com o cursor de commits, como o procedimento manda. DOIS RELOGIOS: o campo updated usa UTC real; conferir o relogio a cada hora (o relogio local esta em UTC-3; Get-Date com 'Z' literal mente). COLETA DE MESCLADOS: nao usar gh pr list --state merged --search. Usar a API REST repos/{o}/{r}/pulls?state=closed&sort=updated&direction=desc&per_page=50, paginando ate o updated_at mais antigo da pagina cair abaixo do last_run, e filtrar merged_at > last_run. COLETA DE COMMITS: usar repos/{o}/{r}/compare/{cursor}...{head} e o campo ahead_by; o endpoint NAO pagina (page/per_page devolvem 404) e entrega 250 commits no maximo por chamada, entao ahead_by maior que 250 significa faixa parcialmente lida. ATENCAO AO CURSOR: compare a partir de um cursor que nao e ancestral de tudo o que ja foi documentado devolve commits ja documentados. Pular SEMPRE por hash. Janela de PRs abertos: a lista de 100 mais novas pode esconder PRs acima do cursor; quando o total devolvido e 100, o real e >= 100. HISTORICO REESCRITO: quando o compare devolve diverged, o head NOVO vira cursor e os commits da cadeia nova sao documentados; os hashes antigos ficam mortos e os documentos anteriores nao podem ser 'corrigidos' por deducao. EXECUCAO 17:00 de 2026-12-03: 7 repositorios ativos (8 em gone), 160 commits descritos um a um (40 x Xbox2Windows, xcl, OpenScarlett, TuxBox), 0 merges de PR dentro das faixas documentadas, cursores de commit avancados em 4 e PRs abertas catalogadas em 3. Divergencias declaradas em state/last-run.md e docs/updates/2026-12-03/17/_falhas.md: compare de 655/292/277 commits contra 250 devolvidos, e 176 PRs do xcl acima do cursor nao catalogadas.",
+  "note": "Estado da rotina horaria. baselined=true significa que a primeira execucao ja gravou os cursores sem documentar nada. last_commit (SHA completo) e o cursor de commits da branch default: so avanca ate o ultimo commit documentado. commit_cursor e head_at_run so aparecem quando o teto de 40 commits corta a faixa ou quando o cursor fica parado de proposito; o proximo ciclo comeca em commit_cursor. last_pr_number e o cursor de PRs ABERTOS apenas. last_run e o cursor de PRs MESCLADOS (comparado com mergedAt) e so avanca nos repositorios que entraram no deep dive; nos demais fica parado junto com o cursor de commits, como o procedimento manda. DOIS RELOGIOS: o campo updated usa UTC real; conferir o relogio a cada hora (o relogio local esta em UTC-3; Get-Date com 'Z' literal mente). COLETA DE MESCLADOS: nao usar gh pr list --state merged --search. Usar a API REST repos/{o}/{r}/pulls?state=closed&sort=updated&direction=desc&per_page=50, paginando ate o updated_at mais antigo da pagina cair abaixo do last_run, e filtrar merged_at > last_run. COLETA DE COMMITS: usar repos/{o}/{r}/compare/{cursor}...{head} e o campo ahead_by; o endpoint NAO pagina (page/per_page devolvem 404) e entrega 250 commits no maximo por chamada, entao ahead_by maior que 250 significa faixa parcialmente lida. ATENCAO AO CURSOR: compare a partir de um cursor que nao e ancestral de tudo o que ja foi documentado devolve commits ja documentados. Pular SEMPRE por hash. Janela de PRs abertos: a lista de 100 mais novas pode esconder PRs acima do cursor; quando o total devolvido e 100, o real e >= 100. HISTORICO REESCRITO: quando o compare devolve diverged, o head NOVO vira cursor e os commits da cadeia nova sao documentados; os hashes antigos ficam mortos e os documentos anteriores nao podem ser 'corrigidos' por deducao. EXECUCAO 17:00 de 2026-12-03: 7 repositorios ativos (8 em gone), 160 commits descritos um a um (40 x Xbox2Windows, xcl, OpenScarlett, TuxBox), 0 merges de PR dentro das faixas documentadas, cursores de commit avancados em 4 e PRs abertas catalogadas em 3. Divergencias declaradas em state/last-run.md e docs/updates/2026-12-03/17/_falhas.md: compare de 655/292/277 commits contra 250 devolvidos, e 176 PRs do xcl acima do cursor nao catalogadas. EXECUCAO 15:00 de 2026-12-03 (relogio corrigido): o sistema estava 3 h adiantado no run anterior e os last_run gravados como 17:52Z foram recuados para 15:06Z (instante real do fim da coleta de 17:00, conferido por updated=18:06:12Z menos 3 h e pelo mtime); TuxBox tambem. 7 repositorios ativos, 120 commits descritos (40 x xcl 342, 40 x Xbox2Windows 339 - 3 novos + 37 do atraso -, 40 x OpenScarlett 210), 0 merges na janela, 0 hash de catalogo. Cursor de Xbox2Windows avancou so ate o 37o do lote para respeitar o teto de 40 contando os 3 commits novos. Os numeros de ahead_by NAO reconciliam entre cursores (xcl 292->342, Xbox2Windows 658->339, OpenScarlett 277->210, todos reproduzidos hoje); os cursores estao confirmados por hash e a divergencia fica aberta em docs/updates/2026-12-03/15/_falhas.md, item 2.",
   "repos": {
     "ivall/xcl": {
       "default_branch": "main",
-      "last_commit": "86e96d09fa03b5e4af76d2f4d159c7f9ad2a7d90",
-      "commit_cursor": "86e96d09fa03b5e4af76d2f4d159c7f9ad2a7d90",
+      "last_commit": "9dacd60778134f6e9ce0c7c884dd681ad845afee",
+      "commit_cursor": "9dacd60778134f6e9ce0c7c884dd681ad845afee",
       "head_at_run": "a815de932c4dc8da3b383ca44f4b094aa406fec9",
       "last_pr_number": 3487,
-      "last_run": "2026-12-03T17:52:00Z",
-      "pendencia": "Hora 17:00: 40 dos 292 commits documentados (99e95f27 -> 86e96d09, de 2026-11-25T02:17Z a 2026-11-29T20:30Z); 252 restantes ficam para os proximos ciclos. 0 merges dentro da faixa (as 125 PRs mescladas na janela entraram depois de 86e96d09). last_pr_number PARADO em 3487: 221 PRs acima do cursor, so as 45 de #3734-#3791 catalogadas. Nenhum hash de catalogo; D-06/D-07 acionaram por mecanismo em c3015b19 (remocao da recusa de V_CVT_F16_F32/V_MUL_F16/V_PK_MUL_F16 no per-lane)."
+      "last_run": "2026-12-03T15:06:00Z",
+      "pendencia": "Hora 15:00: 40 dos 342 commits documentados (30122062 -> 9dacd607, de 2026-11-29T17:25Z a 2026-11-30T00:34Z); 302 restantes ficam para os proximos ciclos. 0 merges dentro da faixa. last_pr_number PARADO em 3487: 224 PRs abertas acima do cursor (300 no total), so as 12 mais novas lidas (#3782-#3794, tres criadas nesta hora). Nenhum hash de catalogo; D-06/D-07 acionaram por mecanismo em 9ad265a6 (o caminho per-lane volta a usar os conversores/produtos f16 de #1426) e 8ccca2a4 (abs/neg do VOP3 no bit de sinal). last_run corrigido de 17:52Z para 15:06Z (relogio do sistema estava 3 h adiantado)."
     },
     "R0Y00/Xbox2Windows": {
       "default_branch": "main",
-      "last_commit": "4257a9093fa546081be37728c7a2bd76d5d10d3b",
-      "commit_cursor": "4257a9093fa546081be37728c7a2bd76d5d10d3b",
-      "head_at_run": "adfc0d9455a3da318e6a561d0d5c93254314b7fb",
+      "last_commit": "8cf947292f438ec4a31add72e4ee211fa72d53be",
+      "commit_cursor": "8cf947292f438ec4a31add72e4ee211fa72d53be",
+      "head_at_run": "4b2c8343de9b8bf1228271a7d8df4f3369260896",
       "last_pr_number": 3940,
-      "last_run": "2026-12-03T17:52:00Z",
-      "pendencia": "Hora 17:00: 40 dos 655 commits documentados (e30e0b37 -> 4257a909, de 2026-12-01T17:05Z a 22:41Z); 615 restantes ficam para os proximos ciclos. 9 merges de PR dentro da faixa (#3756, #3735, #3737, #3739, #3740, #3741, #3742, #3744, #3762), conferidos por merge_commit_sha. As 54 PRs abertas acima de #3521 foram todas catalogadas: last_pr_number 3521 -> 3940. Nenhum hash de catalogo; D-21 e D-18 acionaram por mecanismo em PR aberto (#3931, #3873)."
+      "last_run": "2026-12-03T15:06:00Z",
+      "pendencia": "Hora 15:00: 3 commits novos no head (adfc0d94 -> 4b2c8343: b78e10df mesh57 descriptor words do V# do titulo, 2e0a7690 censo de refuses de draw direto com --compare, 4b2c8343 ds_write_*_d16_hi e ds_read_{u8,i8}_d16* no compute nativo) MAIS 37 dos 339 do atraso (938d01de -> 8cf94729, de 2026-12-01T22:53Z a 2026-12-02T02:13Z). Cursor avancou ate o 37o do lote, nao ate o fim dos 40, para caber no teto de 40 com os 3 novos. 0 PRs abertas acima de #3940 e 0 mescladas depois de 15:06Z (as #3801/#3939/#3784 entraram antes e vem pelo squash commit). Nenhum hash de catalogo. last_run corrigido de 17:52Z para 15:06Z."
     },
     "californiaAlmonds/OpenScarlett": {
       "default_branch": "main",
-      "last_commit": "abe37fe81e8147522ba43974ba724343ea2559ff",
-      "commit_cursor": "abe37fe81e8147522ba43974ba724343ea2559ff",
+      "last_commit": "d80be221d3e7ff7f873c51b2fba0b3de791760e7",
+      "commit_cursor": "d80be221d3e7ff7f873c51b2fba0b3de791760e7",
       "head_at_run": "4029856eb4e0321d9b6bd82bf81eeb7afde43c8f",
       "last_pr_number": 66,
-      "last_run": "2026-12-03T17:52:00Z",
-      "pendencia": "Hora 17:00: 40 dos 277 commits documentados (6fe5276c -> abe37fe8, de 2026-11-27T16:33Z a 2026-11-29T04:53Z); 237 restantes ficam para os proximos ciclos. 0 PRs mescladas na janela: o repositorio integra por merge local (42 merge commits de ramo na faixa). last_pr_number parado em 66: a PR #66 foi criada depois do last_run anterior mas tem numero igual ao cursor e nunca entra como 'acima'. Nenhum hash de catalogo; D-01, D-03 e D-14 acionaram por mecanismo em 44e28a83/6f848fa0/a002e6ac/7e5682dc, e87f4fb8 e f1a60991/88dec390."
+      "last_run": "2026-12-03T15:06:00Z",
+      "pendencia": "Hora 15:00: 40 dos 210 commits documentados (ce0d9aae -> d80be221, de 2026-11-29T04:55Z a 2026-11-30T07:44Z); 170 restantes. 0 PRs abertas acima do cursor #66 e 0 mescladas na janela (o repositorio integra por merge local: 13 merges de ramo na faixa, nenhum PR). Nenhum hash de catalogo; D-01 (d400676b page tokens no Submit), D-03 (2fc56f51 MEM_RESET ignorado) e D-14 (20eb708b/e181e02c readback mesclado na ordem da GPU) acionaram por mecanismo. last_run corrigido de 17:52Z para 15:06Z."
     },
     "omonkeyz/xbox-emulator": {
       "default_branch": "main",
       "last_commit": "a618736df799d21d9a565d08893355fc3c96fdf5",
       "last_pr_number": 395,
       "last_run": "2026-11-26T04:15:00Z",
-      "pendencia": "0 commits (identical) e zero merges na hora 17:00. 2 PRs abertas acima do cursor #395 (#397 e #398, ambas de 2026-12-03T00:55Z, mapeando IIDs do GDK 2504). Sinal fraco pelo criterio 2; ficou na fila (6o) pelo teto de 4. Cursor parado."
+      "pendencia": "Hora 15:00: 0 commits (identical) e 0 merges. 2 PRs abertas acima do cursor #395 (#397 e #398, de 2026-12-03T00:55Z, mapeando IIDs do GDK 2504). Sinal fraco; ficou na fila pelo teto e pelo criterio. Cursor parado."
     },
     "brcly/TuxBox": {
       "default_branch": "main",
@@ -43,22 +43,22 @@
       "commit_cursor": "d773bc1d6bd53e0d29e336e0099f8cc4373c5811",
       "head_at_run": "106120caabca7a1c89df3b16f7b770acd3a15234",
       "last_pr_number": 675,
-      "last_run": "2026-12-03T17:52:00Z",
-      "pendencia": "Hora 17:00: 40 dos 209 commits documentados (76e0c426 -> d773bc1d, de 2026-11-29T23:07Z a 2026-11-30T03:48Z); 169 restantes ficam para os proximos ciclos. 1 PR mesclada dentro da faixa (#557, squash em 70d7e137); as outras 80 da janela sao squash commits posteriores. As 15 PRs abertas acima de #563 foram catalogadas: last_pr_number 563 -> 675. Nenhum hash de catalogo; D-17 e D-18 acionaram por mecanismo em PR aberto (#567, #621). Janela majoritariamente de higiene (clippy, unsafe documentado, TryFrom, Miri)."
+      "last_run": "2026-12-03T15:06:00Z",
+      "pendencia": "Hora 15:00: 169 commits atras (d773bc1d -> 106120ca), 0 commits e 0 PRs novos desde 15:06Z. Sem sinal pelos criterios 1-3 e abaixo de 200 no criterio 4: nao elegivel para o deep dive. Cursor parado de proposito. last_run corrigido de 17:52Z para 15:06Z (nao avancou)."
     },
     "holdmysocks/SixNG": {
       "default_branch": "master",
       "last_commit": "372403f62cb1e7172f96fb97c520a47a04f33ba8",
       "last_pr_number": 647,
       "last_run": "2026-11-29T23:18:00Z",
-      "pendencia": "Hora 17:00: 123 commits (372403f6 -> 02277793) e 123 PRs mescladas na janela, 0 abertas. Sinal pelo criterio 2 (#675, #676, #694, #706, #763, #776, #788, #795). Ficou na fila (5o) pelo teto de 4: atraso menor que os quatro documentados. Cursor parado de proposito."
+      "pendencia": "Hora 15:00: 123 commits (372403f6 -> 02277793) e 123 PRs mescladas, mas a janela e a antiga desde 2026-11-29T23:18Z (o cursor nunca avanca) e ja foi lida em 29/11. Nada novo nesta hora. Cursor parado de proposito."
     },
     "stellarr-studio/kelvaroq": {
       "default_branch": "main",
       "last_commit": "92606ea7f5da5bab74e4eee7f3045b060c7020a8",
       "last_pr_number": null,
       "last_run": "2026-11-27T16:52:39Z",
-      "pendencia": "Os mesmos 6 commits de README (d5b8eac8, 71aac6f7, 8a4a9d77, 6fdf85a5, 3455729e, dfc39e1a) e os mesmos 3 merges (#39, #40, #41) ja lidos; reaparecem porque o last_run do repositorio esta em 27/11 e o cursor nunca avanca. Nada de codigo, sem sinal. Cursor parado de proposito."
+      "pendencia": "Hora 15:00: os mesmos 6 commits de README (d5b8eac8, 71aac6f7, 8a4a9d77, 6fdf85a5, 3455729e, dfc39e1a) e os mesmos 3 merges (#39, #40, #41) ja lidos, porque o last_run do repositorio esta em 27/11 e o cursor nunca avanca. Nada de codigo, sem sinal. Cursor parado de proposito."
     }
   },
   "gone": [
@@ -113,10 +113,11 @@
   ],
   "gone_note": "Repositorios declarados em gone estao ausentes de proposito. A reducao de repos e valida quando o nome aparece aqui; sem isso, reducao significa perda acidental e a escrita deve ser abortada.",
   "backlog": [
+    "brcly/TuxBox",
     "holdmysocks/SixNG",
     "omonkeyz/xbox-emulator",
     "stellarr-studio/kelvaroq"
   ],
-  "runs": 46,
+  "runs": 47,
   "last_error": null
 }
