@@ -86,8 +86,7 @@ gh api repos/<owner>/<repo> --jq .default_branch
 
 Se divergir do estado, corrija o estado **antes** de calcular o delta.
 
-**2. Nunca reduza a lista de `repos`.** Se o número de entradas for menor que o do estado lido,
-aborte a escrita e registre o erro. A rotina já apagou o `stellarr-studio/kelvaroq` que havia sido
+**2. Nunca reduza a lista de `repos` sem declarar em `gone`.** Se o numero de entradas for menor que o do estado lido, aborte a escrita e registre o erro — a rotina ja apagou o `stellarr-studio/kelvaroq` que havia sido adicionado a mao. A excecao: repositorio removido do GitHub sai de `repos` e entra em `gone` com `status_http`, `reason` e data, e so entao a reducao e legitima (ver docs/updates/2026-12-01/takedown-dmca.md).
 adicionado à mão, porque reconstruiu o estado a partir do próprio conjunto de trabalho em vez de
 mesclar.
 
