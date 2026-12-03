@@ -114,10 +114,14 @@ Detalhe completo em `docs/updates/2026-12-03/17/_falhas.md`.
 
 ## Publicação (passo 5)
 
-- Commit de conteúdo na `public`: **registrado no commit de fechamento abaixo** — `docs(updates):
-  2026-12-03 17:00`, 8 arquivos (os seis de `17/` — `xcl.md`, `Xbox2Windows.md`, `OpenScarlett.md`,
-  `TuxBox.md`, `_triagem.md`, `_falhas.md` —, `docs/updates/INDEX.md` e `state/watch.json`).
-- `git push origin public:main`: **sucesso** — `df00c26..<commit de conteúdo>  public -> main`.
+- Commit de conteúdo na `public`: **`e09cd62`** — `docs(updates): 2026-12-03 17:00`, 9 arquivos (os
+  seis de `17/` — `xcl.md`, `Xbox2Windows.md`, `OpenScarlett.md`, `TuxBox.md`, `_triagem.md`,
+  `_falhas.md` —, `docs/updates/INDEX.md`, `state/watch.json` e `state/last-run.md`), **931 inserções
+  e 205 remoções**.
+- `git push origin public:main`: **sucesso** — `df00c26..e09cd62  public -> main`;
+  `git ls-remote origin refs/heads/main` devolveu
+  `e09cd625809b4bc231b8e263dcae1292c3b30d0e`, igual ao `git rev-parse HEAD` da `public` no momento do
+  push.
 - Este parágrafo é o commit de fechamento na `public` (`state/last-run.md`), empurrado na mesma branch
   e recebido pela `main` no merge único da execução (`git switch main && git merge --no-ff public`,
   depois `git push private main`).
