@@ -77,10 +77,12 @@ há o que documentar: os dois cursores ficam **parados** e o próximo ciclo deci
 
 ## Publicação (passo 5)
 
-- Commit de conteúdo na `public`: **`PENDENTE`** — `docs(updates): 2026-12-05 19:00`, com
-  `docs/updates/2026-12-05/19/_triagem.md`, `docs/updates/INDEX.md` e `state/watch.json`.
-- `git push origin public:main`: **PENDENTE**.
-- Merge único na `main` (`git switch main && git merge --no-ff public`, depois
-  `git push private main`): **PENDENTE**.
+- Commit de conteúdo na `public`: **`f4a7229`** — `docs(updates): 2026-12-05 19:00`, **4 arquivos**
+  (`docs/updates/2026-12-05/19/_triagem.md`, `docs/updates/INDEX.md`, `state/watch.json` e
+  `state/last-run.md`), 118 inserções e 73 remoções.
+- `git push origin public:main`: **sucesso** — `80ea6a5..f4a7229  public -> main`.
+- Este parágrafo é o commit de fechamento na `public` (`docs(state): fechamento da execucao
+  2026-12-05 19:00`), empurrado na mesma branch e recebido pela `main` no **merge único** da
+  execução (`git switch main && git merge --no-ff public`, depois `git push private main`).
 - Nenhum `git reset --hard origin/main`, nenhum merge de `main` na `public`, nenhuma escrita nos
   repositórios monitorados.
