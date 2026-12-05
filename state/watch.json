@@ -15,7 +15,7 @@
       "last_commit": "a618736df799d21d9a565d08893355fc3c96fdf5",
       "last_pr_number": 395,
       "last_run": "2026-11-26T04:15:00Z",
-      "pendencia": "Hora 23:00 de 2026-12-05: compare a618736d...main = identical (ahead 0, behind 0), head parado em a618736d (2025-11-25T13:10:51Z; pushed_at 2025-11-25T13:47:56Z). 0 merges desde 2026-11-26T04:15:00Z: a primeira pagina de 100 fechadas por updated desc termina em 2025-11-25T13:08:42Z, abaixo do last_run, logo a janela inteira foi coberta. As mesmas 2 PRs abertas acima do cursor #395 (#397 e #398, de 2026-12-03T00:55Z, updated_at igual ao createdAt; 27 abertas no total). Sem delta e sem o criterio 3 (tabela de pistas inexistente), nao ha o que documentar. Cursor parado."
+      "pendencia": "Hora 23:00 de 2026-12-05: compare a618736d...main = identical (ahead 0, behind 0), head parado em a618736d (autor 2025-11-25T13:10:51Z, committer 13:19:29Z; pushed_at 2025-11-25T13:47:56Z). 0 merges desde 2026-11-26T04:15:00Z: a primeira pagina de 100 fechadas por updated desc termina em 2025-11-25T13:08:42Z, abaixo do last_run, logo a janela inteira foi coberta. As mesmas 2 PRs abertas acima do cursor #395 (#397 e #398, de 2026-12-03T00:55Z, updated_at igual ao createdAt; 27 abertas no total). Sem delta e sem o criterio 3 (tabela de pistas inexistente), nao ha o que documentar. Cursor parado."
     }
   },
   "gone": [
