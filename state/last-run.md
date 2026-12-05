@@ -119,4 +119,13 @@ de `2026-12-05T01:10:00Z`.
 
 ## Publicação (passo 5)
 
-PUBLICACAO_PENDENTE
+- Commit de conteúdo na `public`: **`ee5aead`** — `docs(updates): 2026-12-05 01:00`, **5 arquivos**
+  (`docs/updates/2026-12-05/01/SixNG.md`, `docs/updates/2026-12-05/01/_triagem.md`,
+  `docs/updates/INDEX.md`, `state/watch.json` e este `state/last-run.md`), 302 inserções e 92 remoções.
+- `git push origin public:main`: **sucesso** — `91c71eb..ee5aead  public -> main`; `origin/main` =
+  `ee5aead` (conferido por `git ls-remote` e pela API).
+- Este parágrafo é o commit de fechamento na `public`, empurrado na mesma branch e recebido pela `main`
+  no **merge único** da execução (`git switch main && git merge --no-ff public`, depois
+  `git push private main`).
+- Nenhum `git reset --hard origin/main`, nenhum merge de `main` na `public`, nenhuma escrita nos
+  repositórios monitorados.
