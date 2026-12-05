@@ -123,4 +123,14 @@ de 2026-12-05T00:10:00Z.
 
 ## Publicação (passo 5)
 
-- Commit de conteúdo na `public`: **em andamento** — este parágrafo é reescrito depois do push.
+- Commit de conteúdo na `public`: **`bc9aa49`** — `docs(updates): 2026-12-05 00:00`, **5 arquivos**
+  (`docs/updates/2026-12-05/00/SixNG.md`, `docs/updates/2026-12-05/00/_triagem.md`,
+  `docs/updates/INDEX.md`, `state/watch.json` e este `state/last-run.md`), 344 inserções e 100
+  remoções.
+- `git push origin public:main`: **sucesso** — `3ea700a..bc9aa49  public -> main`; `origin/main` =
+  `bc9aa49`.
+- Este parágrafo e o parágrafo acima são o commit de fechamento na `public`, empurrado na mesma branch
+  e recebido pela `main` no **merge único** da execução (`git switch main && git merge --no-ff public`,
+  depois `git push private main`).
+- Nenhum `git reset --hard origin/main`, nenhum merge de `main` na `public`, nenhuma escrita nos
+  repositórios monitorados.
