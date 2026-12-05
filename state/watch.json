@@ -1,21 +1,21 @@
 ﻿{
-  "updated": "2026-12-05T21:09:04Z",
+  "updated": "2026-12-05T22:09:17Z",
   "baselined": true,
-  "note": "Estado da rotina horaria. baselined=true significa que a primeira execucao ja gravou os cursores sem documentar nada. last_commit (SHA completo) e o cursor de commits da branch default: so avanca ate o ultimo commit documentado. commit_cursor e head_at_run so aparecem quando o teto de 40 commits corta a faixa ou quando o cursor fica parado de proposito; o proximo ciclo comeca em commit_cursor. last_pr_number e o cursor de PRs ABERTOS apenas. last_run e o cursor de PRs MESCLADOS (comparado com mergedAt) e avanca ate o mergedAt do ultimo merge DOCUMENTADO, nao ate a hora da execucao -- avancar ate a hora da execucao pula merges nao documentados. DOIS RELOGIOS: o campo updated usa UTC real; conferir o relogio a cada hora (o relogio local esta em UTC-3; Get-Date com 'Z' literal mente; usar o header Date do GitHub). COLETA DE MESCLADOS: nao usar gh pr list --state merged --search. Usar a API REST repos/{o}/{r}/pulls?state=closed&sort=updated&direction=desc&per_page=100, paginando ate o updated_at mais antigo da pagina cair abaixo do last_run, e filtrar merged_at > last_run. COLETA DE COMMITS: usar repos/{o}/{r}/compare/{cursor}...{head} e o campo ahead_by; o endpoint NAO pagina (page/per_page devolvem 404) e entrega 250 commits no maximo por chamada, entao ahead_by maior que 250 significa faixa parcialmente lida. ATENCAO AO CURSOR: compare a partir de um cursor que nao e ancestral de tudo o que ja foi documentado devolve commits ja documentados. Pular SEMPRE por hash. Janela de PRs abertos: a lista de 100 mais novas pode esconder PRs acima do cursor; quando o total devolvido e 100, o real e >= 100. HISTORICO REESCRITO: quando o compare devolve diverged, o head NOVO vira cursor e os commits da cadeia nova sao documentados; os hashes antigos ficam mortos e os documentos anteriores nao podem ser 'corrigidos' por deducao. GONE: 451 nao e 404. Repositorio bloqueado por DMCA entra em gone com status_http, reason, checked_at, dmca_notice e os cursores em que parou; a reducao de repos so e legitima com essa entrada. EXECUCAO 23:00 de 2026-12-04: SEGUNDA LEVA DMCA. Cinco dos sete ativos (kelvaroq 18:05:30Z, xcl 18:06:23Z, Xbox2Windows 18:07:19Z, TuxBox 18:07:56Z, OpenScarlett 18:08:13Z, todos em 2026-12-03) passaram a responder 451 e sairam para gone; repos ficou com SixNG e xbox-emulator. 946 commits que estavam na fila ficaram inacessiveis (nao ha clone local dos cinco). Triagem dos 7: 138 commits mensuraveis (SixNG), 1 deep dive (SixNG, 40 dos 138 documentados, 98 pendentes), 0 PRs mescladas fora do SixNG, 0 hash de catalogo. last_run do SixNG avancou so ate 2026-11-30T16:37:55Z (mergedAt de #690, o ultimo merge documentado), nao ate a hora da execucao, para nao pular as 98 PRs pendentes. xbox-emulator: identical, 2 PRs abertas (#397/#398), cursor parado. Intervalo de 32 h entre execucoes (15:30Z de 12-03 a 23:47Z de 12-04) sem execucao da rotina. EXECUCAO 15:00 de 2026-12-03 (relogio corrigido): o sistema estava 3 h adiantado no run anterior e os last_run gravados como 17:52Z foram recuados para 15:06Z; 7 repositorios ativos, 120 commits descritos (xcl 40 de 342, Xbox2Windows 40 de 339, OpenScarlett 40 de 210), 0 merges na janela, 0 hash de catalogo. Os numeros de ahead_by nao reconciliam entre cursores (xcl 292->342, Xbox2Windows 658->339, OpenScarlett 277->210); divergencia aberta em docs/updates/2026-12-03/15/_falhas.md. EXECUCAO 19:00 de 2026-12-05: hora sem delta e sem deep dive (a primeira sem sinal desde a de 03:00, porque a de 18:00 teve os 5 commits do SixNG). Os dois ativos dao compare identical: SixNG em 8d110da6 (2026-12-05T14:33:42Z, 0 PRs abertas, 0 merges depois de 14:33:43Z -- #824 e exatamente o last_run) e xbox-emulator em a618736d (2025-11-25, 0 PRs mescladas desde 2026-11-26T04:15:00Z, as mesmas 2 PRs abertas #397/#398 de 2026-12-03T00:55Z entre 27). Crit. 1 e 2 sem objeto (nenhum SHA na janela), crit. 3 segue nao avaliavel (tabela de pistas inexistente, 18a execucao), crit. 4 nao acionou (maior atraso 0). Cursores parados nos dois; 0 hash de catalogo; gone reconferido (nove 451, quatro 404), nenhum voltou. EXECUCAO 20:00 de 2026-12-05: segunda hora consecutiva sem delta e sem deep dive. Os dois ativos dao compare identical: SixNG em 8d110da6 (2026-12-05T14:33:42Z, pushed_at 14:33:48Z, 0 PRs abertas, 0 merges depois de 14:33:43Z -- #824 e exatamente o last_run) e xbox-emulator em a618736d (2025-11-25T13:19:29Z, 0 merges desde 2026-11-26T04:15:00Z -- a primeira pagina de 100 fechadas por updated desc termina em 2026-11-25T13:08:42Z, abaixo do last_run, cobrindo a janela; as mesmas 2 PRs abertas #397/#398 de 2026-12-03T00:55Z, updated_at igual ao createdAt, entre 27). Crit. 1 e 2 sem objeto (nenhum SHA na janela), crit. 3 segue nao avaliavel (tabela de pistas inexistente, 19a execucao), crit. 4 nao acionou (maior atraso 0). Cursores parados nos dois; 0 hash de catalogo; gone reconferido (nove 451, quatro 404), nenhum voltou. Rate limit 4.980/5.000 no fim. EXECUCAO 21:00 de 2026-12-05: terceira hora consecutiva sem delta e sem deep dive. Os dois ativos dao compare identical: SixNG em 8d110da6 (2026-12-05T14:33:42Z, pushed_at ainda 14:33:48Z, 0 PRs abertas, 0 merges depois de 14:33:43Z -- #824 e exatamente o last_run; a primeira pagina de 100 fechadas por updated desc termina em 2026-11-30T21:28:08Z, abaixo do last_run, logo a janela inteira foi coberta) e xbox-emulator em a618736d (2025-11-25T13:19:29Z, 0 merges desde 2026-11-26T04:15:00Z -- a pagina de 100 fechadas por updated desc termina em 2026-11-25T13:08:42Z, cobrindo a janela; as mesmas 2 PRs abertas #397/#398 de 2026-12-03T00:55Z, updated_at igual ao createdAt, entre 27). Crit. 1 e 2 sem objeto (nenhum SHA na janela), crit. 3 segue nao avaliavel (tabela de pistas inexistente, 20a execucao), crit. 4 nao acionou (maior atraso 0). Cursores parados nos dois; 0 hash de catalogo; gone reconferido (nove 451, quatro 404), nenhum voltou. Rate limit 4.975/5.000 no fim.",
+  "note": "Estado da rotina horaria. baselined=true significa que a primeira execucao ja gravou os cursores sem documentar nada. last_commit (SHA completo) e o cursor de commits da branch default: so avanca ate o ultimo commit documentado. commit_cursor e head_at_run so aparecem quando o teto de 40 commits corta a faixa ou quando o cursor fica parado de proposito; o proximo ciclo comeca em commit_cursor. last_pr_number e o cursor de PRs ABERTOS apenas. last_run e o cursor de PRs MESCLADOS (comparado com mergedAt) e avanca ate o mergedAt do ultimo merge DOCUMENTADO, nao ate a hora da execucao -- avancar ate a hora da execucao pula merges nao documentados. DOIS RELOGIOS: o campo updated usa UTC real; conferir o relogio a cada hora (o relogio local esta em UTC-3; Get-Date com 'Z' literal mente; usar o header Date do GitHub). COLETA DE MESCLADOS: nao usar gh pr list --state merged --search. Usar a API REST repos/{o}/{r}/pulls?state=closed&sort=updated&direction=desc&per_page=100, paginando ate o updated_at mais antigo da pagina cair abaixo do last_run, e filtrar merged_at > last_run. COLETA DE COMMITS: usar repos/{o}/{r}/compare/{cursor}...{head} e o campo ahead_by; o endpoint NAO pagina (page/per_page devolvem 404) e entrega 250 commits no maximo por chamada, entao ahead_by maior que 250 significa faixa parcialmente lida. ATENCAO AO CURSOR: compare a partir de um cursor que nao e ancestral de tudo o que ja foi documentado devolve commits ja documentados. Pular SEMPRE por hash. Janela de PRs abertos: a lista de 100 mais novas pode esconder PRs acima do cursor; quando o total devolvido e 100, o real e >= 100. HISTORICO REESCRITO: quando o compare devolve diverged, o head NOVO vira cursor e os commits da cadeia nova sao documentados; os hashes antigos ficam mortos e os documentos anteriores nao podem ser 'corrigidos' por deducao. GONE: 451 nao e 404. Repositorio bloqueado por DMCA entra em gone com status_http, reason, checked_at, dmca_notice e os cursores em que parou; a reducao de repos so e legitima com essa entrada. EXECUCAO 23:00 de 2026-12-04: SEGUNDA LEVA DMCA. Cinco dos sete ativos (kelvaroq 18:05:30Z, xcl 18:06:23Z, Xbox2Windows 18:07:19Z, TuxBox 18:07:56Z, OpenScarlett 18:08:13Z, todos em 2026-12-03) passaram a responder 451 e sairam para gone; repos ficou com SixNG e xbox-emulator. 946 commits que estavam na fila ficaram inacessiveis (nao ha clone local dos cinco). Triagem dos 7: 138 commits mensuraveis (SixNG), 1 deep dive (SixNG, 40 dos 138 documentados, 98 pendentes), 0 PRs mescladas fora do SixNG, 0 hash de catalogo. last_run do SixNG avancou so ate 2026-11-30T16:37:55Z (mergedAt de #690, o ultimo merge documentado), nao ate a hora da execucao, para nao pular as 98 PRs pendentes. xbox-emulator: identical, 2 PRs abertas (#397/#398), cursor parado. Intervalo de 32 h entre execucoes (15:30Z de 12-03 a 23:47Z de 12-04) sem execucao da rotina. EXECUCAO 15:00 de 2026-12-03 (relogio corrigido): o sistema estava 3 h adiantado no run anterior e os last_run gravados como 17:52Z foram recuados para 15:06Z; 7 repositorios ativos, 120 commits descritos (xcl 40 de 342, Xbox2Windows 40 de 339, OpenScarlett 40 de 210), 0 merges na janela, 0 hash de catalogo. Os numeros de ahead_by nao reconciliam entre cursores (xcl 292->342, Xbox2Windows 658->339, OpenScarlett 277->210); divergencia aberta em docs/updates/2026-12-03/15/_falhas.md. EXECUCAO 19:00 de 2026-12-05: hora sem delta e sem deep dive (a primeira sem sinal desde a de 03:00, porque a de 18:00 teve os 5 commits do SixNG). Os dois ativos dao compare identical: SixNG em 8d110da6 (2026-12-05T14:33:42Z, 0 PRs abertas, 0 merges depois de 14:33:43Z -- #824 e exatamente o last_run) e xbox-emulator em a618736d (2025-11-25, 0 PRs mescladas desde 2026-11-26T04:15:00Z, as mesmas 2 PRs abertas #397/#398 de 2026-12-03T00:55Z entre 27). Crit. 1 e 2 sem objeto (nenhum SHA na janela), crit. 3 segue nao avaliavel (tabela de pistas inexistente, 18a execucao), crit. 4 nao acionou (maior atraso 0). Cursores parados nos dois; 0 hash de catalogo; gone reconferido (nove 451, quatro 404), nenhum voltou. EXECUCAO 20:00 de 2026-12-05: segunda hora consecutiva sem delta e sem deep dive. Os dois ativos dao compare identical: SixNG em 8d110da6 (2026-12-05T14:33:42Z, pushed_at 14:33:48Z, 0 PRs abertas, 0 merges depois de 14:33:43Z -- #824 e exatamente o last_run) e xbox-emulator em a618736d (2025-11-25T13:19:29Z, 0 merges desde 2026-11-26T04:15:00Z -- a primeira pagina de 100 fechadas por updated desc termina em 2026-11-25T13:08:42Z, abaixo do last_run, cobrindo a janela; as mesmas 2 PRs abertas #397/#398 de 2026-12-03T00:55Z, updated_at igual ao createdAt, entre 27). Crit. 1 e 2 sem objeto (nenhum SHA na janela), crit. 3 segue nao avaliavel (tabela de pistas inexistente, 19a execucao), crit. 4 nao acionou (maior atraso 0). Cursores parados nos dois; 0 hash de catalogo; gone reconferido (nove 451, quatro 404), nenhum voltou. Rate limit 4.980/5.000 no fim. EXECUCAO 21:00 de 2026-12-05: terceira hora consecutiva sem delta e sem deep dive. Os dois ativos dao compare identical: SixNG em 8d110da6 (2026-12-05T14:33:42Z, pushed_at ainda 14:33:48Z, 0 PRs abertas, 0 merges depois de 14:33:43Z -- #824 e exatamente o last_run; a primeira pagina de 100 fechadas por updated desc termina em 2026-11-30T21:28:08Z, abaixo do last_run, logo a janela inteira foi coberta) e xbox-emulator em a618736d (2025-11-25T13:19:29Z, 0 merges desde 2026-11-26T04:15:00Z -- a pagina de 100 fechadas por updated desc termina em 2026-11-25T13:08:42Z, cobrindo a janela; as mesmas 2 PRs abertas #397/#398 de 2026-12-03T00:55Z, updated_at igual ao createdAt, entre 27). Crit. 1 e 2 sem objeto (nenhum SHA na janela), crit. 3 segue nao avaliavel (tabela de pistas inexistente, 20a execucao), crit. 4 nao acionou (maior atraso 0). Cursores parados nos dois; 0 hash de catalogo; gone reconferido (nove 451, quatro 404), nenhum voltou. Rate limit 4.975/5.000 no fim. EXECUCAO 22:00 de 2026-12-05: quarta hora consecutiva sem delta e sem deep dive. Os dois ativos dao compare identical: SixNG em 8d110da6 (2026-12-05T14:33:42Z, pushed_at ainda 14:33:48Z, 0 PRs abertas, 0 merges depois de 14:33:43Z -- #824 e exatamente o last_run; a primeira pagina de 100 fechadas por updated desc termina em 2026-11-30T21:28:08Z, abaixo do last_run, logo a janela inteira foi coberta) e xbox-emulator em a618736d (2025-11-25T13:19:29Z, 0 merges desde 2026-11-26T04:15:00Z -- a pagina de 100 fechadas por updated desc termina em 2025-11-25T13:08:42Z, cobrindo a janela; as mesmas 2 PRs abertas #397/#398 de 2026-12-03T00:55Z, updated_at igual ao createdAt, entre 27). As duas PRs abertas foram conferidas PELO DIFF contra o catalogo nesta hora: #397 poe IID_FACTORY_X_GDK2504 no factory_qi de xcrdapi (abi.rs, objects.rs, tests.rs) e #398 repete CreateCommandList com o IID da lista do PC quando a primeira chamada devolve E_NOINTERFACE (d3d12_xs/src/device_wrap.rs); nenhuma casa com D-01/D-13/D-15/D-22. Crit. 1 e 2 sem objeto (nenhum SHA na janela), crit. 3 segue nao avaliavel (tabela de pistas inexistente, 21a execucao), crit. 4 nao acionou (maior atraso 0). Cursores parados nos dois; 0 hash de catalogo; gone reconferido (nove 451, quatro 404), nenhum voltou. Rate limit 4.964/5.000 no fim.",
   "repos": {
     "holdmysocks/SixNG": {
       "default_branch": "master",
       "last_commit": "8d110da6f85ab3c4107629d34faa15b1a58536ff",
       "last_pr_number": 819,
       "last_run": "2026-12-05T14:33:43Z",
-      "pendencia": "Hora 21:00 de 2026-12-05: compare 8d110da6...master = identical (ahead 0, behind 0), head parado em 8d110da6 (2026-12-05T14:33:42Z; pushed_at do repo ainda 14:33:48Z), 0 PRs abertas e nenhuma PR mesclada depois de 14:33:43Z (o merge mais recente e #824, exatamente no last_run). Cursor de commits e last_run parados. Zero hash de catalogo: nenhum SHA na janela."
+      "pendencia": "Hora 22:00 de 2026-12-05: compare 8d110da6...master = identical (ahead 0, behind 0), head parado em 8d110da6 (2026-12-05T14:33:42Z; pushed_at do repo ainda 14:33:48Z), 0 PRs abertas e nenhuma PR mesclada depois de 14:33:43Z (o merge mais recente e #824, exatamente no last_run). Cursor de commits e last_run parados. Zero hash de catalogo: nenhum SHA na janela."
     },
     "omonkeyz/xbox-emulator": {
       "default_branch": "main",
       "last_commit": "a618736df799d21d9a565d08893355fc3c96fdf5",
       "last_pr_number": 395,
       "last_run": "2026-11-26T04:15:00Z",
-      "pendencia": "Hora 21:00 de 2026-12-05: compare a618736d...main = identical (ahead 0, behind 0), head parado em a618736d (2025-11-25T13:19:29Z; pushed_at 2025-11-25T13:47:56Z). 0 merges desde 2026-11-26T04:15:00Z: a primeira pagina de 100 fechadas por updated desc termina em 2025-11-25T13:08:42Z, abaixo do last_run, logo a janela inteira foi coberta. As mesmas 2 PRs abertas acima do cursor #395 (#397 e #398, de 2026-12-03T00:55Z, updated_at igual ao createdAt; 27 abertas no total). Sem delta e sem o criterio 3 (tabela de pistas inexistente), nao ha o que documentar. Cursor parado."
+      "pendencia": "Hora 22:00 de 2026-12-05: compare a618736d...main = identical (ahead 0, behind 0), head parado em a618736d (2025-11-25T13:19:29Z; pushed_at 2025-11-25T13:47:56Z). 0 merges desde 2026-11-26T04:15:00Z: a primeira pagina de 100 fechadas por updated desc termina em 2025-11-25T13:08:42Z, abaixo do last_run, logo a janela inteira foi coberta. As mesmas 2 PRs abertas acima do cursor #395 (#397 e #398, de 2026-12-03T00:55Z, updated_at igual ao createdAt; 27 abertas no total). Nesta hora as duas foram conferidas pelo diff contra o catalogo: #397 (xcrdapi) e #398 (d3d12_xs) so mexem em IID/QueryInterface, sem casar com D-01/D-13/D-15/D-22. Sem delta e sem o criterio 3 (tabela de pistas inexistente), nao ha o que documentar. Cursor parado."
     }
   },
   "gone": [
@@ -23,55 +23,55 @@
       "repo": "avatarmanz/VIctory-7900XTX",
       "status_http": 404,
       "reason": "removido 2026-11-27 por violacao de ToS",
-      "checked_at": "2026-12-05T21:09:00Z"
+      "checked_at": "2026-12-05T22:09:00Z"
     },
     {
       "repo": "Belobug/VIctory-Belobug-AMD",
       "status_http": 404,
       "reason": "removido 2026-11-27 por violacao de ToS",
-      "checked_at": "2026-12-05T21:09:00Z"
+      "checked_at": "2026-12-05T22:09:00Z"
     },
     {
       "repo": "DexNom/VIctory",
       "status_http": 451,
       "reason": "DMCA 2026-12-01, caiu com a rede do VIctory",
-      "checked_at": "2026-12-05T21:09:00Z"
+      "checked_at": "2026-12-05T22:09:00Z"
     },
     {
       "repo": "fxceless/victory-fork",
       "status_http": 451,
       "reason": "DMCA 2026-12-01, nomeado",
-      "checked_at": "2026-12-05T21:09:00Z"
+      "checked_at": "2026-12-05T22:09:00Z"
     },
     {
       "repo": "Marvisak/VIctory",
       "status_http": 451,
       "reason": "DMCA 2026-12-01, nomeado",
-      "checked_at": "2026-12-05T21:09:00Z"
+      "checked_at": "2026-12-05T22:09:00Z"
     },
     {
       "repo": "trustno1-coder/VIctory-NVIDIA",
       "status_http": 451,
       "reason": "DMCA 2026-12-01, nomeado",
-      "checked_at": "2026-12-05T21:09:00Z"
+      "checked_at": "2026-12-05T22:09:00Z"
     },
     {
       "repo": "uiliannn/VItoriaBr",
       "status_http": 404,
       "reason": "removido sem aviso publico",
-      "checked_at": "2026-12-05T21:09:00Z"
+      "checked_at": "2026-12-05T22:09:00Z"
     },
     {
       "repo": "walkthestars/GTA6-Asset-Info",
       "status_http": 404,
       "reason": "removido sem aviso publico",
-      "checked_at": "2026-12-05T21:09:00Z"
+      "checked_at": "2026-12-05T22:09:00Z"
     },
     {
       "repo": "stellarr-studio/kelvaroq",
       "status_http": 451,
       "reason": "DMCA 2026-12-03, segunda leva, nomeado",
-      "checked_at": "2026-12-05T21:09:00Z",
+      "checked_at": "2026-12-05T22:09:00Z",
       "dmca_notice": "https://github.com/github/dmca/blob/master/2026/12/2026-12-03-take-two.md",
       "blocked_at": "2026-12-03T18:05:30Z",
       "last_commit": "92606ea7f5da5bab74e4eee7f3045b060c7020a8",
@@ -84,7 +84,7 @@
       "repo": "ivall/xcl",
       "status_http": 451,
       "reason": "DMCA 2026-12-03, segunda leva, nomeado como xcl-dev/xcl",
-      "checked_at": "2026-12-05T21:09:00Z",
+      "checked_at": "2026-12-05T22:09:00Z",
       "dmca_notice": "https://github.com/github/dmca/blob/master/2026/12/2026-12-03-take-two-3.md",
       "blocked_at": "2026-12-03T18:06:23Z",
       "last_commit": "9dacd60778134f6e9ce0c7c884dd681ad845afee",
@@ -98,7 +98,7 @@
       "repo": "R0Y00/Xbox2Windows",
       "status_http": 451,
       "reason": "DMCA 2026-12-03, segunda leva, nomeado",
-      "checked_at": "2026-12-05T21:09:00Z",
+      "checked_at": "2026-12-05T22:09:00Z",
       "dmca_notice": "https://github.com/github/dmca/blob/master/2026/12/2026-12-03-take-two-5.md",
       "blocked_at": "2026-12-03T18:07:19Z",
       "last_commit": "8cf947292f438ec4a31add72e4ee211fa72d53be",
@@ -112,7 +112,7 @@
       "repo": "brcly/TuxBox",
       "status_http": 451,
       "reason": "DMCA 2026-12-03, segunda leva, nomeado",
-      "checked_at": "2026-12-05T21:09:00Z",
+      "checked_at": "2026-12-05T22:09:00Z",
       "dmca_notice": "https://github.com/github/dmca/blob/master/2026/12/2026-12-03-take-two-7.md",
       "blocked_at": "2026-12-03T18:07:56Z",
       "last_commit": "d773bc1d6bd53e0d29e336e0099f8cc4373c5811",
@@ -126,7 +126,7 @@
       "repo": "californiaAlmonds/OpenScarlett",
       "status_http": 451,
       "reason": "DMCA 2026-12-03, segunda leva, nomeado",
-      "checked_at": "2026-12-05T21:09:00Z",
+      "checked_at": "2026-12-05T22:09:00Z",
       "dmca_notice": "https://github.com/github/dmca/blob/master/2026/12/2026-12-03-take-two-8.md",
       "blocked_at": "2026-12-03T18:08:13Z",
       "last_commit": "d80be221d3e7ff7f873c51b2fba0b3de791760e7",
@@ -141,7 +141,7 @@
   "backlog": [
     "omonkeyz/xbox-emulator"
   ],
-  "runs": 56,
+  "runs": 57,
   "last_error": null
 }
 
