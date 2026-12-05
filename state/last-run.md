@@ -1,122 +1,126 @@
-# Execução de 2026-12-04 23:00
+# Execução de 2026-12-05 00:00
 
 ## Data e hora
 
-Coleta de `2026-12-04T23:47Z` a `2026-12-04T23:56Z` (UTC real, conferido no header `Date` do GitHub;
-o relógio local está em UTC-3 e `Get-Date` com `Z` literal mente). Diretório de documentos:
-`docs/updates/2026-12-04/23/`. Estado lido: `baselined: true`, `runs: 47`, **7 entradas** em `repos`.
+Coleta de `2026-12-05T00:07Z` a `2026-12-05T00:10Z` (UTC real, conferido no header `Date` do GitHub —
+`Sat, 05 Dec 2026 00:10:05 GMT`; o relógio local está em UTC-3 e `Get-Date` com `Z` literal mente).
+Diretório de documentos: `docs/updates/2026-12-05/00/`. Estado lido: `baselined: true`, `runs: 48`,
+**2 entradas** em `repos` e 13 em `gone`.
 
-**Intervalo de 32 horas.** A execução anterior fechou às `15:30Z` de 2026-12-03; o estado não mudou
-até esta coleta (`updated` ainda `2026-12-03T15:30:00Z`). A rotina horária não rodou no intervalo —
-não houve coleta perdida por falha, houve ausência de execução. O bloqueio DMCA descrito abaixo caiu
-dentro desse intervalo, cerca de três horas depois do fim da última coleta.
+A execução anterior fechou às `23:56Z` de 2026-12-04, cerca de 11 minutos antes desta coleta. É a
+primeira hora em que a rotina roda logo depois da anterior desde a segunda leva DMCA.
 
 ## Sanidade do estado (passo 1)
 
-`gh api repos/<o>/<r> --jq .default_branch` foi pedido nos 7:
+`gh api repos/<o>/<r> --jq .default_branch` foi pedido nos **2** ativos:
 
-- **dois responderam**: `holdmysocks/SixNG` = `master` e `omonkeyz/xbox-emulator` = `main`, ambos
-  iguais ao gravado — nada a corrigir antes de calcular o delta;
-- **cinco responderam HTTP 451** com `"reason":"dmca"`: `ivall/xcl`, `R0Y00/Xbox2Windows`,
-  `californiaAlmonds/OpenScarlett`, `brcly/TuxBox` e `stellarr-studio/kelvaroq`. Nesses, branch,
-  head, commits e PRs ficam **NAO VERIFICADO**, não zero.
+- `holdmysocks/SixNG` = `master` e `omonkeyz/xbox-emulator` = `main` — ambos iguais ao gravado, nada a
+  corrigir antes de calcular o delta;
+- nos **13** de `gone` a mesma chamada devolveu **451** (nove) e **404** (quatro), exatamente o que o
+  estado grava. Nenhum voltou; as entradas só tiveram o `checked_at` atualizado.
 
-Nenhum `last_commit` nulo: **não houve baseline**. Nenhum `compare` devolveu `diverged` (só há dois
-comparáveis). Nenhum 403 de rate limit (`rate_limit` com 5.000 restantes no início).
+Nenhum `last_commit` nulo: **não houve baseline**. Nenhum `compare` devolveu `diverged`: `SixNG` vem
+`ahead` com `behind_by = 0`, `xbox-emulator` vem `identical`. `repos` continua com 2 entradas — a regra
+de aborto por redução não foi acionada.
 
-**Redução de 7 para 2 entradas em `repos` — declarada, não acidental.** A regra manda abortar a
-escrita se a contagem cair, com a exceção de repositório removido do GitHub, que sai de `repos` e
-entra em `gone` com `status_http`, `reason` e data. Os cinco têm os três campos, o aviso DMCA e o
-cursor em que pararam; a redução é legítima pela exceção. Detalhe em
-`docs/updates/2026-12-04/23/takedown-dmca.md`.
+**Rate limit.** A primeira sondagem foi feita por HTTP sem token e esgotou o balde **anônimo** de 60/h
+do IP (12 respostas 403 no meio da checagem dos `gone`, depois de dois 404 legítimos). A coleta foi
+refeita pelo `gh` autenticado, que usa outro balde (4.900 de 5.000 restantes), e **todos os números
+deste documento vêm da via autenticada**. Não houve retry em laço e nenhum dado foi tirado de resposta
+403.
 
 ## Triagem (passo 2)
 
-Arquivo: `docs/updates/2026-12-04/23/_triagem.md`.
+Arquivo: `docs/updates/2026-12-05/00/_triagem.md`.
 
 | Repositório | Commits atrás | Abertos | Mesclados na janela | Sinal | Deep dive |
 |---|---|---|---|---|---|
-| `holdmysocks/SixNG` | **138** (`372403f6`→`8f8114d4`) | 0 (maior visto `#819`) | **138** desde `2026-11-29T23:18Z` | **SIM** (crit. 2) | sim |
+| `holdmysocks/SixNG` | **98** (`dca17106`→`8f8114d4`) | 0 | **98** desde `2026-11-30T16:37:55Z` | **SIM** (crit. 2) | sim |
 | `omonkeyz/xbox-emulator` | 0 (`identical`) | 2 (`#397`, `#398`) | 0 | SIM fraco | fila |
+| `DexNom/VIctory` | NAO VERIFICADO (451) | NAO VERIFICADO | NAO VERIFICADO | — | fora (gone) |
+| `fxceless/victory-fork` | NAO VERIFICADO (451) | NAO VERIFICADO | NAO VERIFICADO | — | fora (gone) |
+| `Marvisak/VIctory` | NAO VERIFICADO (451) | NAO VERIFICADO | NAO VERIFICADO | — | fora (gone) |
+| `trustno1-coder/VIctory-NVIDIA` | NAO VERIFICADO (451) | NAO VERIFICADO | NAO VERIFICADO | — | fora (gone) |
+| `stellarr-studio/kelvaroq` | NAO VERIFICADO (451) | NAO VERIFICADO | NAO VERIFICADO | — | fora (gone) |
 | `ivall/xcl` | NAO VERIFICADO (451) | NAO VERIFICADO | NAO VERIFICADO | — | fora (gone) |
 | `R0Y00/Xbox2Windows` | NAO VERIFICADO (451) | NAO VERIFICADO | NAO VERIFICADO | — | fora (gone) |
-| `californiaAlmonds/OpenScarlett` | NAO VERIFICADO (451) | NAO VERIFICADO | NAO VERIFICADO | — | fora (gone) |
 | `brcly/TuxBox` | NAO VERIFICADO (451) | NAO VERIFICADO | NAO VERIFICADO | — | fora (gone) |
-| `stellarr-studio/kelvaroq` | NAO VERIFICADO (451) | NAO VERIFICADO | NAO VERIFICADO | — | fora (gone) |
+| `californiaAlmonds/OpenScarlett` | NAO VERIFICADO (451) | NAO VERIFICADO | NAO VERIFICADO | — | fora (gone) |
+| `avatarmanz/VIctory-7900XTX` | NAO VERIFICADO (404) | NAO VERIFICADO | NAO VERIFICADO | — | fora (gone) |
+| `Belobug/VIctory-Belobug-AMD` | NAO VERIFICADO (404) | NAO VERIFICADO | NAO VERIFICADO | — | fora (gone) |
+| `uiliannn/VItoriaBr` | NAO VERIFICADO (404) | NAO VERIFICADO | NAO VERIFICADO | — | fora (gone) |
+| `walkthestars/GTA6-Asset-Info` | NAO VERIFICADO (404) | NAO VERIFICADO | NAO VERIFICADO | — | fora (gone) |
 
-Soma de `ahead_by` mensurável: **138 commits**, todos devolvidos pelo `compare` (sem corte de 250).
-Merges na janela real: **138 em `SixNG`**, 0 em `xbox-emulator`.
+Soma de `ahead_by` mensurável: **98 commits**, todos devolvidos pelo `compare` (sem corte de 250).
+Merges na janela real: **98 em `SixNG`**, 0 em `xbox-emulator`. A razão 1:1 entre commits e PRs se
+mantém porque todo commit da `master` é squash de PR.
 
-**Critério 1 não acionou por hash.** Os 138 hashes de commit e os 40 `merge_commit_sha` contra os 366
+**Critério 1 não acionou por hash.** Os 98 hashes de commit e os 40 `merge_commit_sha` contra os **270**
 tokens de `catalogo/defeitos.csv`, inclusive por prefixo de 7 nos dois sentidos: zero interseção.
-**Critério 2 acionou pelo diff** em quatro correções do `SixNG` (`f19fd70f`, `1e1de31e`, `44cb02e0`,
-`0d2cfad9`). **Critério 3 continua não avaliável** (tabela de pistas inexistente, décima segunda
-execução). **Critério 4 não acionou**: maior atraso 138, abaixo de 200.
+**Critério 2 acionou pelo diff** em cinco correções do `SixNG` (`0cbcda88`, `e3cd99de`, `1b934cab`,
+`9f2016a2`, `18656f16`). **Critério 3 continua não avaliável** (tabela de pistas inexistente, décima
+terceira execução). **Critério 4 não acionou**: maior atraso 98, abaixo de 200.
 
 ## Deep dive (passo 3)
 
 Um documento, no formato do procedimento, com hash em cada afirmação:
 
-- `SixNG.md` — **40 commits de 138**, de `2976b382` a `dca17106` (2026-11-30T03:54Z a 16:37Z). O
-  lote é a noite de 30/11 do repositório: frame generation 2× em WGSL puro (`f27f3e48`, +974 linhas,
-  motion vectors de câmera em `Rg16Float` a partir do depth reversed-Z), o rádio do schema 86
-  (`31dc0129`), os heightmaps PAMH dual-plane de `144×164` e 1.476 tiles de 512 m (`d487868a`), o MLO
-  com portais e reflexion probes (`78c6bcf4`), os 41 shaders de veículo (`efc2a447`), a física XPBD
-  de cabelo (`bd1b43ad`, +1.849), as placas e o vidro Beer-Lambert (`bcb40fcd`), cover points
-  (`cf698f5e`), pavimento (`0e9667f9`), schedules de NPC (`eeafa354`), occluders (`c9e0661d`),
-  cenários (`145b4bc3`), PSO1 big-endian (`a7410ce1`) e quatro correções de mecanismo.
+- `SixNG.md` — **40 commits de 98**, de `3ae079d1` a `2485d807` (2026-11-30T19:44Z a 2026-12-01T21:08Z).
+  A faixa é a virada do repositório para **exportação de cena montada**: interior MLO completo em
+  GLB/OBJ com salas, entity sets, `KHR_lights_punctual`, portais, colisão e probes (`3ae079d1`,
+  `7709ac32`), veículo montado com tint de vidro, suspensão e rodas (`48ce3f8b`, `dfcb86a0`,
+  `bbf7f6d5`), arma modular montada com `matlib` assado (`074a8ef9`), e a leva de decodificadores —
+  MoVE v19 (`1575ee98`), `WaterData` (`25510653`), população e GameShapes (`b9773320`), car parks e
+  elevadores (`e4c7e342`), Schema 18 de fala (`5b327f71`), fontes BMFont e presets `SPS1`
+  (`a7ca0c5a`).
 
-**As quatro correções, pelo diff:** `f19fd70f` lê o root do `LRSC` no `+0x10` do header copiado em
-vez de assumir o bloco 1; `1e1de31e` grava `alpha = 1 - t_max` no vidro de duas fontes, mistura a
-camada de desembaçador `1ab4ab97` sob o bit 512 e limpa o `COLOR_0` da placa; `44cb02e0` tira o
-`0x4d` da lista de tipos de 8 bytes e o trata como hash de 4; `0d2cfad9` lê entradas de 6 bytes
-`(src, weight, dst)` no passe aditivo do opcode `0x86` do RIG0 e escreve `dst` mesmo com peso zero.
+**As cinco correções, pelo diff:** `0cbcda88` resolve o campo de PSO por hash/nome com fallback
+`"enable"` (sem o dicionário de nomes, toda referência de textura era lida como desligada e voltava
+hash `0`) e dilata as gutters de UV do bake de decoração; `e3cd99de` faz os rigs de cull-volume
+(`CullCollar*`, `Cull*_Dress`, `GarmentSurface*Cull*`) rodarem nos garments `_cull_NN`, não só os de
+`generated@source`; `1b934cab` desinverte os três slots de parallax de interior
+(`interiordiffusemap`, `interiorlayerdiffusemap` e `interiordiffusemaskmap` estavam nomeados um pelo
+outro); `9f2016a2` passa a assar `SV_Target1` (normal), `SV_Target2` (spec/MR) e `SV_Target4` (spec2)
+em vez de só o difuso, com `VERSION` 8→9 e `BAKE_RULE` 17→18; `18656f16` põe a matriz
+`world_posed × inverseBind` da junta no nó do cabelo, que antes nascia em bind neutro e desalinhava em
+personagem com body-shape.
 
-**Cruzamento com o catálogo:** nenhum hash; **D-02** (TOC do RPF9 nunca lido) acionou por mecanismo
-em `51c49c33`, que passa a ler o `COL_FILE_ID` do TOC para nomear os `.bk2` — só para vídeos, não
-para o decodificador em geral.
+**Cruzamento com o catálogo:** nenhum hash; **D-02** (TOC do RPF9 nunca lido) tocado por mecanismo em
+`296cbaab`, que lê o `COL_FILE_ID` do TOC pela tabela `0x5000_0060` em `packs.rpf` para parear garment
+e `phVerletCloth` — dependência por GUID, não nome de arquivo, então não é o conserto do decodificador
+em geral. `0cbcda88` e `1b934cab` são a mesma **classe** de D-11 (parâmetro de material lido no lugar
+errado), sem ser o defeito descrito.
+
+**`xbox-emulator` não entrou**: `identical`, 0 commits e 0 merges desde 2026-11-26; as duas PRs abertas
+acima do cursor não mudaram desde `2026-12-03T00:55Z` e o critério 3 não é avaliável. Cursor parado.
 
 ## Registro (passo 4)
 
-`docs/updates/INDEX.md` ganhou a linha de 23:00. `state/watch.json`:
+`docs/updates/INDEX.md` ganhou a linha de 00:00. `state/watch.json`:
 
 | repositório | `last_commit` | `last_pr_number` | `last_run` |
 |---|---|---|---|
-| `SixNG` | `372403f6` → **`dca17106`** | `647` → **`819`** | `2026-11-29T23:18Z` → **`2026-11-30T16:37:55Z`** |
+| `SixNG` | `dca17106` → **`2485d807`** | `819` (parado) | `2026-11-30T16:37:55Z` → **`2026-12-01T21:08:47Z`** |
 | `xbox-emulator` | parado | `395` | parado |
 
-`last_run` do `SixNG` avançou **até o `mergedAt` de `#690`**, o último merge documentado, e não até a
-hora da execução: as 98 PRs seguintes (`#691`–`#819`) ainda não foram documentadas e precisam
-aparecer na janela do próximo ciclo. `runs` 47 → **48**. `backlog` = `["omonkeyz/xbox-emulator"]`.
-`last_error` segue `null`.
-
-`gone` passou de 8 para **13** entradas, com os cinco novos guardando `status_http: 451`,
-`dmca_notice`, `blocked_at`, `last_commit`, `commit_cursor`, `head_at_run`, `last_run` e a fila que
-ficou pendente.
+`last_run` do `SixNG` avançou **até o `mergedAt` de `#739`**, o último merge documentado, e não até a
+hora da execução: as 58 PRs seguintes (`#741`–`#819`) ainda não foram documentadas e precisam aparecer
+na janela do próximo ciclo. `head_at_run` grava `8f8114d4`. `runs` 48 → **49**. `backlog` =
+`["omonkeyz/xbox-emulator"]`. `last_error` segue `null`. `gone` mantém 13 entradas, só com `checked_at`
+de 2026-12-05T00:10:00Z.
 
 ## Falhas e limites (resumo)
 
-1. **Segunda leva DMCA**: cinco dos sete ativos bloqueados em 2026-12-03 entre `18:05:30Z` e
-   `18:08:13Z`, com mais de 3 mil repositórios na rede bloqueada somando os oito avisos.
-2. **946 commits da fila inacessíveis** (xcl 302, Xbox2Windows 299, OpenScarlett 170, TuxBox 169,
-   kelvaroq 6), sem clone local dos cinco.
-3. **32 h sem execução da rotina** entre `15:30Z` de 12-03 e `23:47Z` de 12-04.
-4. **98 dos 138 commits do `SixNG` ficaram pendentes** pelo teto de 40.
-5. **Tabela de pistas inexistente** — critério 3 não avaliável pela décima segunda vez.
-6. **`xbox-emulator` na fila**: `identical`, 2 PRs abertas sem enquadramento no critério 3.
-7. **Nada foi executado**: nenhum `cargo build`, `cargo test`, GUI ou asset do jogo.
-
-Detalhe em `docs/updates/2026-12-04/23/_falhas.md`.
+1. **Rate limit anônimo esgotado** na sondagem inicial (12 respostas 403); refeita pelo `gh`
+   autenticado, sem perda de dado. Registrado como desvio de método, não como falha de repositório.
+2. **58 dos 98 commits do `SixNG` ficaram pendentes** pelo teto de 40 por deep dive.
+3. **Tabela de pistas inexistente** — critério 3 não avaliável pela décima terceira vez.
+4. **13 repositórios inacessíveis** (nove 451, quatro 404): nada deles pode ser medido, e o acervo
+   opera com dois repositórios vivos.
+5. **`xbox-emulator` na fila**: `identical`, 2 PRs abertas sem enquadramento no critério 3.
+6. **Nada foi executado**: nenhum `cargo build`, `cargo test`, GUI ou asset do jogo.
+7. Nenhum `_falhas.md` foi escrito: não houve falha de coleta por repositório nesta execução.
 
 ## Publicação (passo 5)
 
-- Commit de conteúdo na `public`: **`0dacefb`** — `docs(updates): 2026-12-04 23:00`, 6 arquivos (os
-  quatro de `23/` — `SixNG.md`, `takedown-dmca.md`, `_triagem.md`, `_falhas.md` —, `INDEX.md` e
-  `state/watch.json`), 466 inserções e 66 remoções.
-- `git push origin public:main`: **sucesso** — `899df62..0dacefb  public -> main`; `origin/main` =
-  `0dacefb`.
-- Este parágrafo é o commit de fechamento na `public` (`state/last-run.md`), empurrado na mesma branch
-  e recebido pela `main` no **merge único** da execução (`git switch main && git merge --no-ff public`,
-  depois `git push private main`).
-- Nenhum `git reset --hard origin/main`, nenhum merge de `main` na `public`, nenhuma escrita nos
-  repositórios monitorados.
+- Commit de conteúdo na `public`: **em andamento** — este parágrafo é reescrito depois do push.
