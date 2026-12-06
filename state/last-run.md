@@ -117,9 +117,25 @@ entradas, só com `checked_at` de `2026-12-06T16:47:00Z`.
 
 ## Publicação (passo 5)
 
-- Commit de conteúdo na `public`: pendente no momento em que este arquivo foi gravado; o resultado é
-  acrescentado no commit de fechamento da mesma execução, antes do único merge.
-- `git push origin public:main`, merge `--no-ff` de `public` na `main` e `git push private main`:
-  registrados abaixo.
+- Commit de conteúdo na `public`: **`d9973d6`** — `docs(updates): 2026-12-06 16:00`, **5 arquivos**
+  (`docs/updates/2026-12-06/16/SixNG.md`, `docs/updates/2026-12-06/16/_triagem.md`,
+  `docs/updates/INDEX.md`, `state/watch.json` e este `state/last-run.md`), **268 inserções e 107
+  remoções**.
+- `git push origin public:main`: **`83e286c..d9973d6  public -> main`** — aceito (`exit=0`; o `git` escreve
+  o resumo em stderr, o que o PowerShell reporta como `NativeCommandError`).
+- Merge `--no-ff` de `public` na `main`: **`bf9e406`** — `merge updates 2026-12-06 16:00`. Houve
+  **conflito em `state/last-run.md`**, porque a `main` carregava o fechamento da execução de 05:00
+  aplicado por cherry-pick (`ede9953`) e a `public` não. Resolvido tomando a versão da `public`
+  (`git checkout --theirs`): o arquivo é o retrato de uma execução e o de 16:00 substitui o de 05:00.
+  Os outros quatro arquivos entraram sem conflito.
+- `git push private main`: **`ede9953..bf9e406  main -> main`** — aceito, `exit=0`.
 - Nenhum `git reset --hard origin/main`, nenhum merge de `main` na `public`, nenhuma escrita nos
   repositórios monitorados.
+
+### Fechamento
+
+- Este fechamento (que muda só este arquivo) é levado à `main` por **cherry-pick**, porque o limite da
+  execução é **um merge por hora** e ele já foi usado em `bf9e406`. É o mesmo procedimento da execução de
+  05:00, e a `main` fica com o mesmo conteúdo da `public` sem um segundo merge.
+- Consequência: o histórico desta hora tem **um** merge (`bf9e406`) e um commit de fechamento aplicado
+  por cherry-pick na `main`.
