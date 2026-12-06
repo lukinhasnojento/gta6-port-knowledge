@@ -77,7 +77,7 @@ itens (a `#833` foi fechada pelo merge, ver abaixo).
 
 | # | Título | Merge | O que entrou de fato |
 |---|---|---|---|
-| `#841` | `Honor outfit strand_colours in scalp under-paint and non-TOC hair fallback` | `85493c36`, `merged_at` `2026-12-06T17:50:10Z` | Squash de 1 commit (`head` `ac9ef48d`), base `master`, `merge_commit_sha` igual ao SHA do head. **Estatística idêntica à que a API de PR declara** (`7` arquivos, `+319/−27`, `1` commit) — aqui a igualdade é de número e de lista de arquivos. Fecha a `#833` (`general visual issues with some npc's`), que passou a `closed` em `2026-12-06T17:50:11Z`. Os três itens do corpo aparecem no diff: extração da família em `wardrobe`/`pedlook`, `under_paints_for_outfit*` com a precedência declarada, e a paridade CLI/viewer/export. **O corpo diz "Fixes #833", mas o que o diff conserta é a precedência de cor** — a `#833` é uma issue de "problemas visuais em alguns NPCs", sem lista de sintomas, então a ligação defeito↔correção não é verificável pelo diff. O corpo também afirma `cargo test --workspace` com `165` testes do `sixng-gui` e verificação visual em RTX 4080: os testes de `sixng-core` e `sixng-cli` foram **executados nesta hora e passam**; a parte de GPU não foi executada. |
+| `#841` | `Honor outfit strand_colours in scalp under-paint and non-TOC hair fallback` | `85493c36`, `merged_at` `2026-12-06T17:50:10Z` | Squash de 1 commit (`head` `ac9ef48d`), base `master`, `merge_commit_sha` igual ao SHA do head. **Estatística idêntica à que a API de PR declara** (`7` arquivos, `+319/−27`, `1` commit) — aqui a igualdade é de número e de lista de arquivos. Fecha a `#833` (`general visual issues with some npc's`), que passou a `closed` em `2026-12-06T17:50:11Z`. Os três itens do corpo aparecem no diff: extração da família em `wardrobe`/`pedlook`, `under_paints_for_outfit*` com a precedência declarada, e a paridade CLI/viewer/export. **O corpo diz "Fixes #833", mas o que o diff conserta é a precedência de cor** — a `#833` é uma issue de "problemas visuais em alguns NPCs", sem lista de sintomas, então a ligação defeito↔correção não é verificável pelo diff. O corpo também afirma `cargo test --workspace` com `165` testes do `sixng-gui` e verificação visual em RTX 4080: os testes de `sixng-core`, `sixng-cli` e `sixng-gui` foram **executados nesta hora e passam** (ver Confiança); a parte de GPU não foi executada. |
 | `#842` | `chore: bump version to 0.39.0` | `b861d665`, `merged_at` `2026-12-06T17:55:35Z` | Squash de 1 commit, `2` arquivos, `+4/−4` — confere com `0.38.1` → `0.39.0` em `Cargo.toml` e nas três entradas do `Cargo.lock`. O corpo cita `#838`, `#839`, `#840` e `#841` como o release; a `#838`/`#839`/`#840` já estavam documentadas nas horas 16:00 e 17:00. |
 
 ## Cruzamento com o catálogo
@@ -106,6 +106,8 @@ itens (a `#833` foi fechada pelo merge, ver abaixo).
   `hairtone::tests::under_paints_for_outfit_honors_strand_colours_and_family_fallback` → **ok** quando
   rodado isolado. O teste novo compila e passa no head.
 - `cargo test -p sixng-cli` → **5 + 3 + 1 = 9 passed, 0 failed**.
+- `cargo test -p sixng-gui` → **165 passed, 0 failed, 3 ignored** (168 testes). É exatamente o número
+  que o corpo da `#841` alega, agora contado aqui.
 - Varredura de `*.rs` na árvore: `under_paints_for_zone` só tem chamadores em testes e em
   `under_paints_for_parts`; `under_paints_for_all_zones` só em teste; `under_paints_for_parts` não tem
   chamador algum. `SLOT_CATEGORY` (hairexport) e `slot_category_hex` (hairtone) são mapas duplicados.
@@ -117,9 +119,9 @@ itens (a `#833` foi fechada pelo merge, ver abaixo).
 - **Execução visual.** Nada de GUI, asset do jogo ou GPU: o diff foi lido e os testes unitários rodados,
   mas o resultado na tela (cabelo cinza prata em TOC e não-TOC, regressão de couro cabeludo escuro) é
   **NAO VERIFICADO**. A verificação em RTX 4080 que o corpo da `#841` alega não foi reproduzida.
-- **`cargo test -p sixng-gui`** — iniciado nesta execução em background; o resultado está em
-  `state/last-run.md` (o doc fecha antes da compilação terminar). Os `165` testes de GUI que o corpo cita
-  não foram confirmados por contagem própria até o fechamento.
+- **`cargo test -p sixng-gui`** → **165 passed, 0 failed, 3 ignored**, executado nesta hora. A contagem
+  bate com a que o corpo da `#841` declara, mas a igualdade foi obtida por execução própria no head
+  `b861d665`, não pela alegação da PR.
 - **Qual curva de transferência o jogo usa no atlas de fio.** `srgb_to_lin` é sRGB padrão e `ColourRamp::at`
   usa `powf(2.4)` puro; a escolha entre as duas não tem fonte citada no diff.
 - **Os `hash`es de preset do `family_fallback_preset`** (`gray_light_000`, `blonde_golden_000`,

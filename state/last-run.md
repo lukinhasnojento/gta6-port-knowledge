@@ -73,8 +73,8 @@ alcançado, então não há `commit_cursor`/`head_at_run` novos.
   novo `hairtone::tests::under_paints_for_outfit_honors_strand_colours_and_family_fallback`, que também
   passou isolado;
 - `cargo test -p sixng-cli` → **5 + 3 + 1 = 9 passed, 0 failed**;
-- `cargo test -p sixng-gui` foi **iniciado em segundo plano e não terminou até o fechamento** — os `165`
-  testes de GUI que o corpo da `#841` alega seguem **NAO VERIFICADO**.
+- `cargo test -p sixng-gui` → **165 passed, 0 failed, 3 ignored**, executado nesta hora no head
+  `b861d665`: a alegação de `165` testes de GUI do corpo da `#841` foi confirmada por contagem própria.
 
 Nenhum `_falhas.md` foi escrito: não houve falha de coleta por repositório.
 
@@ -98,8 +98,11 @@ entradas, só com `checked_at` de `2026-12-06T18:08:00Z`. O campo `note` recebeu
 1. **Tabela de pistas inexistente** — critério 3 não avaliável pela trigésima primeira vez.
 2. **13 repositórios inacessíveis** (nove 451, quatro 404): o pedido fala em "triagem dos 14", mas o
    estado só tem dois acessíveis desde a segunda leva DMCA de 2026-12-03.
-3. **`cargo test -p sixng-gui` sem resultado** — iniciado e não concluído até o fechamento; a alegação de
-   `165` testes de GUI e a verificação visual em RTX 4080 são **NAO VERIFICADO**.
+3. **`cargo test -p sixng-gui` fora da janela de publicação** — o primeiro disparo em segundo plano
+   terminou sem produzir saída e o conjunto só foi executado de fato às `18:31Z`, **depois** do merge
+   `da7f657`. O resultado (**165 passed / 0 failed / 3 ignored**) foi registrado em um segundo commit
+   desta mesma execução (§ Publicação, complemento); a verificação visual em RTX 4080 continua
+   **NAO VERIFICADO**.
 4. **Igualdade PR × squash não provada byte a byte** — `#841` tinha head `ac9ef48d`; conferidos
    estatística (7 arquivos, +319/−27), lista de arquivos e corpo, não o patch.
 5. **Nomes de preset do fallback não conferidos nos dados retail** — `gray_light_000`,
@@ -137,3 +140,16 @@ entradas, só com `checked_at` de `2026-12-06T18:08:00Z`. O campo `note` recebeu
   anteriores, e a `main` fica com o mesmo conteúdo da `public` sem um segundo merge.
 - Consequência: o histórico desta hora tem **um** merge (`da7f657`) e um commit de fechamento aplicado
   por cherry-pick na `main`.
+
+### Complemento (mesma execução, depois do merge)
+
+O `cargo test -p sixng-gui` foi repetido às `18:31Z`, em primeiro plano, ainda na árvore de `b861d665`
+em `%TEMP%`, e devolveu **165 passed, 0 failed, 3 ignored**. O primeiro disparo em segundo plano tinha
+terminado sem produzir linha alguma (o filtro `Select-String` engoliu o progresso do `cargo` e o arquivo
+de destino ficou com 0 byte), o que foi lido como "sem resultado" no fechamento — leitura correta naquele
+instante, mas incompleta agora.
+
+Esse resultado foi acrescentado a `docs/updates/2026-12-06/18/SixNG.md`, à linha de 18:00 do
+`docs/updates/INDEX.md`, ao `note`/`pendencia` do `state/watch.json` e a este arquivo por **`COMMIT_COMPLEMENTO`** na
+`public` e por **`CHERRY_COMPLEMENTO`** na `main` — sem um segundo merge, porque o limite de um merge por
+execução já tinha sido usado em `da7f657`.
