@@ -112,9 +112,28 @@ entradas, só com `checked_at` de `2026-12-06T18:08:00Z`. O campo `note` recebeu
 
 ## Publicação (passo 5)
 
-- Commit de conteúdo na `public`: **`COMMIT_PUBLIC`** — `docs(updates): 2026-12-06 18:00`.
-- `git push origin public:main`: **PUSH_PUBLIC**.
-- Merge `--no-ff` de `public` na `main`: **MERGE_MAIN**.
-- `git push private main`: **PUSH_PRIVATE**.
+- Commit de conteúdo na `public`: **`899f76d`** — `docs(updates): 2026-12-06 18:00`, **5 arquivos**
+  (`docs/updates/2026-12-06/18/SixNG.md` e `_triagem.md`, `docs/updates/INDEX.md`, `state/watch.json` e
+  este `state/last-run.md`), **267 inserções e 93 remoções**.
+- `git push origin public:main`: **`a789178..899f76d  public -> main`** — aceito (`exit=0`; o `git` escreve
+  o resumo em stderr, o que o PowerShell reporta como `NativeCommandError`).
+- Merge `--no-ff` de `public` na `main`: **`da7f657`** — `merge updates 2026-12-06 18:00`. Houve
+  **conflito em `state/last-run.md`**: a `main` carregava o fechamento da execução de 17:00 aplicado por
+  cherry-pick (`e9f79f6`) e a `public` o equivalente `a789178` — mesmo conteúdo, commits diferentes, e o
+  arquivo foi reescrito por inteiro nesta hora, o que basta para o merge ver as duas pontas mudadas.
+  Resolvido com `git checkout --theirs`; o arquivo final é o desta execução e foi conferido sem
+  marcadores (`<<<<<<<`, `=======`, `>>>>>>>`: 0 linhas). Os outros quatro arquivos entraram sem
+  conflito.
+- `git push private main`: **`e9f79f6..da7f657  main -> main`** — aceito, `exit=0`.
 - Nenhum `git reset --hard origin/main`, nenhum merge de `main` na `public`, nenhuma escrita nos
-  repositórios monitorados.
+  repositórios monitorados. `git switch public` a partir da `main` suja funcionou porque os três arquivos
+  alterados eram idênticos nos dois HEADs — a única diferença entre as branches era
+  `docs/plano/PROMPT_WINDOWS_PHASE.md`, que só existe na `main`.
+
+### Fechamento
+
+- Este fechamento (que muda só este arquivo) é levado à `main` por **cherry-pick**, porque o limite da
+  execução é **um merge por hora** e ele já foi usado em `da7f657`. É o mesmo procedimento das execuções
+  anteriores, e a `main` fica com o mesmo conteúdo da `public` sem um segundo merge.
+- Consequência: o histórico desta hora tem **um** merge (`da7f657`) e um commit de fechamento aplicado
+  por cherry-pick na `main`.
