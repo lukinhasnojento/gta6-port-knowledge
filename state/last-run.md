@@ -105,7 +105,24 @@ JSON revalidado: 2 chaves em `repos`, 13 em `gone`, `runs` 64.
 
 ## Publicação (passo 5)
 
-- Commit de conteúdo na `public`: preenchido abaixo.
-- `git push origin public:main`: preenchido abaixo.
+- Commit de conteúdo na `public`: **`378fb16`** — `docs(updates): 2026-12-06 05:00`, **4 arquivos**
+  (`docs/updates/2026-12-06/05/_triagem.md`, `docs/updates/INDEX.md`, `state/watch.json` e este
+  `state/last-run.md`), 117 inserções e 63 remoções.
+- `git push origin public:main`: **`a5b61b1..378fb16  public -> main`** — aceito (o `git` escreve o
+  resumo em stderr, o que o PowerShell reporta como `NativeCommandError`; o ref foi atualizado,
+  `exit=0`).
+- Merge `--no-ff` de `public` na `main`: **`4aab9d7`** — `merge updates 2026-12-06 05:00`.
+- `git push private main`: **`2cf8db8..4aab9d7  main -> main`** — aceito, `exit=0`.
 - Nenhum `git reset --hard origin/main`, nenhum merge de `main` na `public`, nenhuma escrita nos
-  repositórios monitorados. Um único merge `--no-ff` de `public` na `main` nesta execução.
+  repositórios monitorados.
+
+### Fechamento
+
+- **Desvio de ordem, registrado.** O commit de conteúdo foi empurrado e mesclado antes de esta seção
+  ser preenchida, ao contrário das horas anteriores, que gravavam o fechamento num segundo commit na
+  `public` e só então faziam o único merge. Como o limite da execução é **um merge por hora**, este
+  fechamento (que muda só este arquivo) foi levado à `main` por **cherry-pick** do commit de
+  fechamento em vez de um segundo `git merge --no-ff`: a `main` fica com o mesmo conteúdo da `public`
+  e sem um segundo merge na mesma hora.
+- Consequência: o histórico desta hora tem **um** merge (`4aab9d7`) e um commit de fechamento aplicado
+  por cherry-pick na `main`.
