@@ -150,6 +150,6 @@ de destino ficou com 0 byte), o que foi lido como "sem resultado" no fechamento 
 instante, mas incompleta agora.
 
 Esse resultado foi acrescentado a `docs/updates/2026-12-06/18/SixNG.md`, à linha de 18:00 do
-`docs/updates/INDEX.md`, ao `note`/`pendencia` do `state/watch.json` e a este arquivo por **`COMMIT_COMPLEMENTO`** na
-`public` e por **`CHERRY_COMPLEMENTO`** na `main` — sem um segundo merge, porque o limite de um merge por
+`docs/updates/INDEX.md`, ao `note`/`pendencia` do `state/watch.json` e a este arquivo por **`71e396f`** na
+`public` e por **`3d8a473`** na `main` - sem um segundo merge, porque o limite de um merge por
 execução já tinha sido usado em `da7f657`.
