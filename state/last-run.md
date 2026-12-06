@@ -25,10 +25,23 @@ leitura inicial — sem redução, escrita legítima. Nenhum `last_commit` nulo,
 no instante em que foram escritas, mas as issues voltaram a estar abertas nesta janela. Hoje há 3 issues
 abertas no `SixNG`: `#806`, `#811` e `#833`.
 
-**Resultado do push:** ver abaixo (preenchido após a publicação).
+**Resultado do push:** **sucesso**. `public` (`dbef4e7`, `docs(updates): 2026-12-06 23:00`) foi enviada
+como `5981486..dbef4e7 public -> main` para `origin` (repositório público); o `git ls-remote origin main`
+devolveu `dbef4e70d4018f078049f90bc317bbff2508a52f`. O `git merge --no-ff public` na `main` **conflitou**
+em `docs/updates/INDEX.md` e `state/last-run.md`, porque a `main` carrega commits duplicados dos da
+`public` (as correções de codificação de 22:00: `bb04bcc`/`db2f0d3`/`5981486` na `public` e
+`9e59f6b`/`efca225`/`697351f` na `main`, mesmo conteúdo com SHAs diferentes). Conflito resolvido tomando o
+lado da `public` (`git checkout --theirs`), que é o conteúdo novo desta hora; o merge é `4ad6810`
+(`merge updates 2026-12-06 23:00`) e foi enviado como `697351f..4ad6810 main -> main` para `private`.
+Depois do merge, `git diff public main --stat` mostra **só** `docs/plano/PROMPT_WINDOWS_PHASE.md`
+(48.206 bytes) — o invariante `main = public + prompt` está intacto, e nenhuma linha da `main` foi
+mesclada na `public`.
 
-- `git switch public` → `git add docs/updates state` → `git commit` → `git push origin public:main` →
-  `git switch main` → `git merge --no-ff public` → `git push private main`.
+Este parágrafo é gravado no commit de fechamento (`docs(state): ...`), que é a **segunda** rodada de
+publicação da hora e existe só porque o resultado do push não pode ser conhecido antes do push: o mesmo
+caminho `public` → `push origin public:main` → `merge --no-ff public` na `main` → `push private main` foi
+repetido para ele. É a prática que as horas anteriores já registram no histórico (`docs(state):
+fechamento da execucao ...`); fora disso, uma única publicação de documentos por execução.
 
 **Estado:** `runs` 70 → **71**; `updated` `2026-12-06T23:11:14Z`; `last_error` `null`.
 `SixNG`: `last_commit` `c2f586be` (parado), `last_run` `2026-12-06T21:43:07Z` (parado),
