@@ -103,6 +103,12 @@ das edições: válido, `repos` com 2 chaves, `gone` com 13, sem BOM.
    não inclui `preset`/`preset_colours`/`colour`/`colour_tag`, então variações que só difiram nesses
    campos dividem o diretório `variant_<hash>` e tendem a reusar o GLB umas das outras; e o cache de
    `drawable_variants` é um `static` que nunca é invalidado, sobrevivendo à troca de jogo/workspace.
+6. **A linha de 22:00 do `INDEX.md` foi gravada com dupla codificação** e corrigida na mesma execução:
+   o texto veio de um arquivo UTF-8 lido com `Get-Content -Raw` no PowerShell 5.1, que decodifica em
+   ANSI, e foi reescrito como UTF-8, produzindo `CritǸrio`/`nǜo`. A linha foi regravada a partir da
+   leitura correta (`[System.IO.File]::ReadAllText`) e o arquivo revalidado com decodificador UTF-8
+   estrito: 0 `U+FFFD`, 0 `Ã`, `não` presente. Correção em `db2f0d3` (`public`) e `efca225` (`main`). O
+   `state/watch.json` foi conferido pelo mesmo critério e está em ASCII puro, sem perda.
 
 ## Publicação (passo 5)
 
@@ -121,6 +127,10 @@ das edições: válido, `repos` com 2 chaves, `gone` com 13, sem BOM.
 - `git push private main`: **`4109e66..13298de  main -> main`** — aceito, `exit=0`.
 - Nenhum `git reset --hard origin/main`, nenhum merge de `main` na `public`, nenhuma escrita nos
   repositórios monitorados.
+- Correção de codificação do `INDEX.md` (item 6 acima): commit **`db2f0d3`** na `public`, push
+  `bb04bcc..db2f0d3  public -> main`, **cherry-pick** `efca225` na `main` e push
+  `9e59f6b..efca225  main -> main` — ambos aceitos, `exit=0`. Sem merge novo (o limite é um por
+  execução, já usado em `13298de`).
 
 ### Fechamento
 
