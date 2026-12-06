@@ -110,9 +110,25 @@ entradas, só com `checked_at` de `2026-12-06T17:08:00Z`.
 
 ## Publicação (passo 5)
 
-- Commit de conteúdo na `public`: pendente no momento em que este arquivo foi gravado; o resultado é
-  acrescentado no commit de fechamento da mesma execução.
-- `git push origin public:main`, merge `--no-ff` de `public` na `main` e `git push private main`:
-  registrados no fechamento.
+- Commit de conteúdo na `public`: **`0ed04c9`** — `docs(updates): 2026-12-06 17:00`, **5 arquivos**
+  (`docs/updates/2026-12-06/17/SixNG.md` e `_triagem.md`, `docs/updates/INDEX.md`, `state/watch.json` e
+  este `state/last-run.md`), **230 inserções e 99 remoções**.
+- `git push origin public:main`: **`bc229f7..0ed04c9  public -> main`** — aceito (`exit=0`; o `git` escreve
+  o resumo em stderr, o que o PowerShell reporta como `NativeCommandError`).
+- Merge `--no-ff` de `public` na `main`: **`db65cff`** — `merge updates 2026-12-06 17:00`. Houve
+  **conflito em `state/last-run.md`**: a `main` carregava o fechamento da execução de 16:00 aplicado por
+  cherry-pick (`23b2be9`) e a `public` o equivalente `bc229f7` — mesmo conteúdo, commits diferentes, o
+  que basta para o merge ver as duas pontas mudadas. Resolvido com `git checkout --theirs`; o arquivo
+  final é o desta execução e foi conferido sem marcadores (`<<<<<<<`, `=======`, `>>>>>>>`: 0 linhas).
+  Os outros quatro arquivos entraram sem conflito.
+- `git push private main`: **`23b2be9..db65cff  main -> main`** — aceito, `exit=0`.
 - Nenhum `git reset --hard origin/main`, nenhum merge de `main` na `public`, nenhuma escrita nos
   repositórios monitorados.
+
+### Fechamento
+
+- Este fechamento (que muda só este arquivo) é levado à `main` por **cherry-pick**, porque o limite da
+  execução é **um merge por hora** e ele já foi usado em `db65cff`. É o mesmo procedimento das execuções
+  anteriores, e a `main` fica com o mesmo conteúdo da `public` sem um segundo merge.
+- Consequência: o histórico desta hora tem **um** merge (`db65cff`) e um commit de fechamento aplicado
+  por cherry-pick na `main`.
