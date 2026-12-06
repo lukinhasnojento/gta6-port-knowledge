@@ -104,4 +104,23 @@ das edições: válido, `repos` com 2 chaves, `gone` com 13, sem BOM.
 
 ## Publicação (passo 5)
 
-Preenchido no fechamento, depois do push.
+- Commit de conteúdo na `public`: **`aef6ef0`** — `docs(updates): 2026-12-06 20:00`, **5 arquivos**
+  (2 novos em `docs/updates/2026-12-06/20/`, `docs/updates/INDEX.md`, `state/watch.json` e este
+  `state/last-run.md`), **242 inserções e 83 remoções**.
+- `git push origin public:main`: **`80fbd0b..aef6ef0  public -> main`** — aceito (`exit=0`; o `git`
+  escreve o resumo em stderr, o que o PowerShell reporta como `NativeCommandError`).
+- Merge `--no-ff` de `public` na `main`: **`bc2f250`** — `merge updates 2026-12-06 20:00`. Houve
+  **conflito em `state/last-run.md`**: a `main` carregava a seção de publicação da hora 19:00, que a
+  `public` não tem, e os dois lados reescreveram o fim do arquivo. Resolvido com `git checkout --theirs
+  state/last-run.md` (a versão desta execução) e conferido depois: 0 marcadores (`<<<<<<<`, `=======`,
+  `>>>>>>>`) e `git diff public main --stat` mostra só `docs/plano/PROMPT_WINDOWS_PHASE.md`.
+- `git push private main`: **`15039c9..bc2f250  main -> main`** — aceito, `exit=0`.
+- Nenhum `git reset --hard origin/main`, nenhum merge de `main` na `public`, nenhuma escrita nos
+  repositórios monitorados.
+
+### Fechamento
+
+- Este fechamento (que muda só este arquivo) vai para a `public` em um commit e é levado à `main` por
+  **cherry-pick**, porque o limite da execução é **um merge por execução** e ele já foi usado em
+  `bc2f250`.
+
