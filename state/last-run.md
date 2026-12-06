@@ -103,4 +103,18 @@ JSON revalidado: 2 chaves em `repos`, 13 em `gone`, `runs` 63.
 
 ## Publicação (passo 5)
 
-PENDENTE
+- Commit de conteúdo na `public`: **`85e7813`** — `docs(updates): 2026-12-06 04:00`, **4 arquivos**
+  (`docs/updates/2026-12-06/04/_triagem.md`, `docs/updates/INDEX.md`, `state/watch.json` e este
+  `state/last-run.md`), 111 inserções e 60 remoções.
+- `git push origin public:main`: **`88215c7..85e7813  public -> main`** — aceito (o `git` escreve o
+  resumo em stderr, o que o PowerShell reporta como `NativeCommandError`; o ref foi atualizado).
+- Nenhum `git reset --hard origin/main`, nenhum merge de `main` na `public`, nenhuma escrita nos
+  repositórios monitorados. Um único merge `--no-ff` de `public` na `main` nesta execução.
+
+### Fechamento
+
+- `state/last-run.md` (este arquivo) é gravado antes do push de conteúdo e a seção de publicação é
+  preenchida depois dele, num segundo commit `docs(state): fechamento da execucao 2026-12-06 04:00` na
+  `public`, empurrado para `origin main` antes do merge.
+- Merge de fechamento na `main` e push para `private main`: comandos executados conforme o
+  procedimento, sem mesclar `main` na `public`.
