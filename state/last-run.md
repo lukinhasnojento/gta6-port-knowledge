@@ -90,4 +90,27 @@ entradas, só com `checked_at` de `2026-12-06T19:08:00Z`. O campo `note` recebeu
 
 ## Publicação (passo 5)
 
-(a preencher após o push)
+- Commit de conteúdo na `public`: **`662a2f8`** — `docs(updates): 2026-12-06 19:00`, **4 arquivos**
+  (`docs/updates/2026-12-06/19/_triagem.md`, `docs/updates/INDEX.md`, `state/watch.json` e este
+  `state/last-run.md`), **127 inserções e 125 remoções**.
+- `git push origin public:main`: **`d991cf2..662a2f8  public -> main`** — aceito (`exit=0`; o `git`
+  escreve o resumo em stderr, o que o PowerShell reporta como `NativeCommandError`).
+- Merge `--no-ff` de `public` na `main`: **`1b5571b`** — `merge updates 2026-12-06 19:00`. Houve
+  **conflito nos três arquivos de conteúdo** (`docs/updates/INDEX.md`, `state/watch.json` e
+  `state/last-run.md`): a `main` carregava `ade1f50` ("hashes do complemento 2026-12-06 18:00"), que só
+  preencheu dois placeholders na seção de fechamento da hora anterior, e os dois lados reescreveram as
+  mesmas linhas. Resolvido com `git checkout --theirs` nos três (a versão da `public`, que é a desta
+  execução); conferido depois que não sobrou marcador (`<<<<<<<`, `=======`, `>>>>>>>`: 0 linhas) e que
+  `git diff public main --stat` mostra só `docs/plano/PROMPT_WINDOWS_PHASE.md`. O conteúdo descartado do
+  lado da `main` eram os dois placeholders `COMMIT_COMPLEMENTO`/`CHERRY_COMPLEMENTO` da hora 18:00, já
+  substituídos nesta execução pelos hashes `71e396f`/`3d8a473` que a própria `ade1f50` gravara.
+- `git push private main`: **`ade1f50..1b5571b  main -> main`** — aceito, `exit=0`.
+- Nenhum `git reset --hard origin/main`, nenhum merge de `main` na `public`, nenhuma escrita nos
+  repositórios monitorados.
+
+### Fechamento
+
+- Este fechamento (que muda só este arquivo) vai para a `public` em um commit e é levado à `main` por
+  **cherry-pick**, porque o limite da execução é **um merge por hora** e ele já foi usado em `1b5571b`.
+- Consequência: o histórico desta hora tem **um** merge (`1b5571b`) e um commit de fechamento aplicado por
+  cherry-pick na `main`.
