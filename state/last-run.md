@@ -1,70 +1,58 @@
-# Última execução — 2026-12-07 22:00
+# Última execução — 2026-12-07 23:00
 
-**Hora da coleta:** `2026-12-07T22:07:38Z` a `2026-12-07T22:17:14Z` (UTC real pelo header `Date` do
-GitHub, que marcava `Mon, 07 Dec 2026 22:07:38 GMT` no primeiro pedido e `22:17:14 GMT` no último; o
-relógio local está em UTC-3 e marcava `19:07` quando o header marcava `22:07Z`). Intervalo de
-**3 h 35 min** desde a coleta da hora 18:00 (`updated` anterior `2026-12-07T18:32:33Z`): o slot das
-19:00, 20:00 e 21:00 não rodou. Nenhuma janela foi perdida — o cursor de commits (`ba3b9baa`) e o de
-merges (`2026-12-07T14:20:17Z`) cobrem todo o intervalo.
+**Hora da coleta:** `2026-12-07T23:07:05Z` a `2026-12-07T23:16:07Z` (UTC real pelo header `Date` do
+GitHub, que marcava `Mon, 07 Dec 2026 23:07:05 GMT` no primeiro pedido e `23:16:07 GMT` no último; o
+relógio local está em UTC-3 e marcava `20:07` quando o header marcava `23:07Z`). Intervalo de **50 min**
+desde a execução anterior (`updated` era `2026-12-07T22:17:14Z`); nenhum slot perdido — o cursor de
+commits (`76d90bf7`) e o de merges (`2026-12-07T22:11:38Z`) cobrem todo o intervalo.
 
 **Repositórios triados:** 2 ativos (`holdmysocks/SixNG`, `omonkeyz/xbox-emulator`) + 13 em `gone`
-reconferidos por HTTP (nove 451 e quatro 404). Nenhum voltou.
+reconferidos por HTTP (nove 451 e quatro 404; o `ivall/xcl` dá 301 no endpoint antigo e 451 depois do
+redirect). Nenhum voltou.
 
 **Repositórios documentados:** 1 — `holdmysocks/SixNG`, pelo critério 2 (1 de 4 slots usados).
 
-**Commits na janela:** 5 (`5c25d01c`, `f0d590d0`, `aac98f52`, `803e63cf`, `76d90bf7`). **Merges na
-janela:** 5 (`#864`–`#867`; `#853` não existe nesta janela), cada `merge_commit_sha` igual ao SHA do
-commit e na mesma ordem do `compare`. **PR aberta documentada:** 1 (`#868`). **Issues:** `#762` fechada
-`19:26:40Z` (2 s depois do merge da `#865`), `#858` fechada `22:11:39Z` (1 s depois do merge da `#867`);
-`#863` segue aberta; nenhuma issue nova.
+**Commits na janela:** 2 (`8ce00055`, `014196fb`). **Merges na janela:** 2 (`#868`, `#869`), cada
+`merge_commit_sha` igual ao SHA do commit e na mesma ordem do `compare`. **PRs abertas:** 0. **Issues:**
+`#863` (normal map de pele não assado) segue aberta; nenhuma nova.
 
 **Estado de sanidade:** `default_branch` reconferido nos dois (`SixNG` = `master`, `xbox-emulator` =
 `main`, iguais ao gravado); nenhuma correção de branch foi necessária. `repos` tem 2 entradas, igual à
 leitura inicial — sem redução, escrita legítima. Nenhum `last_commit` nulo, logo nenhuma baseline.
-`compare` do `SixNG` = `ahead` 5 (não `diverged`); do `xbox-emulator` = `identical`.
+`compare` do `SixNG` = `ahead` 2 (não `diverged`); do `xbox-emulator` = `identical`. Head do `SixNG`
+confirmado por `git ls-remote` (`refs/heads/master` = `014196fbab8fd6e48acf19584d8eea2608a4bdf2`).
 
-**Mudança de head durante a coleta:** a triagem das `22:07-22:09Z` viu `head = 803e63cf` e `ahead_by = 4`
-com `#867` e `#868` abertas; a `#867` foi **mesclada às `22:11:38Z`** e o head passou a `76d90bf7`
-(`2026-12-07T22:11:37Z`). A coleta foi refeita e o documento cobre os cinco commits. O cursor avança até
-`76d90bf7`.
+**Falhas:** nenhuma falha de coleta, nenhum 403, nenhum retry, nenhum `_falhas.md`. Rate limit no meio
+da coleta: 4.981/5.000 restantes (19 usados).
 
-**Falhas:** nenhuma falha de coleta, nenhum 403, nenhum retry, nenhum `_falhas.md`. Rate limit
-4.949/5.000 no meio da coleta.
+**Verificação do deep dive:** os dois diffs foram baixados inteiros por `Accept:
+application/vnd.github.v3.diff` (5.344 e 972 bytes) e lidos. A árvore do head `014196fb` foi baixada por
+`codeload` (tarball de **4.364.499 bytes** em `%TEMP%\sixng-2300-tree`, somente leitura) e
+`cargo test -p sixng-core --lib` deu **732 passed / 0 failed / 7 ignored** (739 no total), `cargo` exit
+0, 2,54 s — um a mais que os 731 da hora 22:00, exatamente o `#[test]` novo de `#868`
+(`outfit::tests::baked_helpers_keeps_active_bm_trapezius_and_drops_unskinned ... ok`). Os dois squash não
+reescreveram nada: `commits/8ce00055` e `pulls/868` têm o mesmo SHA-256 de diff (`4494ac769396a876…`) e
+`commits/014196fb`/`pulls/869` também (`ce21d322fe164fdc…`).
 
-**Verificação do deep dive:** `cargo test -p sixng-core --lib` na árvore do head `803e63cf` (tarball
-`codeload` de 4.356.991 bytes em `%TEMP%\sixng-2200-tree`, somente leitura, com o `target/` da
-verificação das 18:00 reaproveitado por `CARGO_TARGET_DIR`) deu **731 passed / 0 failed / 7 ignored**
-(738 no total), `cargo` exit 0, 2,46 s — 725 → 731, exatamente os 6 `#[test]` novos de `outfit.rs` (2),
-`fabric.rs` (1), `peddeco.rs` (1) e `skinoverlay.rs` (2). `python -B -m unittest discover -s
-scripts/tests` na árvore do head `76d90bf` (4.364.184 bytes) deu **54 testes, OK** (52 em `803e63cf`
-mais os 2 de `#867`). Os 5 diffs da janela foram baixados inteiros por `Accept:
-application/vnd.github.v3.diff` (28.594 + 71.185 + 47.007 + 1.019 + 76.430 bytes) e lidos; as
-estatísticas vêm de `repos/holdmysocks/SixNG/commits/<sha>`.
+**O que ficou de fora:** `cargo test --workspace` (a alegação de “910 passed” é do corpo da `#868`),
+`cargo test -p sixng-cli`/`-p sixng-gui`, `python scripts/check_metal_rust_pin.py` (o corpo da PR alega
+PASS), o E2E que a `#868` alega ter feito no CLI `--rig helpers` com personagem masculino e feminino, o
+E2E com `packs.rpf` real, a renderização em GPU e os checks de CI macOS/Windows. A tabela de pistas segue
+inexistente (`docs/automacao/ANALISE_HORARIA.md` linha 232), então o critério 3 continua não avaliável
+(38ª execução).
 
-**Divergência de contagem (registrada, não arredondada):** a soma das estatísticas por commit dá
-**+2400/−178** e o `compare/ba3b9baa...master` dá **+3071/−174** (14 arquivos). A diferença de
-**+671/−4** está concentrada em `scripts/blender_helper_constraints.py` (+1258 no `compare` contra +715
-no commit `f0d590d0`) e nos dois testes (+325/+140 contra +225/+120) e no `blender_simplify_armature.py`
-(+240/−55 contra +232/−59); a árvore do head tem **715** linhas no script, que é o que o commit diz ter
-adicionado. O motivo do cálculo do `compare` não foi identificado.
-
-**O que ficou de fora:** `cargo test --workspace` (a alegação de 910 testes em `#868` é do corpo da PR),
-`cargo test -p sixng-cli`/`-p sixng-gui`, os testes de Blender com `bpy` de verdade (os testes Python são
-puros), a execução de `blender_helper_constraints.py` em Blender 5.3 headless e as medições de
-estiramento de malha que a `#867` alega, o E2E com `packs.rpf` real e a renderização em GPU/Blender das
-correções de UV/cutout.
-
-**Estado:** `runs` 74 → **75**; `updated` `2026-12-07T22:17:14Z`; `last_error` `null`. `SixNG`:
-`last_commit` `ba3b9baa` → **`76d90bf7`**, `last_run` `2026-12-07T14:20:17Z` →
-**`2026-12-07T22:11:38Z`**, `last_pr_number` 864 → **868**. `xbox-emulator`: cursores parados.
+**Estado:** `runs` 75 → **76**; `updated` `2026-12-07T23:16:07Z`; `last_error` `null`. `SixNG`:
+`last_commit` `76d90bf7` → **`014196fb`**, `last_run` `2026-12-07T22:11:38Z` →
+**`2026-12-07T23:06:59Z`** (`mergedAt` da `#869`), `last_pr_number` parado em **868** (nenhuma PR
+aberta). `xbox-emulator`: cursores parados, `updated_at` ainda `2026-12-07T20:30:55Z`.
 
 ## Resultado do push
 
-**Commit de documentos `91721ef` (`docs(updates): 2026-12-07 22:00`): sucesso.** A `public` foi enviada
-como `b748b7d..91721ef public -> main` para `origin` (repositório público) e `git ls-remote origin main`
-devolveu `91721ef055605a076449e729cba1dda3c2f16cce`.
+**Commit de documentos `619b2d8` (`docs(updates): 2026-12-07 23:00`): sucesso.** A `public` foi enviada
+como `e734ca6..619b2d8 public -> main` para `origin` (repositório público) e `git ls-remote origin main`
+devolveu `619b2d86dfef9d8931b47677fae9aee26121a1fb`.
 
-Este commit de fechamento (`docs(state): fechamento da execução 2026-12-07 22:00`) carrega este
+Este commit de fechamento (`docs(state): fechamento da execução 2026-12-07 23:00`) carrega este
 parágrafo e é enviado em seguida, na mesma rodada, antes do merge único do ciclo: a `public` recebe o
 fechamento, a `main` recebe um único `git merge --no-ff public` e as duas branches são enviadas em
-sequência; o `git ls-remote` de cada uma foi conferido no fim.
+sequência; o `git ls-remote` de cada uma é conferido no fim.
