@@ -50,8 +50,16 @@ em GPU/Blender. O `updated_at` do `xbox-emulator` mudou para `2026-12-07T03:06:4
 
 ## Resultado do push
 
-Registrado no commit de fechamento desta execução (`docs(state): fechamento da execucao 2026-12-07
-18:00`), que entra na `public` antes do merge único do ciclo. O resultado do envio do commit de
-documentos não pode ser conhecido antes do envio; se qualquer um dos dois envios para a `public` falhar,
-o estado desta hora fica avançado só localmente e a próxima execução reprocessa o mesmo delta — o
-cursor gravado é o do último commit efetivamente documentado (`ba3b9baa`), não o do fechamento.
+**Commit de documentos `54302c7` (`docs(updates): 2026-12-07 18:00`): sucesso.** A `public` foi enviada
+como `5f3dda3..54302c7 public -> main` para `origin` (repositório público) e `git ls-remote origin main`
+devolveu `54302c7a0ac0f31064fb8270d8a458b01c723b7d`.
+
+Este commit de fechamento (`docs(state): fechamento da execucao 2026-12-07 18:00`) carrega este
+parágrafo e é enviado em seguida, na mesma rodada, antes do merge único do ciclo: a `public` recebe o
+fechamento, a `main` recebe um único `git merge --no-ff public` e as duas branches são enviadas em
+sequência; o `git ls-remote` de cada uma foi conferido no fim e o resultado está no relatório da sessão.
+Não há segundo merge nesta hora.
+
+Se o envio do fechamento ou o merge na `main` falhar, o estado desta hora fica avançado só localmente e a
+próxima execução reprocessa o mesmo delta — o cursor gravado é o do último commit efetivamente
+documentado (`ba3b9baa`), não o do fechamento.
