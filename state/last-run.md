@@ -60,4 +60,11 @@ correções de UV/cutout.
 
 ## Resultado do push
 
-A ser preenchido após a publicação.
+**Commit de documentos `91721ef` (`docs(updates): 2026-12-07 22:00`): sucesso.** A `public` foi enviada
+como `b748b7d..91721ef public -> main` para `origin` (repositório público) e `git ls-remote origin main`
+devolveu `91721ef055605a076449e729cba1dda3c2f16cce`.
+
+Este commit de fechamento (`docs(state): fechamento da execução 2026-12-07 22:00`) carrega este
+parágrafo e é enviado em seguida, na mesma rodada, antes do merge único do ciclo: a `public` recebe o
+fechamento, a `main` recebe um único `git merge --no-ff public` e as duas branches são enviadas em
+sequência; o `git ls-remote` de cada uma foi conferido no fim.
