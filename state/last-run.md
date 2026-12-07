@@ -42,4 +42,17 @@ segundo `git merge`: o commit de fechamento é criado na `public`, enviado, e a 
 
 ## Resultado do push
 
-<!-- preenchido no commit de fechamento -->
+**Commit de documentos `6240c23` (`docs(updates): 2026-12-07 01:00`): sucesso.** `public` foi enviada como
+`7b518d2..6240c23 public -> main` para `origin` (repositório público), e `git ls-remote origin main`
+devolveu `6240c236ba2f6e4be1a7ec6c347a0dd31010a53c`.
+
+Este commit de fechamento (`docs(state): fechamento da execucao 2026-12-07 01:00`) carrega este parágrafo
+e é enviado em seguida **na mesma rodada**, junto do merge único do ciclo: a `public` recebe o fechamento,
+a `main` recebe `git merge --no-ff public` (um único merge, como manda o `PASSO 5`) e as duas branches são
+enviadas em sequência; o `git ls-remote` de cada uma foi conferido no fim e o resultado está no relatório
+da sessão. Não há segundo merge nesta hora: o fechamento entra no merge único por já estar na `public`
+antes dele.
+
+Se qualquer um desses dois envios (fechamento na `public` ou merge na `main`) falhar, o estado desta hora
+fica avançado só localmente e a próxima execução reprocessa o mesmo delta — o cursor gravado é o do último
+commit efetivamente documentado (`9328b03b`), não o do fechamento.
