@@ -1,50 +1,41 @@
-# Última execução — 2026-12-06 23:00
+# Última execução — 2026-12-07 00:00
 
-**Hora da coleta:** `2026-12-06T23:06:58Z` a `2026-12-06T23:11:14Z` (UTC real pelo header `Date` do
-GitHub; o relógio local está em UTC-3 e marcava `20:06` quando o header marcava `23:06Z`). Intervalo de
-**52 min** desde a coleta da hora 22:00 (`updated` anterior `2026-12-06T22:14:35Z`).
+**Hora da coleta:** `2026-12-07T00:07:08Z` a `2026-12-07T00:15:46Z` (UTC real pelo header `Date` do
+GitHub; o relógio local está em UTC-3 e marcava `2026-12-06 21:07` quando o header marcava `00:07Z` do
+dia 07). Intervalo de **56 min** desde a coleta da hora 23:00 (`updated` anterior
+`2026-12-06T23:11:14Z`).
 
 **Repositórios triados:** 2 ativos (`holdmysocks/SixNG`, `omonkeyz/xbox-emulator`) + 13 em `gone`
-reconferidos por HTTP (nove 451 e quatro 404; o `ivall/xcl` responde 301 no endpoint antigo e 451 depois
-do redirect). Nenhum voltou.
+reconferidos por HTTP (nove 451 e quatro 404; o `ivall/xcl` respondeu 451 direto nesta hora). Nenhum
+voltou.
 
 **Repositórios documentados:** 1 — `holdmysocks/SixNG`, pelo critério 2 (1 de 4 slots usados).
 
-**Commits na janela:** 0. **Merges na janela:** 0. **PRs abertas documentadas:** 1 (`#849`).
+**Commits na janela:** 1 (`1b4f6eb4`). **Merges na janela:** 1 (`#849`). **PRs abertas documentadas:** 1
+(`#850`).
 
 **Estado de sanidade:** `default_branch` reconferido nos dois (`SixNG` = `master`, `xbox-emulator` =
 `main`, iguais ao gravado); nenhuma correção de branch foi necessária. `repos` tem 2 entradas, igual à
 leitura inicial — sem redução, escrita legítima. Nenhum `last_commit` nulo, logo nenhuma baseline.
-`compare` dos dois = `identical`, nenhum `diverged`.
+`compare` do `SixNG` = `ahead` 1 (não `diverged`); do `xbox-emulator` = `identical`.
 
 **Falhas:** nenhuma falha de coleta, nenhum 403, nenhum retry. Nenhum `_falhas.md` foi criado.
 
-**Registro corrigido:** a triagem da hora 20:00 afirmou "0 issues abertas no SixNG" e a da hora 22:00
-"a `#806` e a `#843` foram fechadas". A `#843` fechou às `20:34:42Z`, mas a `#806` **reabriu** às
-`22:20:58Z` e a `#833` às `22:20:57Z`, depois da coleta das 22:00 — as duas afirmações estavam corretas
-no instante em que foram escritas, mas as issues voltaram a estar abertas nesta janela. Hoje há 3 issues
-abertas no `SixNG`: `#806`, `#811` e `#833`.
+**Verificação do deep dive:** o diff do commit `1b4f6eb4` (`compare/c2f586be...1b4f6eb4`) e o diff da
+`#849` (`pulls/849` com `Accept: application/vnd.github.v3.diff`) têm o **mesmo SHA-256**
+(`389a362d9080cb90d9e3e841deffbed44468d85074f46bd4733420fd49c3afe6`, 16.878 bytes): o squash não
+reescreveu nada do head `61878499` que a hora 23:00 documentou como PR aberta. O diff da `#850` foi
+baixado inteiro (63.048 bytes) e lido, e a árvore do head `0d4bef61` foi baixada por `codeload`
+(4.299.469 bytes, em `%TEMP%\sixng-0712`, somente leitura) para conferir as linhas citadas, onde
+`cargo test -p sixng-core --lib` deu **710 passed / 0 failed / 7 ignored** (exit 0).
 
-**Resultado do push:** **sucesso**. `public` (`dbef4e7`, `docs(updates): 2026-12-06 23:00`) foi enviada
-como `5981486..dbef4e7 public -> main` para `origin` (repositório público); o `git ls-remote origin main`
-devolveu `dbef4e70d4018f078049f90bc317bbff2508a52f`. O `git merge --no-ff public` na `main` **conflitou**
-em `docs/updates/INDEX.md` e `state/last-run.md`, porque a `main` carrega commits duplicados dos da
-`public` (as correções de codificação de 22:00: `bb04bcc`/`db2f0d3`/`5981486` na `public` e
-`9e59f6b`/`efca225`/`697351f` na `main`, mesmo conteúdo com SHAs diferentes). Conflito resolvido tomando o
-lado da `public` (`git checkout --theirs`), que é o conteúdo novo desta hora; o merge é `4ad6810`
-(`merge updates 2026-12-06 23:00`) e foi enviado como `697351f..4ad6810 main -> main` para `private`.
-Depois do merge, `git diff public main --stat` mostra **só** `docs/plano/PROMPT_WINDOWS_PHASE.md`
-(48.206 bytes) — o invariante `main = public + prompt` está intacto, e nenhuma linha da `main` foi
-mesclada na `public`.
+**Resultado do push:** ver abaixo (preenchido após a publicação).
 
-Este parágrafo é gravado no commit de fechamento (`docs(state): ...`), que é a **segunda** rodada de
-publicação da hora e existe só porque o resultado do push não pode ser conhecido antes do push: o mesmo
-caminho `public` → `push origin public:main` → `merge --no-ff public` na `main` → `push private main` foi
-repetido para ele. É a prática que as horas anteriores já registram no histórico (`docs(state):
-fechamento da execucao ...`); fora disso, uma única publicação de documentos por execução.
+- `git switch public` → `git add docs/updates state` → `git commit` → `git push origin public:main` →
+  `git switch main` → `git merge --no-ff public` → `git push private main`.
 
-**Estado:** `runs` 70 → **71**; `updated` `2026-12-06T23:11:14Z`; `last_error` `null`.
-`SixNG`: `last_commit` `c2f586be` (parado), `last_run` `2026-12-06T21:43:07Z` (parado),
-`last_pr_number` 846 → **849**. `xbox-emulator`: cursores parados.
+**Estado:** `runs` 71 → **72**; `updated` `2026-12-07T00:16:00Z`; `last_error` `null`.
+`SixNG`: `last_commit` `c2f586be` → **`1b4f6eb4`**, `last_run` `2026-12-06T21:43:07Z` →
+**`2026-12-06T23:20:35Z`**, `last_pr_number` 849 → **850**. `xbox-emulator`: cursores parados.
 
-**Rate limit:** 4.919/5.000 no fim da coleta.
+**Rate limit:** 4.939/5.000 no fim da coleta.
