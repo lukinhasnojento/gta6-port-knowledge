@@ -29,10 +29,20 @@ baixado inteiro (63.048 bytes) e lido, e a árvore do head `0d4bef61` foi baixad
 (4.299.469 bytes, em `%TEMP%\sixng-0712`, somente leitura) para conferir as linhas citadas, onde
 `cargo test -p sixng-core --lib` deu **710 passed / 0 failed / 7 ignored** (exit 0).
 
-**Resultado do push:** ver abaixo (preenchido após a publicação).
+**Resultado do push:** **sucesso**. `public` (`8442c72`, `docs(updates): 2026-12-07 00:00`) foi enviada
+como `db8eaff..8442c72 public -> main` para `origin` (repositório público); o `git ls-remote origin main`
+devolveu `8442c72a0c53944f941d366bed9b55cca033547f`. O `git merge --no-ff public` na `main` **não
+conflitou** nesta hora (ao contrário da execução 23:00) e gerou `5e73ee7` (`merge updates 2026-12-07
+00:00`), enviado como `9ed6c6d..5e73ee7 main -> main` para `private`, cujo `ls-remote` devolveu
+`5e73ee7a5da2592256f153f055ec991c66f3ebc6`. Depois do merge, `git diff public main --stat` mostra **só**
+`docs/plano/PROMPT_WINDOWS_PHASE.md` (48.206 bytes) — o invariante `main = public + prompt` está intacto,
+e nenhuma linha da `main` foi mesclada na `public`.
 
-- `git switch public` → `git add docs/updates state` → `git commit` → `git push origin public:main` →
-  `git switch main` → `git merge --no-ff public` → `git push private main`.
+Este parágrafo é gravado no commit de fechamento (`docs(state): ...`), que é a **segunda** rodada de
+publicação da hora e existe só porque o resultado do push não pode ser conhecido antes do push: o mesmo
+caminho `public` → `push origin public:main` → `merge --no-ff public` na `main` → `push private main` é
+repetido para ele. É a prática que as horas anteriores já registram no histórico (`docs(state):
+fechamento da execucao ...`); fora disso, uma única publicação de documentos por execução.
 
 **Estado:** `runs` 71 → **72**; `updated` `2026-12-07T00:16:00Z`; `last_error` `null`.
 `SixNG`: `last_commit` `c2f586be` → **`1b4f6eb4`**, `last_run` `2026-12-06T21:43:07Z` →
