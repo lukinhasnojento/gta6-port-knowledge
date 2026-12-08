@@ -75,4 +75,16 @@ consumido por nenhum deep dive.
 
 ## Resultado do push
 
-Registrado abaixo, depois do merge único do ciclo.
+**Commit de documentos 281f00c (`docs(updates): 2026-12-08 06:00`): sucesso.** Quatro arquivos
+(`docs/updates/2026-12-08/06/_triagem.md` novo, `docs/updates/INDEX.md`, `state/watch.json`,
+`state/last-run.md`), 127 inserções e 62 remoções. A `public` foi enviada como
+`a2b3b6e..281f00c public -> main` para `origin` (repositório público) e `git ls-remote origin main`
+devolveu `281f00c07798ba7c7743b67247cf0e557c980a1c`, igual ao `HEAD` da `public` no momento do push. A
+`main` recebeu **um** `git merge --no-ff public` (`5e57087`, `merge updates 2026-12-08 06:00`) e foi
+enviada como `4c15a1c..5e57087 main -> main` para `private`; `git ls-remote private main` devolveu
+`5e570874330f093ba59c16ccb37b8e7af2d0d386`, igual ao `HEAD` local da `main`.
+
+Este parágrafo de fechamento foi escrito **depois** do merge único do ciclo. Para não abrir um segundo
+merge na mesma execução, ele é enviado só para a `public` (segundo push a `origin main`, na mesma
+rodada); a `main` privada fica em `5e57087` e recebe este commit junto do delta do próximo ciclo, no
+merge único daquela execução.
