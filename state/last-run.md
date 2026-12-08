@@ -64,3 +64,20 @@ os resultados de `cargo test` citados nas horas anteriores não foram reexecutad
 parados. `xbox-emulator`: tudo parado (`a618736d`, `2026-11-26T04:15:00Z`, `395`). Os 13 `gone` tiveram
 `checked_at` atualizado para `2026-12-08T03:09:15Z`. `backlog` segue `["omonkeyz/xbox-emulator"]`,
 consumido por nenhum deep dive.
+
+## Resultado do push
+
+**Commit de documentos `8a6da8f` (`docs(updates): 2026-12-08 03:00`): sucesso.** Quatro arquivos
+(`docs/updates/INDEX.md`, `docs/updates/2026-12-08/03/_triagem.md`, `state/watch.json`,
+`state/last-run.md`), 135 inserções e 77 remoções. A `public` foi enviada como
+`03dcd47..8a6da8f public -> main` para `origin` (repositório público) e `git ls-remote origin main`
+devolveu `8a6da8fee5123c930886e3cd3d58dd26a886f829`, igual ao `HEAD` local da `public`. A `main` recebeu
+**um** `git merge --no-ff public` (`449aab9`, `merge updates 2026-12-08 03:00`) e foi enviada como
+`dbd1c33..449aab9 main -> main` para `private`; `git ls-remote private main` devolveu
+`449aab911e64b6966576941f077a65e2a01b267b`, igual ao `HEAD` local da `main`.
+
+Este parágrafo de fechamento foi escrito **depois** do merge único do ciclo. Para não abrir um segundo
+merge na mesma execução, ele é enviado só para a `public` (segundo push a `origin main`, na mesma
+rodada); a `main` privada fica em `449aab9` e recebe este commit junto do delta do próximo ciclo, no
+merge único daquela execução. Último header `Date` lido na rodada: `Tue, 08 Dec 2026 03:09:15 GMT`;
+rate limit no fim: **4.992/5.000**.
