@@ -54,4 +54,12 @@ próximo ciclo decide.
 
 ## Resultado do push
 
-<!-- preenchido no commit de fechamento -->
+**Commit de documentos `028ac6c` (`docs(updates): 2026-12-08 00:00`): sucesso.** A `public` foi enviada
+como `f0acf81..028ac6c public -> main` para `origin` (repositório público) e `git ls-remote origin main`
+devolveu `028ac6c3bc878c65c49f778d4f1964cdf0363399`.
+
+Este commit de fechamento (`docs(state): fechamento da execução 2026-12-08 00:00`) carrega este
+parágrafo e é enviado em seguida, na mesma rodada, antes do merge único do ciclo: a `public` recebe o
+fechamento, a `main` recebe um único `git merge --no-ff public` e as duas branches são enviadas em
+sequência; o `git ls-remote` de cada uma é conferido no fim.
+
