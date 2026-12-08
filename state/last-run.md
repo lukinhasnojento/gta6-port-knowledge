@@ -75,4 +75,16 @@ consumido por nenhum deep dive.
 
 ## Resultado do push
 
-PENDENTE
+**Commit de documentos `c9581b9` (`docs(updates): 2026-12-08 07:00`): sucesso.** Quatro arquivos
+(`docs/updates/2026-12-08/07/_triagem.md` novo, `docs/updates/INDEX.md`, `state/watch.json`,
+`state/last-run.md`), 129 inserções e 67 remoções. A `public` foi enviada como
+`a748210..c9581b9 public -> main` para `origin` (repositório público) e `git ls-remote origin main`
+devolveu `c9581b9ce76afe4011e96b144099b70e8011bc9c`, igual ao `HEAD` da `public` no momento do push. A
+`main` recebeu **um** `git merge --no-ff public` (`501250d`, `merge updates 2026-12-08 07:00`) e foi
+enviada como `5e57087..501250d main -> main` para `private`; `git ls-remote private main` devolveu
+`501250d49c008ae56e89cc1a9f39e8115c10b463`, igual ao `HEAD` local da `main`.
+
+Este parágrafo de fechamento foi escrito **depois** do merge único do ciclo. Para não abrir um segundo
+merge na mesma execução, ele é enviado só para a `public` (segundo push a `origin main`, na mesma
+rodada); a `main` privada fica em `501250d` e recebe este commit junto do delta do próximo ciclo, no
+merge único daquela execução.
