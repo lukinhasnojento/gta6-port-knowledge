@@ -1,77 +1,66 @@
-# Última execução — 2026-12-08 02:00
+# Última execução — 2026-12-08 03:00
 
-**Hora da coleta:** `2026-12-08T02:07:19Z` a `2026-12-08T02:12:03Z` (UTC real pelo header `Date` do
-GitHub, que marcava `Tue, 08 Dec 2026 02:07:19 GMT` no primeiro pedido e `02:12:03 GMT` no último; o
-relógio local está em UTC-3 e marcava `2026-12-07 23:07` quando o header marcava `02:07Z`). Intervalo de
-**52 min** desde a execução anterior (`updated` era `2026-12-08T01:15:37Z`); nenhum slot perdido — o
-cursor de commits (`014196fb`) e o de merges (`2026-12-07T23:06:59Z`) cobrem todo o intervalo.
+**Hora da coleta:** `2026-12-08T03:07:46Z` a `2026-12-08T03:09:15Z` (UTC real pelo header `Date` do
+GitHub, que marcava `Tue, 08 Dec 2026 03:07:46 GMT` no primeiro pedido e `03:09:15 GMT` no último; o
+relógio local está em UTC-3 e marcava `2026-12-08 00:07` quando o header marcava `03:07Z`). Intervalo de
+**55 min** desde a execução anterior (`updated` era `2026-12-08T02:12:03Z`); nenhum slot perdido — o
+cursor de commits (`0c216c3d`) e o de merges (`2026-12-08T01:54:29Z`) cobrem todo o intervalo.
 
 **Repositórios triados:** 2 ativos (`holdmysocks/SixNG`, `omonkeyz/xbox-emulator`) + 13 em `gone`
-reconferidos por HTTP (nove 451 e quatro 404, os mesmos status da hora 01:00; o `ivall/xcl` respondeu
-`451` direto). Nenhum voltou.
+reconferidos por HTTP (nove 451 e quatro 404, os mesmos status da hora 02:00; nenhum voltou).
 
-**Repositórios documentados:** 1 — `holdmysocks/SixNG`, pelo critério 2 (correção declarada), com **2
-commits e 2 PRs mescladas**. 1 de 4 slots de deep dive usados.
+**Repositórios documentados:** 0. Nenhum dos quatro critérios de deep dive acionou, e o procedimento
+proíbe documentação vazia. **0 de 4 slots** usados.
 
-**Commits na janela:** 2 (`182a93a5`, `0c216c3d`). **Merges na janela:** 2 (`#871` `merged_at`
-`01:23:16Z`, `#872` `01:54:29Z`), 1:1 com os commits do `compare`. **PRs abertas novas:** 0 — a lista
-`state=open` está vazia. **Issues:** `#863` fechada em `2026-12-08T01:23:17Z`, 1 s depois do merge da
-`#871`; `#870` segue aberta e é o único item do `open_issues_count` 1. Nenhuma issue nova.
+**Commits na janela:** 0. **Merges na janela:** 0. **PRs abertas novas:** 0. **Issues novas:** 0.
 
 **Estado de sanidade:** `default_branch` reconferido nos dois (`SixNG` = `master`, `xbox-emulator` =
 `main`, iguais ao gravado); nenhuma correção de branch foi necessária. `repos` tem 2 entradas, igual à
 leitura inicial — sem redução, escrita legítima. Nenhum `last_commit` nulo, logo **nenhuma baseline**.
-`compare/014196fb...master` = `ahead` 2 / `behind` 0 (head `0c216c3d01ec34795eec510426857b91c6914c2b`);
-`compare/a618736d...main` = `identical` (head `a618736df799d21d9a565d08893355fc3c96fdf5`). Nenhum
-`diverged`, nenhum histórico reescrito.
+`compare/0c216c3d...master` = `identical` (`ahead_by` 0, `behind_by` 0) e `compare/a618736d...main` =
+`identical`. Nenhum `diverged`, nenhum histórico reescrito. O head remoto foi conferido por
+`git ls-remote`: `refs/heads/master` = `0c216c3d01ec34795eec510426857b91c6914c2b` e `refs/heads/main` =
+`a618736df799d21d9a565d08893355fc3c96fdf5`, ambos iguais aos cursores gravados.
 
-**A `#871` entrou sem reescrita:** o commit `182a93a5` tem pai único `014196fb`, árvore `7d05cc9e…`
-idêntica à do head da PR (`cee21c9a`) e diff com o **mesmo SHA-256** do diff de `pulls/871`
-(`9658404dde5984fba64a65f9c399a2d87a8da6f05c8f996b7a0b8fb3514616fa`, 107.340 bytes nos dois). Como a
-árvore é a mesma em que a hora 01:00 rodou `cargo test -p sixng-core --lib --offline` — **736 passed /
-0 failed / 7 ignored**, exit 0 —, o resultado de teste vale para este código sem nova compilação.
+**A busca de merges devolve o próprio cursor:** `gh pr list --state merged --search
+"merged:>=2026-12-08T01:54:29Z"` retorna **uma** PR, a `#872`, com `merged_at` `2026-12-08T01:54:29Z` —
+exatamente o `last_run` do `SixNG`, gravado na hora 02:00 a partir dessa mesma PR. O filtro `>=` é
+inclusivo, então a PR reaparece em toda hora em que o cursor não andar; contá-la de novo inflaria a
+janela. A página de 30 PRs fechadas por `updated` descendente termina em `#838`
+(`2026-12-06T14:51:36Z`), abaixo do cursor, então nada ficou fora da amostra. A rota alternativa que o
+`note` do estado prescreve (página de fechadas por `updated` desc, filtrando `merged_at`) devolve o mesmo
+conjunto: na página de 30, a única com `merged_at` acima do cursor é a `#872`, no próprio cursor.
 
-**Divergência de registro corrigida:** a triagem das 01:00 anotou **25** PRs abertas no
-`xbox-emulator`; a lista `state=open` devolve **27** (as horas 22:00, 23:00 e 00:00 também traziam 27), e
-`27 PRs + 31 issues = 58`, que é o `open_issues_count` lido nas duas horas. Nada mudou no repositório:
-`compare` `identical`, 0 criadas e 0 merges.
+**`SixNG` sem movimento além do cursor:** `pulls?state=open` devolve lista vazia; `open_issues_count` 1
+é só a issue `#870` (`created_at` `2026-12-08T00:26:51Z`, `updated_at` `00:41:19Z`, anterior ao
+`last_run`). `pushed_at` `2026-12-08T01:54:34Z` (o envio da `#872`) e `updated_at`
+`2026-12-07T23:50:48Z` são os mesmos valores das horas 01:00 e 02:00.
 
-**Falhas:** nenhuma falha de coleta, nenhum 403, nenhum retry, nenhum `_falhas.md`. Rate limit no
-primeiro pedido: **4.963/5.000** restantes.
+**`xbox-emulator` sem delta e sem metadado novo:** `pushed_at` parado em `2025-11-25T13:47:56Z`,
+`updated_at` `2026-12-07T23:11:13Z` igual ao das horas 00:00, 01:00 e 02:00. 27 PRs abertas, com
+`#397` (`2026-12-03T00:55:24Z`) e `#398` (`00:55:27Z`) como as únicas acima do cursor `#395` e
+`updated_at` igual ao `created_at`; 0 merges desde `2026-11-26T04:15:00Z` (página de 30 fechadas
+termina em `#340`, `2025-11-25T13:50:20Z`, nenhuma com `merged_at`); 31 issues + 27 PRs = 58, o
+`open_issues_count` lido.
 
-**Triagem (os quatro critérios):** critério 1 não acionou (`grep` de `182a93a5`, `0c216c3d`, `cee21c9a`
-e `014196fb` em `catalogo/defeitos.csv` = 0); critério 2 **acionou** (`#871` declara `Fixes #863`, e a
-issue fechou 1 s depois); critério 3 **não avaliável** (a tabela de pistas é citada em
-`docs/automacao/ANALISE_HORARIA.md` linha 232 e não existe como tabela em nenhum arquivo do acervo,
-quadragésima primeira execução — nesta hora não há PR aberta em nenhum dos dois ativos); critério 4 não
-acionou (maior atraso 2).
+**Falhas:** nenhuma falha de coleta, nenhum 403, nenhum retry, nenhum `_falhas.md`. Rate limit:
+**4.992/5.000** restantes na leitura de fechamento; 8 chamadas autenticadas consumidas na execução.
 
-**O que ficou de fora:** 3 dos 4 slots de deep dive. O `xbox-emulator` não entra: 0 commits, 0 merges, 0
-PRs novas e as mesmas `#397`/`#398` acima do cursor `#395`, já conferidas pelo diff contra o catálogo em
-2026-12-05 22:00. Cursor parado; o próximo ciclo decide.
+**Triagem (os quatro critérios):** critério 1 sem objeto (nenhum SHA na janela para confrontar com
+`catalogo/defeitos.csv`); critério 2 sem objeto (nenhum commit ou merge novo); critério 3 **não
+avaliável** (a tabela de pistas é citada em `docs/automacao/ANALISE_HORARIA.md` linha 232 e não existe
+como tabela em nenhum arquivo do acervo, quadragésima segunda execução — e nesta hora não há PR aberta
+no `SixNG`, enquanto as duas do `xbox-emulator` acima do cursor já foram conferidas pelo diff em
+2026-12-05 22:00); critério 4 não acionou (maior atraso 0).
 
-**NAO VERIFICADO:** o E2E visual em 4K/8K que o corpo da `#871` alega (607 MiB a 4K e 1,25 GiB a 8K),
-`cargo test --workspace` (o corpo alega 915 passed), `scripts/check_metal_rust_pin.py` e os três checks
-de CI da PR, que estavam `pending`.
+**O que ficou de fora:** os 4 slots de deep dive, todos livres. Os dois ativos mantêm o cursor parado; o
+próximo ciclo decide.
 
-**Estado:** `runs` 78 → **79**; `updated` `2026-12-08T02:12:03Z`; `last_error` `null`. `SixNG`:
-`last_commit` `014196fb` → **`0c216c3d`**, `last_run` `2026-12-07T23:06:59Z` → **`2026-12-08T01:54:29Z`**
-(`mergedAt` da `#872`, último merge documentado) e `last_pr_number` 871 → **872**. `xbox-emulator`: tudo
-parado (`a618736d`, `2026-11-26T04:15:00Z`, `395`). Os 13 `gone` tiveram `checked_at` atualizado.
+**NAO VERIFICADO:** nada foi executado sobre código nesta hora — não houve árvore nova para testar, e
+os resultados de `cargo test` citados nas horas anteriores não foram reexecutados.
 
-## Resultado do push
-
-**Commit de documentos `9c2f475` (`docs(updates): 2026-12-08 02:00`): sucesso.** Cinco arquivos
-(`docs/updates/INDEX.md`, `docs/updates/2026-12-08/02/_triagem.md`, `docs/updates/2026-12-08/02/SixNG.md`,
-`state/watch.json`, `state/last-run.md`), 217 inserções e 83 remoções. A `public` foi enviada como
-`9813ca6..9c2f475 public -> main` para `origin` (repositório público) e `git ls-remote origin main`
-devolveu `9c2f475dba05e8bf479cf34890cf9b6a6f5fb948`, igual ao `HEAD` local da `public`. A `main` recebeu
-**um** `git merge --no-ff public` (`dbd1c33`, `merge updates 2026-12-08 02:00`) e foi enviada como
-`450baa1..dbd1c33 main -> main` para `private`; `git ls-remote private main` devolveu
-`dbd1c33bbcbe1f3f6401c6e82bc981aa9138e5a3`, igual ao `HEAD` local da `main`.
-
-Este parágrafo de fechamento foi escrito **depois** do merge único do ciclo. Para não abrir um segundo
-merge na mesma execução, ele é enviado só para a `public` (segundo push a `origin main`, na mesma
-rodada); a `main` privada fica em `dbd1c33` e recebe este commit junto do delta do próximo ciclo, no
-merge único daquela execução. Último header `Date` lido na rodada: `Tue, 08 Dec 2026 02:13:19 GMT`;
-rate limit no fim: **4.962/5.000**.
+**Estado:** `runs` 79 → **80**; `updated` **`2026-12-08T03:09:15Z`**; `last_error` `null`.
+`SixNG`: `last_commit` `0c216c3d`, `last_run` `2026-12-08T01:54:29Z` e `last_pr_number` 872 — todos
+parados. `xbox-emulator`: tudo parado (`a618736d`, `2026-11-26T04:15:00Z`, `395`). Os 13 `gone` tiveram
+`checked_at` atualizado para `2026-12-08T03:09:15Z`. `backlog` segue `["omonkeyz/xbox-emulator"]`,
+consumido por nenhum deep dive.
