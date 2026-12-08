@@ -63,4 +63,15 @@ checks de CI da PR, que estavam `pending`.
 
 ## Resultado do push
 
-Preenchido no commit de fechamento, depois do envio da `public`.
+**Commit de documentos `d07e46f` (`docs(updates): 2026-12-08 01:00`): sucesso.** Cinco arquivos
+(`docs/updates/INDEX.md`, `docs/updates/2026-12-08/01/_triagem.md`,
+`docs/updates/2026-12-08/01/SixNG.md`, `state/watch.json`, `state/last-run.md`), 366 inserções e 65
+remoções. A `public` foi enviada como `c2d0da9..d07e46f public -> main` para `origin` (repositório
+público) e `git ls-remote origin main` devolveu
+`d07e46f0f0d23f49afac490c7d7e8649cdca7cd4`, igual ao `HEAD` local da `public`.
+
+Este commit de fechamento (`docs(state): fechamento da execução 2026-12-08 01:00`) carrega este
+parágrafo e é enviado em seguida, na mesma rodada, antes do merge único do ciclo: a `public` recebe o
+fechamento, a `main` recebe um único `git merge --no-ff public` e as duas branches são enviadas em
+sequência; o `git ls-remote` de cada uma é conferido no fim. Último header `Date` lido na rodada:
+`Tue, 08 Dec 2026 01:16:17 GMT`.
