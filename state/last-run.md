@@ -74,4 +74,17 @@ consumido por nenhum deep dive.
 
 ## Resultado do push
 
-A preencher ao fim da rodada.
+**Commit de documentos caad8f6 (`docs(updates): 2026-12-08 05:00`): sucesso.** Quatro arquivos
+(`docs/updates/INDEX.md`, `docs/updates/2026-12-08/05/_triagem.md`, `state/watch.json`,
+`state/last-run.md`), 125 inserções e 57 remoções. A `public` foi enviada como
+`409d9c4..caad8f6 public -> main` para `origin` (repositório público) e `git ls-remote origin main`
+devolveu `caad8f62d232e347b017015d7a2fbf6c0a64f53e`, igual ao `HEAD` da `public` no momento do push. A
+`main` recebeu **um** `git merge --no-ff public` (`4c15a1c`, `merge updates 2026-12-08 05:00`) e foi
+enviada como `2531772..4c15a1c main -> main` para `private`; `git ls-remote private main` devolveu
+`4c15a1c9b08aa9c16f5d6fbcc7e9194e30002d1d`, igual ao `HEAD` local da `main`.
+
+Este parágrafo de fechamento foi escrito **depois** do merge único do ciclo. Para não abrir um segundo
+merge na mesma execução, ele é enviado só para a `public` (segundo push a `origin main`, na mesma
+rodada); a `main` privada fica em `4c15a1c` e recebe este commit junto do delta do próximo ciclo, no
+merge único daquela execução. Último header `Date` lido na rodada: `Tue, 08 Dec 2026 05:08:24 GMT`;
+rate limit no fechamento: **4.994/5.000**.
