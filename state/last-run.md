@@ -58,3 +58,20 @@ de CI da PR, que estavam `pending`.
 `last_commit` `014196fb` → **`0c216c3d`**, `last_run` `2026-12-07T23:06:59Z` → **`2026-12-08T01:54:29Z`**
 (`mergedAt` da `#872`, último merge documentado) e `last_pr_number` 871 → **872**. `xbox-emulator`: tudo
 parado (`a618736d`, `2026-11-26T04:15:00Z`, `395`). Os 13 `gone` tiveram `checked_at` atualizado.
+
+## Resultado do push
+
+**Commit de documentos `9c2f475` (`docs(updates): 2026-12-08 02:00`): sucesso.** Cinco arquivos
+(`docs/updates/INDEX.md`, `docs/updates/2026-12-08/02/_triagem.md`, `docs/updates/2026-12-08/02/SixNG.md`,
+`state/watch.json`, `state/last-run.md`), 217 inserções e 83 remoções. A `public` foi enviada como
+`9813ca6..9c2f475 public -> main` para `origin` (repositório público) e `git ls-remote origin main`
+devolveu `9c2f475dba05e8bf479cf34890cf9b6a6f5fb948`, igual ao `HEAD` local da `public`. A `main` recebeu
+**um** `git merge --no-ff public` (`dbd1c33`, `merge updates 2026-12-08 02:00`) e foi enviada como
+`450baa1..dbd1c33 main -> main` para `private`; `git ls-remote private main` devolveu
+`dbd1c33bbcbe1f3f6401c6e82bc981aa9138e5a3`, igual ao `HEAD` local da `main`.
+
+Este parágrafo de fechamento foi escrito **depois** do merge único do ciclo. Para não abrir um segundo
+merge na mesma execução, ele é enviado só para a `public` (segundo push a `origin main`, na mesma
+rodada); a `main` privada fica em `dbd1c33` e recebe este commit junto do delta do próximo ciclo, no
+merge único daquela execução. Último header `Date` lido na rodada: `Tue, 08 Dec 2026 02:13:19 GMT`;
+rate limit no fim: **4.962/5.000**.
