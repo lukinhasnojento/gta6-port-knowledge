@@ -1,58 +1,57 @@
-# Última execução — 2026-12-07 23:00
+# Última execução — 2026-12-08 00:00
 
-**Hora da coleta:** `2026-12-07T23:07:05Z` a `2026-12-07T23:16:07Z` (UTC real pelo header `Date` do
-GitHub, que marcava `Mon, 07 Dec 2026 23:07:05 GMT` no primeiro pedido e `23:16:07 GMT` no último; o
-relógio local está em UTC-3 e marcava `20:07` quando o header marcava `23:07Z`). Intervalo de **50 min**
-desde a execução anterior (`updated` era `2026-12-07T22:17:14Z`); nenhum slot perdido — o cursor de
-commits (`76d90bf7`) e o de merges (`2026-12-07T22:11:38Z`) cobrem todo o intervalo.
+**Hora da coleta:** `2026-12-08T00:07:08Z` a `2026-12-08T00:08:49Z` (UTC real pelo header `Date` do
+GitHub, que marcava `Tue, 08 Dec 2026 00:07:08 GMT` no primeiro pedido e `00:08:49 GMT` no último; o
+relógio local está em UTC-3 e marcava `2026-12-07 21:07` quando o header marcava `00:07Z`). Intervalo de
+**51 min** desde a execução anterior (`updated` era `2026-12-07T23:16:07Z`); nenhum slot perdido — o
+cursor de commits (`014196fb`) e o de merges (`2026-12-07T23:06:59Z`) cobrem todo o intervalo.
 
 **Repositórios triados:** 2 ativos (`holdmysocks/SixNG`, `omonkeyz/xbox-emulator`) + 13 em `gone`
 reconferidos por HTTP (nove 451 e quatro 404; o `ivall/xcl` dá 301 no endpoint antigo e 451 depois do
-redirect). Nenhum voltou.
+redirect para `repositories/1465852099`). Nenhum voltou.
 
-**Repositórios documentados:** 1 — `holdmysocks/SixNG`, pelo critério 2 (1 de 4 slots usados).
+**Repositórios documentados:** 0 — nenhum dos 4 slots de deep dive foi usado. Não houve commit, merge
+nem PR aberta nova em nenhum dos dois repositórios ativos.
 
-**Commits na janela:** 2 (`8ce00055`, `014196fb`). **Merges na janela:** 2 (`#868`, `#869`), cada
-`merge_commit_sha` igual ao SHA do commit e na mesma ordem do `compare`. **PRs abertas:** 0. **Issues:**
-`#863` (normal map de pele não assado) segue aberta; nenhuma nova.
+**Commits na janela:** 0. **Merges na janela:** 0. **PRs abertas novas:** 0. **Issues novas:** 0 (a
+issue `#863` do `SixNG` segue aberta e recebeu um comentário do autor original às `23:48:28Z`; a mais
+recente do `xbox-emulator` segue `#400`, de `2026-12-05T09:56:56Z`).
 
 **Estado de sanidade:** `default_branch` reconferido nos dois (`SixNG` = `master`, `xbox-emulator` =
 `main`, iguais ao gravado); nenhuma correção de branch foi necessária. `repos` tem 2 entradas, igual à
 leitura inicial — sem redução, escrita legítima. Nenhum `last_commit` nulo, logo nenhuma baseline.
-`compare` do `SixNG` = `ahead` 2 (não `diverged`); do `xbox-emulator` = `identical`. Head do `SixNG`
-confirmado por `git ls-remote` (`refs/heads/master` = `014196fbab8fd6e48acf19584d8eea2608a4bdf2`).
+`compare` `identical` nos dois (`SixNG` em `014196fbab8fd6e48acf19584d8eea2608a4bdf2`, confirmado por
+`git ls-remote`; `xbox-emulator` em `a618736d`). Nenhum `diverged`.
 
-**Falhas:** nenhuma falha de coleta, nenhum 403, nenhum retry, nenhum `_falhas.md`. Rate limit no meio
-da coleta: 4.981/5.000 restantes (19 usados).
+**Falhas:** nenhuma falha de coleta, nenhum 403, nenhum retry, nenhum `_falhas.md`. Rate limit no fim:
+4.988/5.000 restantes (a janela resetou às `00:07:26Z`, no meio da coleta: a primeira leitura marcou
+4.978 e reset em `00:07:26Z`).
 
-**Verificação do deep dive:** os dois diffs foram baixados inteiros por `Accept:
-application/vnd.github.v3.diff` (5.344 e 972 bytes) e lidos. A árvore do head `014196fb` foi baixada por
-`codeload` (tarball de **4.364.499 bytes** em `%TEMP%\sixng-2300-tree`, somente leitura) e
-`cargo test -p sixng-core --lib` deu **732 passed / 0 failed / 7 ignored** (739 no total), `cargo` exit
-0, 2,54 s — um a mais que os 731 da hora 22:00, exatamente o `#[test]` novo de `#868`
-(`outfit::tests::baked_helpers_keeps_active_bm_trapezius_and_drops_unskinned ... ok`). Os dois squash não
-reescreveram nada: `commits/8ce00055` e `pulls/868` têm o mesmo SHA-256 de diff (`4494ac769396a876…`) e
-`commits/014196fb`/`pulls/869` também (`ce21d322fe164fdc…`).
+**Metadados sem escrita:** o `updated_at` do `SixNG` foi para `2026-12-07T23:50:48Z` por um `WatchEvent`
+de `garbageplaidskids` às `23:50:47Z` e o `IssueCommentEvent` dela às `23:48:28Z` na issue `#863` (2
+comentários no total: `holdmysocks` em `18:07:31Z` e a resposta de 1.218 bytes). O `updated_at` da
+própria issue marca `2026-12-08T00:03:43Z`, posterior ao comentário e sem evento público na amostra —
+**NAO VERIFICADO**, e sem escrita de código (`compare` `identical`, `pushed_at` parado em `23:07:04Z`).
+O `updated_at` do `xbox-emulator` foi para `2026-12-07T23:11:13Z` contra `20:30:55Z` da hora 22:00, sem
+evento público novo (a amostra de 15 eventos termina em `2026-12-06T16:25:43Z`) e sem escrita
+(`compare` `identical`, `pushed_at` parado desde `2025-11-25T13:47:56Z`) — atribuição **NAO
+VERIFICADO**.
 
-**O que ficou de fora:** `cargo test --workspace` (a alegação de “910 passed” é do corpo da `#868`),
-`cargo test -p sixng-cli`/`-p sixng-gui`, `python scripts/check_metal_rust_pin.py` (o corpo da PR alega
-PASS), o E2E que a `#868` alega ter feito no CLI `--rig helpers` com personagem masculino e feminino, o
-E2E com `packs.rpf` real, a renderização em GPU e os checks de CI macOS/Windows. A tabela de pistas segue
-inexistente (`docs/automacao/ANALISE_HORARIA.md` linha 232), então o critério 3 continua não avaliável
-(38ª execução).
+**Triagem (os quatro critérios):** critério 1 e 2 sem objeto (nenhum SHA e nenhum merge na janela);
+critério 3 **não avaliável** (a tabela de pistas é citada em `docs/automacao/ANALISE_HORARIA.md` linha
+232 e não existe como tabela em nenhum arquivo do acervo, trigésima nona execução — as duas PRs abertas
+do `xbox-emulator` já foram conferidas pelo diff contra o catálogo em 2026-12-05 22:00 e não casam com
+`D-01`/`D-13`/`D-15`/`D-22`, e não há PR aberta no `SixNG`); critério 4 não acionou (maior atraso 0).
 
-**Estado:** `runs` 75 → **76**; `updated` `2026-12-07T23:16:07Z`; `last_error` `null`. `SixNG`:
-`last_commit` `76d90bf7` → **`014196fb`**, `last_run` `2026-12-07T22:11:38Z` →
-**`2026-12-07T23:06:59Z`** (`mergedAt` da `#869`), `last_pr_number` parado em **868** (nenhuma PR
-aberta). `xbox-emulator`: cursores parados, `updated_at` ainda `2026-12-07T20:30:55Z`.
+**O que ficou de fora:** todo deep dive, por ausência de delta: 0 commits, 0 merges, 0 PRs abertas
+novas e 0 hashes de catálogo na janela. Os cursores ficam parados nos dois repositórios ativos e o
+próximo ciclo decide.
+
+**Estado:** `runs` 76 → **77**; `updated` `2026-12-08T00:08:49Z`; `last_error` `null`. `SixNG`:
+`last_commit` parado em `014196fb`, `last_run` parado em `2026-12-07T23:06:59Z` (`mergedAt` da `#869`) e
+`last_pr_number` parado em **868** (nenhuma PR aberta). `xbox-emulator`: `last_commit` parado em
+`a618736d`, `last_run` parado em `2026-11-26T04:15:00Z` e `last_pr_number` parado em **395**.
 
 ## Resultado do push
 
-**Commit de documentos `619b2d8` (`docs(updates): 2026-12-07 23:00`): sucesso.** A `public` foi enviada
-como `e734ca6..619b2d8 public -> main` para `origin` (repositório público) e `git ls-remote origin main`
-devolveu `619b2d86dfef9d8931b47677fae9aee26121a1fb`.
-
-Este commit de fechamento (`docs(state): fechamento da execução 2026-12-07 23:00`) carrega este
-parágrafo e é enviado em seguida, na mesma rodada, antes do merge único do ciclo: a `public` recebe o
-fechamento, a `main` recebe um único `git merge --no-ff public` e as duas branches são enviadas em
-sequência; o `git ls-remote` de cada uma é conferido no fim.
+<!-- preenchido no commit de fechamento -->
