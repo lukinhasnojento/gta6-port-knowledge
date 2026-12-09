@@ -65,3 +65,19 @@ triagem; o próximo ciclo decide. `backlog` segue `["omonkeyz/xbox-emulator"]`.
 **NAO VERIFICADO:** nada de conteúdo — não houve diff a conferir nesta execução. O que não foi verificado
 é justamente o que exigiria leitura de código: nenhum commit, PR ou merge entrou na janela, então o
 acervo não documenta nada novo e nenhuma afirmação de diff é feita aqui.
+
+## Resultado do push
+
+**Commit de documentos `029bf81` (`docs(updates): 2026-12-08 22:00`): sucesso.** Quatro arquivos
+(`docs/updates/2026-12-08/22/_triagem.md` novo, `docs/updates/INDEX.md`, `state/watch.json`,
+`state/last-run.md`), 132 inserções e 100 remoções. A `public` foi enviada como
+`52b6bbb..029bf81 public -> main` para `origin` (repositório público) e `git ls-remote origin main`
+devolveu `029bf810fc4b29c6d519666eb583942a61e1be2c`, igual ao `HEAD` da `public` no momento do push. A
+`main` recebeu **um** `git merge --no-ff public` (`0dc04d8`, `merge updates 2026-12-08 22:00`) e foi
+enviada como `60c80bc..0dc04d8 main -> main` para `private`; `git ls-remote private main` devolveu
+`0dc04d8e3b4c2a6910ca66613dcf9c3d9938e61f`, igual ao `HEAD` local da `main`.
+
+Este parágrafo de fechamento foi escrito **depois** do merge único do ciclo. Para não abrir um segundo
+merge na mesma execução, ele é enviado só para a `public` (segundo push a `origin main`, na mesma
+rodada); a `main` privada fica em `0dc04d8` e recebe este commit junto do delta do próximo ciclo, no
+merge único daquela execução.
