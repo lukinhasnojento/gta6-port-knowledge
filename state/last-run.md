@@ -116,3 +116,23 @@ hora**, e a colisão precisa ficar registrada com os dois lados:
   avance o cursor e a outra não, a última a publicar sobrescreve o cursor da primeira. Vale travar a
   rotina (uma instância por hora) ou gravar um `state/run.lock` antes da coleta.
 
+## Resultado da publicação (ciclo de conciliação)
+
+- `git switch public` (já estava nela) → `git add docs/updates state` → commit **`c12a05d`**
+  `docs(updates): 2026-12-10 03:00 (remove linha duplicada do INDEX)` (2 arquivos, +32/−1: uma linha
+  removida do `INDEX.md` e a seção acima em `state/last-run.md`).
+- `git push origin public:main` → **`7d4147c..c12a05d  public -> main`**, sem force.
+- `git switch main` → `git merge --no-ff public -m "merge updates 2026-12-10 03:00"` → merge
+  **`4aa36b4`** (o `main` estava em `528feea`, o merge da outra execução).
+- `git push private main` → **`528feea..4aa36b4  main -> main`**, sem force.
+- **Desvio registrado:** esta execução precisou de **dois ciclos de publicação** para a mesma hora — o da
+  outra instância (`7730e9b` + merge `528feea` + `4514351` + `7d4147c`) e este (`c12a05d` + merge
+  `4aa36b4`) —, contra a regra de "um merge por execução". A causa é a colisão de agendamento descrita
+  acima: a primeira publicação saiu com o `INDEX.md` duplicado, e corrigi-lo sem reescrever história
+  publicada exigia um commit novo. Nenhum `reset --hard`, nenhum force-push, `main` nunca mesclada na
+  `public`.
+- **Estado final:** `state/watch.json` com `updated` `2026-12-10T03:14:12Z`, `runs` 88, `last_error`
+  `null`, `SixNG` em `0bfaefb7` / `2026-12-10T03:04:08Z` / 872 e `xbox-emulator` em `a618736d` /
+  `2026-11-26T04:15:00Z` / 395; `INDEX.md` com **uma** linha para 2026-12-10 03:00.
+
+
