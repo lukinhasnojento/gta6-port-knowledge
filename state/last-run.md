@@ -57,7 +57,20 @@ PRs = 57. Cursor parado.
 
 **Rate limit:** 4.877/5.000 às `03:14Z` (`used` 123).
 
-**Push:** _resultado registrado no fechamento desta execução, no commit `docs(state)` seguinte._
+**Push:** executado com sucesso. `git push origin public:main` → `05bdfe6..7730e9b public -> main`;
+`git switch main` + `git merge --no-ff public -m "merge updates 2026-12-10 03:00"` → merge `528feea`
+(um único merge nesta execução); `git push private main` → `4c01c83..528feea main -> main`. Nenhum
+force-push, nenhum `reset --hard`, `main` nunca foi mesclada na `public`.
+
+**Concorrência detectada (registro):** às `2026-12-10T03:16:54Z`, seis segundos depois do commit desta
+execução, **outro processo reescreveu `state/watch.json`** no diretório de trabalho com uma versão
+própria (mesmos cursores — `0bfaefb7` / `2026-12-10T03:04:08Z` / 872 e `a618736d` —, `updated` e
+`checked_at` `2026-12-10T03:11:05Z`, texto de `pendencia` e da `note` diferente, citando uma verificação
+por `codeload` de 4.472.803 bytes e rate limit 4.892/5.000). Ou seja: havia **duas execuções da mesma
+hora em paralelo**. Esta execução publicou primeiro; a versão do outro processo foi preservada em
+`%TEMP%\watch-concorrente-0316.json` e **não foi adotada nem publicada aqui**, porque o conteúdo dela não
+foi verificado por mim. Nenhum fato desta execução depende dela. Vale conferir o agendamento: a rotina
+deve ter uma instância por hora.
 
 **Estado:** `runs` 87 → **88**; `updated` **`2026-12-10T03:14:12Z`**; `last_error` `null`. Cursores do
 `SixNG`: `last_commit` `0af362f1` → **`0bfaefb7924dff4c2676ccef46741d4d8988bb54`**, `last_run`
