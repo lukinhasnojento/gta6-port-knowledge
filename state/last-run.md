@@ -84,3 +84,35 @@ das 15 PRs ficaram de fora. As afirmações de PR que o diff não confirma (`Fix
 `#899` com a issue `#875`) permanecem como alegação do autor. Nenhuma medição de conteúdo foi feita: se o
 deblocking reduz artefato em textura real, se a solda de vértices reduz contagem de vértice em modelo
 retail e se `WrapSpec` casa com os wraps reais de `vehicles.meta` exigem rodar contra os packs.
+
+## Lado da outra execução (a que começou às `03:04:45Z`)
+
+A execução descrita acima e a que escreveu os documentos publicados são **duas instâncias da mesma
+hora**, e a colisão precisa ficar registrada com os dois lados:
+
+- **Coleta:** `03:04:45Z` a `03:11:05Z` (UTC real pelo header `Date`). Leu o mesmo estado publicado
+  (`runs: 87`, `updated` `2026-12-08T23:09:16Z`, 2 entradas em `repos`, 13 em `gone`) e chegou aos
+  **mesmos cursores**: `compare/0af362f1...0bfaefb7` = `ahead` 15/0, 15 merges = 15 commits, 0 PRs
+  abertas, `open_issues_count` 1 (`#875`), `xbox-emulator` `identical` em `a618736d`, `gone` com nove
+  451 e quatro 404. Não houve divergência de apuração entre as duas.
+- **Escrita:** `docs/updates/2026-12-10/03/_triagem.md` às `03:13:09Z` e `.../SixNG.md` às `03:15:33Z`,
+  mais uma linha em `docs/updates/INDEX.md`. Às `03:16:48Z` a outra execução fez
+  `git add docs/updates state` e o commit `7730e9b` **capturou os dois documentos desta**, não uma
+  segunda cópia; às `03:18:30Z` veio `7d4147c` ("corrige grafia"), que mexeu **apenas na linha de
+  `INDEX.md` da própria outra execução** (`qüinquagésima` → `quinquagésima`), não no texto publicado
+  desta. Ou seja: o que está publicado em `docs/updates/2026-12-10/03/` é o texto desta execução, sem
+  revisão da outra.
+- **Duplicação corrigida:** aquele commit levou **duas** linhas `2026-12-10 03:00` para o `INDEX.md`
+  (uma de cada execução). Esta execução removeu a linha excedente e manteve a que descreve o documento
+  publicado, deixando **uma** linha. Commit `docs(updates): 2026-12-10 03:00 (remove linha duplicada)`.
+- **Estado:** a versão de `state/watch.json` gravada por esta execução (com `updated` `03:11:05Z`, a
+  `pendencia` própria e a `note` emendada) foi **descartada** com `git checkout -- state/watch.json`:
+  como os cursores eram idênticos, prevalece a versão publicada pela outra execução
+  (`updated` `2026-12-10T03:14:12Z`). `runs` fica em **88**, não 89 — duas instâncias para a mesma hora
+  não devem contar duas vezes no contador.
+- **Lição para o agendamento:** o slot de 2026-12-10 03:00 disparou duas vezes com ~2 min de diferença
+  (uma começando `03:04:45Z`, outra `03:07:24Z`). Enquanto as duas leem o mesmo estado e o mesmo delta o
+  resultado converge, mas a escrita de `state/` e do `INDEX.md` não é atômica: numa hora em que uma
+  avance o cursor e a outra não, a última a publicar sobrescreve o cursor da primeira. Vale travar a
+  rotina (uma instância por hora) ou gravar um `state/run.lock` antes da coleta.
+
