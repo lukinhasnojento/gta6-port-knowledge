@@ -65,3 +65,25 @@ atualizado para `2026-12-11T16:19:09Z`.
 
 **NAO VERIFICADO:** nada foi compilado ou executado nesta hora — não havia commit novo para ler. Nenhuma
 medição visual, nenhum `cargo test`, nenhum `pytest`.
+
+## Resultado da publicação
+
+- `git switch public` (estava na `main`) → `git add docs/updates state` → commit **`b2bc887`**
+  `docs(updates): 2026-12-11 16:00` (4 arquivos, **+109/−73**: `docs/updates/2026-12-11/16/_triagem.md`
+  novo com 62 linhas, uma linha no `INDEX.md`, este arquivo reescrito e `state/watch.json`).
+- `git push origin public:main` → **`ffd533e..b2bc887  public -> main`**, sem force.
+- `git switch main` → `git merge --no-ff public -m "merge updates 2026-12-11 16:00"` → merge
+  **`bf55772`**. Houve **um conflito**, em `state/last-run.md`: a `main` ainda carregava a seção
+  "Resultado da publicação" da execução de 01:00 e a `public` trazia o arquivo reescrito por inteiro.
+  Resolvido com **`git checkout --theirs -- state/last-run.md`** (em um merge feito na `main`, o "theirs"
+  é a `public`) — o inverso do erro da execução anterior, que usou `--ours` e ficou com o arquivo velho.
+  Conferido depois: `git diff --stat public main -- docs/updates state` = **vazio**.
+- `git push private main` → **`defbb8d..bf55772  main -> main`**. Um único merge nesta execução, nenhum
+  `reset --hard`, nenhum force-push, `main` nunca foi mesclada na `public`.
+- Esta seção é gravada em um commit **posterior** ao push, de propósito: registra o resultado verificado
+  sem precisar de force-push. Esse commit (só `state/last-run.md`) vai para `origin/main` (branch `public`
+  → `main` público) como fast-forward e é alinhado na `main` privada por um commit de estado equivalente.
+
+**Fechamento:** o conteúdo final de `docs/updates` (332 arquivos) e `state` (2 arquivos) é idêntico nas
+duas branches — `git diff public main -- docs/updates state` = **vazio**. Os commits que gravam este
+fechamento são posteriores e não alteram nenhum dos fatos acima.
