@@ -55,3 +55,18 @@ como tabela em nenhum arquivo do acervo — quinquagésima segunda execução; a
 vazio. Cursos **parados nos dois** por falta de delta: `SixNG` em `2d2b4f78` / `2026-12-10T22:33:24Z` /
 872, `xbox-emulator` em `a618736d` / `2026-11-26T04:15:00Z` / 395. Os 13 `gone` tiveram `checked_at`
 atualizado para `2026-12-11T00:09:19Z`.
+
+## Resultado da publicação
+
+- `git switch public` (estava na `main`) → `git add docs/updates state` → commit **`e016920`**
+  `docs(updates): 2026-12-11 00:00` (4 arquivos, +117/−111: `docs/updates/2026-12-11/00/_triagem.md`
+  novo com 41 linhas, uma linha no `INDEX.md`, este arquivo reescrito e `state/watch.json`).
+- `git push origin public:main` → **`ecabf1c..e016920  public -> main`**, sem force.
+- Esta seção é gravada em um commit **posterior** ao push, de propósito: registra o resultado verificado
+  sem precisar de force-push. O fechamento — `git switch main`,
+  `git merge --no-ff public -m "merge updates 2026-12-11 00:00"`, `git push private main` — é executado
+  em seguida; o hash do merge fica no histórico da `main` (`git log -1 main`). **Um único merge nesta
+  execução.** Nenhum `reset --hard`, nenhum force-push, `main` nunca foi mesclada na `public`.
+
+**NAO VERIFICADO:** nada foi compilado ou executado nesta hora — não havia commit novo para ler. Nenhuma
+medição visual, nenhum `cargo test`, nenhum `pytest`.
