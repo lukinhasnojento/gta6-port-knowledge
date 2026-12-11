@@ -53,7 +53,24 @@ acionou (maior atraso 0).
 **Falhas:** nenhuma de coleta. Nenhum 403, nenhum retry, nenhum `_falhas.md`. Rate limit inicial
 `4.998/5.000` (`used` 2) e final `4.996/5.000` (`used` 4) às `2026-12-11T17:09Z`.
 
-**Publicação:** ordem executada — `switch public`, `add docs/updates state`, commit
-`docs(updates): 2026-12-11 17:00`, `push origin public:main`, `switch main`, `merge --no-ff public`,
-`push private main`. O resultado verificado entra na seção abaixo, em commit posterior ao push — este
-arquivo é escrito antes do envio justamente para não declarar sucesso antes de acontecer.
+## Resultado da publicação
+
+- `git switch public` (estava na `main`) → `git add docs/updates state` → commit **`a9e0c56`**
+  `docs(updates): 2026-12-11 17:00` (4 arquivos, **+116/-84**: `docs/updates/2026-12-11/17/_triagem.md`
+  novo com 61 linhas, uma linha no `INDEX.md`, este arquivo reescrito e `state/watch.json`).
+- `git push origin public:main` → **`da22b8c..a9e0c56  public -> main`**, sem force.
+- `git switch main` → `git merge --no-ff public -m "merge updates 2026-12-11 17:00"` → merge
+  **`005f1df`**. Houve **um conflito**, em `state/last-run.md`: a `main` ainda carregava a seção
+  "Resultado da publicação" da execução de 16:00 e a `public` trazia o arquivo reescrito por inteiro.
+  Resolvido com **`git checkout --theirs -- state/last-run.md`** (em um merge feito na `main`, o "theirs"
+  é a `public`); conferido depois que o arquivo é a versão das 17:00 e que não sobrou marcador de
+  conflito.
+- `git push private main` → **`5db3aba..005f1df  main -> main`**. Um único merge nesta execução, nenhum
+  `reset --hard`, nenhum force-push, `main` nunca foi mesclada na `public`.
+- Esta seção é gravada em um commit **posterior** ao push, de propósito: registra o resultado verificado
+  sem precisar de force-push. Esse commit (só `state/last-run.md`) vai para `origin/main` (branch `public`
+  → `main` público) e é alinhado na `main` privada por um commit de estado equivalente.
+
+**Fechamento:** o conteúdo final de `docs/updates` (333 arquivos) e `state` (2 arquivos) é idêntico nas
+duas branches — `git diff public main -- docs/updates state` = **vazio** no merge `005f1df`. Os commits
+que gravam este fechamento são posteriores e não alteram nenhum dos fatos acima.
