@@ -82,6 +82,19 @@ estado, não efeito automático da coleta.
 parado em `a618736d` / `2026-11-26T04:15:00Z` / 395. Os 13 `gone` tiveram `checked_at` atualizado para
 `2026-12-11T00:02:31Z`.
 
+## Resultado da publicação
+
+- `git switch public` (estava na `main`) → `git add docs/updates state` → commit **`3840685`**
+  `docs(updates): 2026-12-10 23:00` (5 arquivos, **+290/−143**: `docs/updates/2026-12-10/23/_triagem.md`
+  novo com 82 linhas, `docs/updates/2026-12-10/23/SixNG.md` novo com 111, uma linha no `INDEX.md`,
+  este arquivo e `state/watch.json`).
+- `git push origin public:main` → **`7ec2183..3840685  public -> main`**, sem force.
+- Esta seção é gravada em um commit **anterior** ao merge, de propósito: é o que permite registrar o
+  resultado do push sem um segundo ciclo de publicação. O fechamento — `git switch main`,
+  `git merge --no-ff public -m "merge updates 2026-12-10 23:00"`, `git push private main` — é executado
+  imediatamente em seguida; o hash do merge fica no histórico da `main` (`git log -1 main`). **Um único
+  merge nesta execução.** Nenhum `reset --hard`, nenhum force-push, `main` nunca foi mesclada na `public`.
+
 **NAO VERIFICADO:** nada foi compilado nem executado — `cargo test --workspace`,
 `cargo test -p sixng-core --lib`, `pytest scripts/tests/test_blender_helper_constraints.py`,
 `scripts/tests/test_blender_simplify_armature.py` (que ganharam testes novos em `#911`, só lidos),
