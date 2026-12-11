@@ -60,4 +60,23 @@ atualizado para `2026-12-11T01:09:52Z`.
 
 ## Resultado da publicação
 
-(a preencher após o push)
+- `git switch public` (estava na `main`) → `git add docs/updates state` → commit **`2996a78`**
+  `docs(updates): 2026-12-11 01:00` (4 arquivos, +102/−51: `docs/updates/2026-12-11/01/_triagem.md`
+  novo com 52 linhas, uma linha no `INDEX.md`, este arquivo reescrito e `state/watch.json`).
+- `git push origin public:main` → **`e5acc07..2996a78  public -> main`**, sem force.
+- `git switch main` → `git merge --no-ff public -m "merge updates 2026-12-11 01:00"` → merge
+  **`8bd4c79`**. Houve **um conflito**, em `state/last-run.md`: a `main` tinha `9bd9f20`
+  (`docs(state): corrige contagem de linhas da triagem`, +1/−1 na seção de publicação da execução das
+  00:00, corrigindo 41 → 54 linhas do `_triagem.md` daquela hora) e a `public` trazia este arquivo
+  reescrito por inteiro. Resolvido com **`git checkout --ours`** (a versão nova, da `public`), porque a
+  correção da `main` se refere ao arquivo da execução anterior e não tem alvo no texto novo; nada de
+  conteúdo exclusivo da `main` foi perdido (a diferença era só essa linha).
+- `git push private main` → **`9bd9f20..8bd4c79  main -> main`**. `main` e `private/main` em `8bd4c79`;
+  `public` e `origin/main` em `2996a78`. Um único merge nesta execução, nenhum `reset --hard`, nenhum
+  force-push, `main` nunca foi mesclada na `public`.
+- Esta seção é gravada em um commit **posterior** ao push, de propósito: registra o resultado verificado
+  sem precisar de force-push. Esse commit (só `state/last-run.md`) vai para `origin/main` (branch `public`
+  → `main` público) como fast-forward; a `main` privada o recebe no merge da próxima execução.
+
+**NAO VERIFICADO:** nada foi compilado ou executado nesta hora — não havia commit novo para ler. Nenhuma
+medição visual, nenhum `cargo test`, nenhum `pytest`.
