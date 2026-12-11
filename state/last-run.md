@@ -60,7 +60,7 @@ atualizado para `2026-12-11T00:09:19Z`.
 
 - `git switch public` (estava na `main`) → `git add docs/updates state` → commit **`e016920`**
   `docs(updates): 2026-12-11 00:00` (4 arquivos, +117/−111: `docs/updates/2026-12-11/00/_triagem.md`
-  novo com 41 linhas, uma linha no `INDEX.md`, este arquivo reescrito e `state/watch.json`).
+  novo com 54 linhas, uma linha no `INDEX.md`, este arquivo reescrito e `state/watch.json`).
 - `git push origin public:main` → **`ecabf1c..e016920  public -> main`**, sem force.
 - Esta seção é gravada em um commit **posterior** ao push, de propósito: registra o resultado verificado
   sem precisar de force-push. O fechamento — `git switch main`,
