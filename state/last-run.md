@@ -68,15 +68,23 @@ atualizado para `2026-12-11T01:09:52Z`.
   **`8bd4c79`**. Houve **um conflito**, em `state/last-run.md`: a `main` tinha `9bd9f20`
   (`docs(state): corrige contagem de linhas da triagem`, +1/−1 na seção de publicação da execução das
   00:00, corrigindo 41 → 54 linhas do `_triagem.md` daquela hora) e a `public` trazia este arquivo
-  reescrito por inteiro. Resolvido com **`git checkout --ours`** (a versão nova, da `public`), porque a
-  correção da `main` se refere ao arquivo da execução anterior e não tem alvo no texto novo; nada de
-  conteúdo exclusivo da `main` foi perdido (a diferença era só essa linha).
-- `git push private main` → **`9bd9f20..8bd4c79  main -> main`**. `main` e `private/main` em `8bd4c79`;
-  `public` e `origin/main` em `2996a78`. Um único merge nesta execução, nenhum `reset --hard`, nenhum
-  force-push, `main` nunca foi mesclada na `public`.
+  reescrito por inteiro. **Erro desta execução:** o conflito foi resolvido com `git checkout --ours`,
+  mas em um merge feito na `main` o "ours" é a **própria `main`** — o merge `8bd4c79` ficou com o
+  `last-run.md` antigo (o das 00:00), não com o novo. Corrigido depois em **`d85a86c`** na `main`
+  (`docs(state): corrige resolucao do conflito de last-run 2026-12-11 01:00`, +40/−30), que trouxe o
+  arquivo da `public` com `git checkout public -- state/last-run.md`; push
+  **`8bd4c79..d85a86c  main -> main`**. Nenhum conteúdo exclusivo da `main` existia nesse arquivo (a
+  única diferença era a linha 41→54 da execução anterior), e nenhuma outra alteração da `main` entrou na
+  `public`.
+- `git push private main` (primeiro) → **`9bd9f20..8bd4c79  main -> main`**. Estado final: `main` e
+  `private/main` em **`d85a86c`**; `public` e `origin/main` em **`2b933a2`**. As duas branches ficam com
+  o **mesmo conteúdo** de `docs/updates` e `state` (o `last-run.md` foi alinhado em `d85a86c`); os
+  commits de estado `5845f53` e `2b933a2` existem só no histórico da `public`, porque a regra proíbe
+  mesclar `main` na `public`. Um único merge nesta execução, nenhum `reset --hard`, nenhum force-push,
+  `main` nunca foi mesclada na `public`.
 - Esta seção é gravada em um commit **posterior** ao push, de propósito: registra o resultado verificado
   sem precisar de force-push. Esse commit (só `state/last-run.md`) vai para `origin/main` (branch `public`
-  → `main` público) como fast-forward; a `main` privada o recebe no merge da próxima execução.
+  → `main` público) como fast-forward e é alinhado na `main` privada por um commit de estado equivalente.
 
 **NAO VERIFICADO:** nada foi compilado ou executado nesta hora — não havia commit novo para ler. Nenhuma
 medição visual, nenhum `cargo test`, nenhum `pytest`.
