@@ -76,15 +76,19 @@ atualizado para `2026-12-11T01:09:52Z`.
   **`8bd4c79..d85a86c  main -> main`**. Nenhum conteúdo exclusivo da `main` existia nesse arquivo (a
   única diferença era a linha 41→54 da execução anterior), e nenhuma outra alteração da `main` entrou na
   `public`.
-- `git push private main` (primeiro) → **`9bd9f20..8bd4c79  main -> main`**. Estado final: `main` e
-  `private/main` em **`d85a86c`**; `public` e `origin/main` em **`2b933a2`**. As duas branches ficam com
-  o **mesmo conteúdo** de `docs/updates` e `state` (o `last-run.md` foi alinhado em `d85a86c`); os
-  commits de estado `5845f53` e `2b933a2` existem só no histórico da `public`, porque a regra proíbe
-  mesclar `main` na `public`. Um único merge nesta execução, nenhum `reset --hard`, nenhum force-push,
-  `main` nunca foi mesclada na `public`.
+- `git push private main` (primeiro) → **`9bd9f20..8bd4c79  main -> main`**. Os commits de estado desta
+  execução são `2996a78` (docs), `5845f53` (resultado), `2b933a2` e `8aca13b` na `public`; na `main`,
+  merge `8bd4c79` e os commits `d85a86c` / `1c0222f`, mais os de fechamento. O **conteúdo** de
+  `docs/updates` e `state` é idêntico nas duas branches (`git diff public main -- docs/updates state`
+  vazio); o histórico difere porque a regra proíbe mesclar `main` na `public`. Um único merge nesta
+  execução, nenhum `reset --hard`, nenhum force-push, `main` nunca foi mesclada na `public`.
 - Esta seção é gravada em um commit **posterior** ao push, de propósito: registra o resultado verificado
   sem precisar de force-push. Esse commit (só `state/last-run.md`) vai para `origin/main` (branch `public`
   → `main` público) como fast-forward e é alinhado na `main` privada por um commit de estado equivalente.
 
 **NAO VERIFICADO:** nada foi compilado ou executado nesta hora — não havia commit novo para ler. Nenhuma
 medição visual, nenhum `cargo test`, nenhum `pytest`.
+
+**Fechamento:** o conteúdo final de `docs/updates` (331 arquivos) e `state` (2 arquivos) é idêntico nas
+duas branches — `git diff public main -- docs/updates state` = **vazio**. Os commits que gravam este
+fechamento são posteriores e não alteram nenhum dos fatos acima.
