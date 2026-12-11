@@ -62,7 +62,7 @@ atualizado para `2026-12-11T01:09:52Z`.
 
 - `git switch public` (estava na `main`) → `git add docs/updates state` → commit **`2996a78`**
   `docs(updates): 2026-12-11 01:00` (4 arquivos, +102/−51: `docs/updates/2026-12-11/01/_triagem.md`
-  novo com 52 linhas, uma linha no `INDEX.md`, este arquivo reescrito e `state/watch.json`).
+  novo com 59 linhas, uma linha no `INDEX.md`, este arquivo reescrito e `state/watch.json`).
 - `git push origin public:main` → **`e5acc07..2996a78  public -> main`**, sem force.
 - `git switch main` → `git merge --no-ff public -m "merge updates 2026-12-11 01:00"` → merge
   **`8bd4c79`**. Houve **um conflito**, em `state/last-run.md`: a `main` tinha `9bd9f20`
