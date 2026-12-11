@@ -60,4 +60,22 @@ indisponível com o token atual), então o número foi lido dos headers de `repo
 
 ## Resultado da publicação
 
-_pendente nesta gravação; preenchido e conferido no commit de fechamento._
+- `git switch public` (estava na `main`) → `git add docs/updates state` → commit **`1974302`**
+  `docs(updates): 2026-12-11 18:00` (4 arquivos, **+107/-56**: `docs/updates/2026-12-11/18/_triagem.md`
+  novo, uma linha no `INDEX.md`, este arquivo reescrito e `state/watch.json`).
+- `git push origin public:main` → **`66c2fc9..1974302  public -> main`**, sem force.
+- `git switch main` → `git merge --no-ff public -m "merge updates 2026-12-11 18:00"` → merge
+  **`e4b8788`**. Houve **um conflito**, em `state/last-run.md`: a `main` ainda carregava a seção
+  "Resultado da publicação" da execução de 17:00 e a `public` trazia o arquivo reescrito por inteiro.
+  Resolvido com **`git checkout --theirs -- state/last-run.md`** (em um merge feito na `main`, o "theirs"
+  é a `public`); conferido depois que o arquivo é a versão das 18:00 e que não sobrou marcador de
+  conflito.
+- `git push private main` → **`3018a73..e4b8788  main -> main`**. Um único merge nesta execução, nenhum
+  `reset --hard`, nenhum force-push, `main` nunca foi mesclada na `public`.
+- Esta seção é gravada em um commit **posterior** ao push, de propósito: registra o resultado verificado
+  sem precisar de force-push. Esse commit (só `state/last-run.md`) vai para `origin/main` (branch `public`
+  → `main` público) e é alinhado na `main` privada por um commit de estado equivalente.
+
+**Fechamento:** o conteúdo final de `docs/updates` (334 arquivos) e `state` (2 arquivos) é idêntico nas
+duas branches — `git diff public main -- docs/updates state` = **vazio** no merge `e4b8788`. Os commits
+que gravam este fechamento são posteriores e não alteram nenhum dos fatos acima.
