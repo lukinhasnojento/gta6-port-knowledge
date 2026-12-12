@@ -71,3 +71,25 @@ os cinco de `clothsim` ok — `live_retail_cloth_sim_smoke` está entre os `igno
 `#915` não rodaram), `check_metal_rust_pin.py`, o script Blender dentro do `bpy` (o unittest roda sem
 Blender e cobre só as funções puras), o E2E com `packs.rpf` real, o comportamento visual da física de
 tecido e da tatuagem em GPU e a ligação da `#919` com a issue `#903` (o diff não toca cabelo).
+
+## Resultado da publicação
+
+- `git switch public` (estava na `main`) → `git add docs/updates state` → commit **`0f21d12`**
+  `docs(updates): 2026-12-12 21:00` (5 arquivos, **+220/-79**: `docs/updates/2026-12-12/21/_triagem.md`
+  e `SixNG.md` novos, uma linha no `INDEX.md`, este arquivo reescrito e `state/watch.json`).
+- `git push origin public:main` → **`0364f00..0f21d12  public -> main`**, sem force.
+- `git switch main` → `git merge --no-ff public -m "merge updates 2026-12-12 21:00"` → merge
+  **`6da59d4`** (pais `d4f9ccd` e `0f21d12`). Houve **um conflito**, em `state/last-run.md`: a `main`
+  ainda carregava a seção "Resultado da publicação" da execução de 18:00 de 2026-12-11 e a `public`
+  trazia o arquivo reescrito por inteiro. Resolvido com **`git checkout --theirs -- state/last-run.md`**
+  (em um merge feito na `main`, o "theirs" é a `public`); conferido depois que o arquivo é a versão das
+  21:00 e que não sobrou marcador de conflito.
+- `git push private main` → **`d4f9ccd..6da59d4  main -> main`**. Um único merge nesta execução, nenhum
+  `reset --hard`, nenhum force-push, `main` nunca foi mesclada na `public`.
+- Esta seção é gravada em um commit **posterior** ao push, de propósito: registra o resultado verificado
+  sem precisar de force-push. Esse commit (só `state/last-run.md`) vai para `origin/main` (branch
+  `public` → `main` público) e é alinhado na `main` privada por um commit de estado equivalente.
+
+**Fechamento:** o conteúdo final de `docs/updates` e `state` é idêntico nas duas branches —
+`git diff public main -- docs/updates state` = **vazio** no merge `6da59d4`. Os commits que gravam este
+fechamento são posteriores e não alteram nenhum dos fatos acima.
