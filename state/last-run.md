@@ -62,3 +62,24 @@ hora — não havia código novo para ler.
 
 **NAO VERIFICADO:** nada além do acima. Não há afirmação nesta execução que dependa de diff, build ou
 teste; as afirmações de estado são todas de API/HTTP e estão com hash ou número.
+
+## Resultado da publicação
+
+- `git switch public` (estava na `main`) → `git add docs/updates state` → commit **`02f6953`**
+  `docs(updates): 2026-12-12 22:00` (4 arquivos, **+119/-90**: `docs/updates/2026-12-12/22/_triagem.md`
+  novo com 59 linhas, uma linha no `INDEX.md`, este arquivo reescrito e `state/watch.json`).
+- `git push origin public:main` → **`7831005..02f6953  public -> main`**, sem force.
+- `git switch main` → `git merge --no-ff public -m "merge updates 2026-12-12 22:00"` → merge
+  **`5a11eaa`** (pais `9509b0e` e `02f6953`). Houve **um conflito**, em `state/last-run.md`: a `main`
+  ainda carregava o arquivo da execução das 21:00 com a seção "Resultado da publicação" e a `public`
+  trazia o arquivo reescrito por inteiro. Resolvido com **`git checkout --theirs -- state/last-run.md`**
+  (em um merge feito na `main`, o "theirs" é a `public`); conferido depois que o arquivo é a versão das
+  22:00 (primeira linha `# Última execução — 2026-12-12 22:00`) e que não sobrou marcador de conflito.
+- `git push private main` → **`9509b0e..5a11eaa  main -> main`**. Um único merge nesta execução, nenhum
+  `reset --hard`, nenhum force-push, `main` nunca foi mesclada na `public`.
+- `git diff public main -- docs/updates state` = **vazio** no merge `5a11eaa`.
+
+**Fechamento:** esta seção é gravada em um commit **posterior** ao push, de propósito: registra o
+resultado verificado sem precisar de force-push. Esse commit (só `state/last-run.md`) vai para
+`origin/main` (branch `public` → `main` público) e é alinhado na `main` privada por um commit de estado
+equivalente, para que `docs/updates` e `state` continuem idênticos nas duas branches.
