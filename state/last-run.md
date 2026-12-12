@@ -52,9 +52,9 @@ conclusão anterior não muda: qualquer das duas datas está abaixo do `last_run
 página não traz nenhuma PR mesclada.
 
 **Critérios de priorização:** o **1** (hash de defeito do catálogo) não acionou — não há commit nem merge
-na janela, logo não há hash a cruzar com `catalogo/defeitos.csv` (306 linhas, 27 delas citam `Defeito` e
-24 citam `SixNG`). O **2** (correção/regressão/reversão) não acionou: nenhum commit novo em nenhum dos
-dois. O **3** (PR aberto em área da tabela de pistas) **segue não avaliável**: a tabela é citada em
+na janela, logo não há hash a cruzar com `catalogo/defeitos.csv` (306 linhas, 24 delas citam `SixNG`). O
+**2** (correção/regressão/reversão) não acionou: nenhum commit novo em nenhum dos dois. O **3** (PR aberto
+em área da tabela de pistas) **segue não avaliável**: a tabela é citada em
 `docs/automacao/ANALISE_HORARIA.md` linha 232 e continua sem existir; a busca por "pistas" em
 `docs/automacao/` devolve só essa linha (quinquagésima nona execução), e as três PRs abertas acima dos
 cursores (`#919`, `#397`, `#398`) já foram lidas pelo diff. O **4** não acionou (maior atraso 0).
@@ -72,3 +72,22 @@ código novo para ler.
 
 **NAO VERIFICADO:** nada além do acima. Não há afirmação nesta execução que dependa de diff, build ou
 teste; as afirmações de estado são todas de API/HTTP e estão com hash ou número.
+
+## Resultado da publicação
+
+- `git switch public` (estava na `main`) → `git add docs/updates state` → commit **`7773cfa`**
+  `docs(updates): 2026-12-12 23:00` (4 arquivos, **+116/−59**: `docs/updates/2026-12-12/23/_triagem.md`
+  novo com 67 linhas, uma linha no `INDEX.md`, este arquivo reescrito e `state/watch.json`).
+- `git push origin public:main` → **`05da643..7773cfa  public -> main`**, sem force.
+- `git switch main` → `git merge --no-ff public -m "merge updates 2026-12-12 23:00"` → merge
+  **`cccc6df`** (pais `90a1a33` e `7773cfa`). Sem conflito, mas o `ort` **auto-mesclou** este arquivo e
+  concatenou a versão das 23:00 com a seção "Resultado da publicação" da execução das 22:00, que a `main`
+  carregava; a seção velha foi removida e substituída por esta antes do push privado, para o arquivo não
+  atribuir a esta hora os hashes da hora anterior.
+- `git push private main` → **`90a1a33..cccc6df  main -> main`**. Um único merge nesta execução, nenhum
+  `reset --hard`, nenhum force-push, `main` nunca foi mesclada na `public`.
+
+**Fechamento:** o commit que removeu a seção das 22:00 e gravou este bloco é **posterior** ao push, de
+propósito: registra o resultado verificado sem precisar de force-push. Ele vai para `origin/main` (branch
+`public` → `main` público) e é replicado na `main` privada por um commit de estado equivalente, para que
+`docs/updates` e `state` continuem idênticos nas duas branches.
