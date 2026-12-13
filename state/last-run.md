@@ -1,9 +1,9 @@
-# Última execução — 2026-12-13 18:00
+# Última execução — 2026-12-13 19:00
 
-**Hora da coleta:** `2026-12-13T18:07:22Z` (UTC real pelo header `Date` do GitHub, que marcava
-`Sun, 13 Dec 2026 18:07:22 GMT` em `api.github.com`; o relógio local da máquina está em UTC-3 e não
-serve de referência), com a última conferência às `18:08:55Z`. Slot de **18:00 de 2026-12-13**. Intervalo
-de **~51 min** desde a execução anterior (`updated` era `2026-12-13T17:16:37Z`, slot de 17:00).
+**Hora da coleta:** `2026-12-13T19:07:23Z` (UTC real pelo header `Date` do GitHub, que marcava
+`Sun, 13 Dec 2026 19:07:23 GMT` em `api.github.com`; o relógio local da máquina está em UTC-3 e não
+serve de referência), com a última conferência às `19:08:53Z`. Slot de **19:00 de 2026-12-13**. Intervalo
+de **~59 min** desde a execução anterior (`updated` era `2026-12-13T18:08:55Z`, slot de 18:00).
 
 **Repositórios triados:** 2 ativos (`holdmysocks/SixNG`, `omonkeyz/xbox-emulator`) + 13 em `gone`
 reconferidos por HTTP (nove 451 e quatro 404, os mesmos status da execução anterior; nenhum voltou). O
@@ -28,50 +28,53 @@ Heads confirmados por `git ls-remote`: `SixNG` `e78164c64b51d4f181111f82b998549f
   `2026-12-12T06:15:15Z`, ambos inalterados há mais de 15 h. **0 PRs novas**: 1 aberta, a `#919`
   (`created_at` `2026-12-12T14:24:17Z`, `updated_at` `15:05:36Z`, head `efbd51e3`, base `e78164c6`), já
   documentada, com `last_pr_number` em **919**. As outras cinco entradas de `issues` abertas são issues,
-  não PRs (`#917` de `2026-12-12T13:18:14Z`, `#903` de `2026-12-10T12:05:26Z`, `#858` — último comentário
-  de `dtw35` em `2026-12-12T17:33:10Z`, antes desta janela —, `#833`, `#806`); `open_issues_count` **6**.
-  **0 merges** depois de `2026-12-12T13:56:15Z`: a página de 100 PRs fechadas por `updated` desc tem a
-  mais recente na `#918` (`updated_at` `2026-12-12T13:56:17Z`, `merged_at` `2026-12-12T13:56:15Z`,
-  `merge_commit_sha` `e78164c6` — o próprio head e exatamente o `last_run`); o merge anterior a ela é a
-  `#916` (`2026-12-11T20:59:45Z`, `merge_commit_sha` `ec47169a`), e a página termina em
-  `2026-12-03T07:33:04Z`, abaixo do cursor. Cursor parado.
+  não PRs (`#858` com `updated_at` `2026-12-12T17:33:10Z`, `#833` e `#806` em `14:29:57Z` de 12-12,
+  `#903` em `14:24:19Z`, `#917`); `open_issues_count` **6**. **0 merges** depois de
+  `2026-12-12T13:56:15Z`: a página de 100 PRs fechadas por `updated` desc tem a mais recente na `#918`
+  (`updated_at` `2026-12-12T13:56:17Z`, `merged_at` `2026-12-12T13:56:15Z`, `merge_commit_sha`
+  `e78164c6` — o próprio head e exatamente o `last_run`); o merge anterior a ela é a `#916`
+  (`2026-12-11T20:59:45Z`, `merge_commit_sha` `ec47169a`), e a página termina em
+  `2026-12-03T07:33:04Z`, abaixo do cursor. `PushEvent` mais recente da amostra pública:
+  `2026-12-12T13:56:16Z` (o merge da `#918`). Cursor parado.
 - `omonkeyz/xbox-emulator` — `compare/a618736df799d21d9a565d08893355fc3c96fdf5...main` = `identical`
   (`ahead_by` 0, `behind_by` 0, `total_commits` 0). `pushed_at` `2025-11-25T13:47:56Z` e `updated_at`
   `2026-12-13T14:15:02Z`, ambos inalterados desde a hora 17:00 — o `WatchEvent` de `lh631` em
-  `2026-12-13T14:15:02Z` continua sendo o primeiro item de `repos/omonkeyz/xbox-emulator/events?per_page=15`
-  e não há `PushEvent` depois de `2025-11-25`, ou seja metadado sem escrita. **0 PRs novas**: 27 abertas, e
-  só `#397` (head `5796a049`, base `a618736d`, `created_at`/`updated_at` `2026-12-03T00:55:24Z`) e `#398`
-  (head `58006613`, `00:55:27Z`) estão acima do cursor `#395` — ambas de 2026-12-03 com `updated_at` igual
-  ao `created_at`, já conferidas pelo diff em 2026-12-05 22:00. **0 merges** desde `2026-11-26T04:15:00Z`:
-  a página de 100 fechadas por `updated` desc devolve **zero** PRs com `merged_at`, tem a mais recente na
-  `#277` (`2026-11-27T11:42:43Z`, fechada sem merge) e termina na `#269` (`updated_at`/`closed_at`
-  `2026-11-25T13:08:42Z`), abaixo do `last_run`. `open_issues_count` **57** = 30 issues + 27 PRs; a issue
-  mais recente segue a `#400` de `2026-12-05T09:56:56Z`. Cursor parado.
+  `2026-12-13T14:15:02Z` continua sendo o primeiro item de
+  `repos/omonkeyz/xbox-emulator/events?per_page=5` e não há `PushEvent` depois de `2025-11-25`, ou seja
+  metadado sem escrita. **0 PRs novas**: 27 abertas, e só `#397` (head `5796a049`, base `a618736d`,
+  `created_at`/`updated_at` `2026-12-03T00:55:24Z`) e `#398` (head `58006613`, `00:55:27Z`) estão acima
+  do cursor `#395` — ambas de 2026-12-03 com `updated_at` igual ao `created_at`, já conferidas pelo diff
+  em 2026-12-05 22:00. **0 merges** desde `2026-11-26T04:15:00Z`: a página de 100 fechadas por `updated`
+  desc devolve **zero** PRs com `merged_at`, tem a mais recente na `#277` (`2026-11-27T11:42:43Z`,
+  fechada sem merge) e termina na `#269` (`updated_at`/`closed_at` `2026-11-25T13:08:42Z`), abaixo do
+  `last_run`. `open_issues_count` **57** = 30 issues + 27 PRs; o item mais recente em `updated_at` segue
+  a `#396` (`closed`, `2026-12-08T12:22:30Z`). Cursor parado.
 
-**Triagem:** `docs/updates/2026-12-13/18/_triagem.md` (15 linhas de repositório, das quais 13 marcadas
+**Triagem:** `docs/updates/2026-12-13/19/_triagem.md` (15 linhas de repositório, das quais 13 marcadas
 `gone` / `NAO VERIFICADO`). **Falhas:** nenhuma de coleta — nenhum 403, nenhum retry, nenhum
-`_falhas.md`. Rate limit autenticado **4.943/5.000 restantes** (`used` 57, pelo header
-`X-RateLimit-Remaining` da última chamada às `18:08:54Z`; o endpoint `rate_limit` respondia `used` 4 por
+`_falhas.md`. Rate limit autenticado **4.969/5.000 restantes** (`used` 31, pelo header
+`X-RateLimit-Remaining` da última chamada às `19:08:53Z`; o endpoint `rate_limit` respondia `used` 2 por
 cache); nenhum pedido recusado.
 
-**Critérios de deep dive:** o 1 não acionou (nenhum SHA e nenhum merge na janela; `catalogo/defeitos.csv`
-com 306 linhas, 305 defeitos, 24 citando `SixNG` e 24 citando `xbox-emulator`); o 2 não acionou (nenhum
-commit novo); o **3 segue não avaliável** (a tabela de pistas é citada em
-`docs/automacao/ANALISE_HORARIA.md` linha 232 e não existe — a busca por "pistas" em `docs/automacao/`
-devolve só essa linha; **sexagésima quinta execução**); o 4 não acionou (maior atraso 0).
+**Critérios de deep dive:** o 1 não acionou (nenhum SHA e nenhum merge na janela;
+`catalogo/defeitos.csv` com 306 linhas, 305 defeitos, 24 citando `SixNG` e 24 citando `xbox-emulator`); o
+2 não acionou (nenhum commit novo); o **3 segue não avaliável** (a tabela de pistas é citada em
+`docs/automacao/ANALISE_HORARIA.md` linha 232 e não existe — a busca por "pistas" em `docs/` devolve só
+essa linha e as do `INDEX.md`; **sexagésima sexta execução**); o 4 não acionou (maior atraso 0).
 
 **Verificação executada:** `git ls-remote` nos dois heads; `gh api repos/<o>/<r>` de ambos
 (`default_branch`, `pushed_at`, `updated_at`, `open_issues_count`); `compare` dos dois cursores contra as
 branches default; lista de PRs abertas (`pulls?state=open&per_page=100`) nos dois; página de 100 PRs
-fechadas ordenada por `updated` desc para a janela de merges, mais o exame de todos os `merged_at` da
-página; lista de issues (`issues?state=all&sort=updated&direction=desc`) nos dois; amostra de 15 eventos
-públicos nos dois repositórios; 13 requisições `gh api -i` para o status dos `gone`; `Date` do GitHub em
-quatro chamadas; headers de rate limit. Nada foi compilado, baixado por codeload ou executado nesta hora —
-não havia código novo para ler.
+fechadas ordenada por `updated` desc para a janela de merges, com exame de todos os `merged_at` da
+página; lista de issues (`issues?state=all&sort=updated&direction=desc`) nos dois; amostra de 5 eventos
+públicos nos dois; 13 requisições `gh api -i` para o status dos `gone`; `Date` do GitHub em quatro
+chamadas; headers de rate limit. Nada foi compilado, baixado por codeload ou executado nesta hora — não
+havia código novo para ler.
 
 **NAO VERIFICADO:** nada além do acima. Não há afirmação nesta execução que dependa de diff, build ou
 teste; as afirmações de estado são todas de API/HTTP e estão com hash ou número.
 
 ## Resultado da publicação
 
-Preenchido ao final da execução (ver abaixo).
+Este bloco é escrito depois das operações de git e commitado na `main` em commit de estado próprio, para
+não atribuir a esta hora hashes que só existem depois do merge.
