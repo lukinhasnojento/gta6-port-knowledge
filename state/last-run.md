@@ -75,8 +75,20 @@ custaram uma reescrita do arquivo de estado.
 
 ## Resultado da publicação
 
-- `git switch public` → `git add docs/updates state` → commit `docs(updates): 2026-12-13 01:00` →
-  `git push origin public:main`.
-- `git switch main` → `git merge --no-ff public` → `git push private main`.
+- `git switch public` (estava na `main`) → `git add docs/updates state` → commit **`3ca7ece`**
+  `docs(updates): 2026-12-13 01:00` (4 arquivos, **+117/−63**: `docs/updates/2026-12-13/01/_triagem.md`
+  novo com 59 linhas, uma linha no `INDEX.md`, este arquivo reescrito e `state/watch.json`).
+- `git push origin public:main` → **`34f48e7..3ca7ece  public -> main`**, sem force.
+- `git switch main` → `git merge --no-ff public -m "merge updates 2026-12-13 01:00"` → **conflito**
+  `CONFLICT (content)` em `state/last-run.md` (a `main` carregava a versão das 00:00 com a seção de
+  publicação daquela hora; o `ort` não auto-mesclou porque as duas versões divergem no mesmo trecho).
+  Resolvido com `git checkout --theirs state/last-run.md` — a versão da `public` desta hora, sem
+  preservar o bloco das 00:00, para o arquivo não atribuir a esta hora hashes da hora anterior. Merge
+  **`1e4daf8`** (pais `a380a9c` e `3ca7ece`).
+- `git push private main` → **`a380a9c..1e4daf8  main -> main`**. Um único merge nesta execução, nenhum
+  `reset --hard`, nenhum force-push, `main` nunca foi mesclada na `public`, nenhum comando
+  `git reset --hard origin/main`.
 
-Os hashes e a saída dos comandos estão no bloco de fechamento publicado logo depois deste arquivo.
+**Fechamento:** este bloco substitui o marcador e registra o resultado verificado sem force-push. O
+commit de estado equivalente é replicado na `public` logo depois, para que `docs/updates` e `state`
+continuem idênticos nas duas branches.
