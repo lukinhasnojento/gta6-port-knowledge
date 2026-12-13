@@ -69,4 +69,20 @@ teste; as afirmações de estado são todas de API/HTTP e estão com hash ou nú
 
 ## Resultado da publicação
 
-Preenchido após os comandos do passo 5 (ver abaixo).
+- `git switch public` (estava na `main`) → `git add docs/updates state` → commit **`1013b15`**
+  `docs(updates): 2026-12-13 00:00` (4 arquivos, **+115/−75**: `docs/updates/2026-12-13/00/_triagem.md`
+  novo com 60 linhas, uma linha no `INDEX.md`, este arquivo reescrito e `state/watch.json`).
+- `git push origin public:main` → **`4e67689..1013b15  public -> main`**, sem force.
+- `git switch main` → `git merge --no-ff public -m "merge updates 2026-12-13 00:00"` → **conflito**
+  `CONFLICT (content)` em `state/last-run.md` (a `main` carregava a versão das 23:00 com a seção de
+  publicação daquela hora; o `ort` não auto-mesclou porque as duas versões divergem no mesmo trecho).
+  Resolvido com `git checkout --theirs state/last-run.md` — a versão da `public` desta hora, sem
+  preservar o bloco das 23:00, para o arquivo não atribuir a esta hora hashes da hora anterior. Merge
+  **`b4a1766`** (pais `3fb1d0d` e `1013b15`).
+- `git push private main` → **`3fb1d0d..b4a1766  main -> main`**. Um único merge nesta execução, nenhum
+  `reset --hard`, nenhum force-push, `main` nunca foi mesclada na `public`, nenhum comando
+  `git reset --hard origin/main`.
+
+**Fechamento:** este bloco substitui o marcador e registra o resultado verificado sem force-push. O
+commit de estado equivalente é replicado na `public` logo depois, para que `docs/updates` e `state`
+continuem idênticos nas duas branches.
